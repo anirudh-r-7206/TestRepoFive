@@ -1,0 +1,12 @@
+<page linkname = "Department_Staff" displayname = "Department Staff"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Department_Board.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
