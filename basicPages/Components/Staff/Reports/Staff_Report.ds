@@ -1,0 +1,12 @@
+default list Staff_Report
+{
+
+			displayName = "Staff Report"
+			show all rows from Staff    
+			(
+				Name
+				Age
+				Dept
+			)
+		
+}
