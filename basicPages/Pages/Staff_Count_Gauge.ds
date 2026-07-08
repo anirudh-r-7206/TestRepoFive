@@ -1,0 +1,12 @@
+<page linkname = "Staff_Count_Gauge" displayname = "Staff Count Gauge"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Staff_Count_Gauge.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
