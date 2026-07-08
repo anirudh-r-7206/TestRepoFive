@@ -1,0 +1,12 @@
+<page linkname = "Dept_Avg_Age" displayname = "Dept Average Age"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Avg_Age_Chart.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
