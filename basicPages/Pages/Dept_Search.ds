@@ -1,0 +1,12 @@
+<page linkname = "Dept_Search" displayname = "Department Search"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Dept_Search_Bar.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
