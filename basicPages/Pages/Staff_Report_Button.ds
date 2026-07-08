@@ -1,0 +1,12 @@
+<page linkname = "Staff_Report_Button" displayname = "Staff Report Button"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Staff_Report_Panel.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
