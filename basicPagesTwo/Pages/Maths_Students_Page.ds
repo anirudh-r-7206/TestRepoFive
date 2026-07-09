@@ -1,0 +1,15 @@
+<page linkname = "Maths_Students_Page" parameters = "int mathsStudents" displayname = "Maths Students"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Maths_Panel.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
+<script>
+mathsStudents = Form_One[Subject_field == "Maths"].count();
+</script>
