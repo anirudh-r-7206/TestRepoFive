@@ -1,19 +1,20 @@
 <page linkname = "Hello_Html" displayname = "Hello HTML"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <dsp id='Hello_Snippet' elementName='Hello_Snippet'>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='Hello_Snippet' elementName='Hello_Snippet' bgColor=\"\">
           <![CDATA[htmlpage Hello_Snippet()
 content
-<%{%>
-    <file name:Hello_Snippet.dshtml/>
-<%}%>
-          ]]>
+			<%{%>
+            <file name:Hello_Snippet.dshtml/>
+			<%}%>
+      
+      ]]>
         </dsp>
-      </column>
-    </row>
-  </layout>
+			</column>
+		</row>
+	</layout>
 </zml>
 </content>

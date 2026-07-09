@@ -1,12 +1,13 @@
 <page linkname = "Dept_Search" displayname = "Department Search"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <file name:Dept_Search_Bar.ds/>
-      </column>
-    </row>
-  </layout>
+	<layout>
+		<row>
+			<column width='100%'>
+				<search elementName='Dept_Search_Bar' paddingTop='40px' paddingLeft='80px' paddingRight='80px' paddingBottom='40px' bgtype='none' bgColor='#FFFFFF' shape='rounded' resultComponent='report' linkName='Staff_Report' target='same-window' criteriaString='Dept == input.searchString' fontFamily='lato, arimo, sans-serif' appLinkName='thisapp' style='2' placeholder='Search by Department...' title='Search Staff by Department' boldTitle='true' titleColor='#222326'>
+					<searchbar color=\"#000000\" bgColor=\"#FFFFFF\" fontSize=\"15px\" /><searchbutton color=\"#FFFFFF\" bgColor=\"#0072F4\" bold=\"true\" fontSize=\"15px\" /></search>
+			</column>
+		</row>
+	</layout>
 </zml>
 </content>

@@ -1,12 +1,61 @@
 <page linkname = "Dept_Board" displayname = "Department Board"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <file name:Dept_Count_Board.ds/>
-      </column>
-    </row>
-  </layout>
+	<layout>
+		<row>
+			<column width='100%'>
+				<board bgColor='#FFFFFF' bgColorType='solid' padding='0px' elementName='Dept_Count_Board' layoutType='grid' items='3' appLinkName='thisapp' formLinkName='Staff' rankBy='ID' rankOrder='highestToLowest' rankAggregate='count' limit='10' groupBy='Dept'>
+					<boardHeader>
+						<pr width='fill' height='fill'>
+							<pc paddingTop='14px' paddingLeft='15px' paddingRight='15px' paddingBottom='14px' width='100%' hAlign='left' vAlign='middle'>
+								<pr width='auto' height='auto'>
+									<pc>
+										<text color='#000000' size='17px' bold='true' type='Text' value='Staff Count by Department'>
+										</text>
+
+									</pc>
+								</pr>
+							</pc>
+						</pr>
+					</boardHeader>
+					<boardLayout paddingRight='15px' paddingBottom='14px' paddingLeft='15px' paddingTop='2px' itemGap='10px'>
+						<pr width='fill' height='fill'>
+							<pc padding='10px' borderColor='#F2F2F2' borderWidth='1px' width='100%' hAlign='center' vAlign='middle' cornerRadius='12px'>
+								<pr width='auto' height='auto'>
+									<pc padding='5px'>
+										<pr>
+											<pc>
+												<image marginBottom='10px' color='#000000' bgColor='#F7F7FB' width='40px' height='40px' type='icon' value='users-single-03' size='22px' cornerRadius='20px' iconType='outline' /> </pc>
+										</pr>
+										<pr>
+											<pc>
+												<text marginBottom='8px' color='#000000' size='16px' type='boardData' lineHeight='22' numOfLines='1' value='groupedField'>
+												</text>
+
+											</pc>
+										</pr>
+										<pr>
+											<pc>
+												<text color='theme' size='21px' bold='true' type='boardData' lineHeight='28' numOfLines='1' value='rankAggregate'>
+												</text>
+
+											</pc>
+										</pr>
+										<pr>
+											<pc>
+												<text color='#888888' size='13px' type='Text' value='staff'>
+												</text>
+
+											</pc>
+										</pr>
+									</pc>
+								</pr>
+							</pc>
+						</pr>
+					</boardLayout>
+				</board>
+			</column>
+		</row>
+	</layout>
 </zml>
 </content>

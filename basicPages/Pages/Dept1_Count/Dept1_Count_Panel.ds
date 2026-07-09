@@ -1,0 +1,28 @@
+<panel elementName='Dept1_Count_Panel'>
+					<pr width='fill' height='fill'>
+						<pc padding='40px' width='100%' hAlign='center' vAlign='middle'>
+							<pr width='auto' height='auto'>
+								<pc padding='5px'>
+									<pr>
+										<pc hAlign='center'>
+											<image color='#FFFFFF' bgColor='#0072F4' width='52px' height='52px' type='icon' value='users-single-03' size='28px' cornerRadius='26px' iconType='solid' /> </pc>
+									</pr>
+									<pr>
+										<pc hAlign='center'>
+											<text color='#888888' size='15px' type='Text' value='Staff in Dept 1'>
+											</text>
+
+										</pc>
+									</pr>
+									<pr>
+										<pc hAlign='center'>
+											<text color='#0072F4' size='42px' bold='true' type='variable' value='${dept1_count}'>
+											</text>
+
+										</pc>
+									</pr>
+								</pc>
+							</pr>
+						</pc>
+					</pr>
+</panel>

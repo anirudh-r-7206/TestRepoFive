@@ -1,6 +1,37 @@
 menu
 {
 
+			unused
+			{
+				page Dept_Avg_Age
+				{
+					icon = "tech-desktop"
+				}
+				page Dept_Board
+				{
+					icon = "tech-desktop"
+				}
+				page Dept_Search
+				{
+					icon = "tech-desktop"
+				}
+				page Hello_Html
+				{
+					icon = "tech-desktop"
+				}
+				page Staff_Count_Gauge
+				{
+					icon = "tech-desktop"
+				}
+				page Staff_Form_Page
+				{
+					icon = "tech-desktop"
+				}
+				page Staff_Report_Button
+				{
+					icon = "tech-desktop"
+				}
+			}
 			space Space
 			{
 				displayname = "Space"
@@ -19,6 +50,10 @@ menu
 						icon = "tech-desktop"
 					}
 				}
+					page Dept1_Count
+					{
+						icon = "tech-desktop"
+					}
 				section App_Preferences
 				{
 					displayname = "App Preferences"

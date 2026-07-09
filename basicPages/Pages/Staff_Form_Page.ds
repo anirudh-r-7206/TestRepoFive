@@ -1,12 +1,11 @@
 <page linkname = "Staff_Form_Page" displayname = "Staff Form"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <file name:Staff_Embedded_Form.ds/>
-      </column>
-    </row>
-  </layout>
+	<layout>
+		<row>
+			<column width='100%'>
+				<file name:Staff_Embedded_Form.ds/> </column>
+		</row>
+	</layout>
 </zml>
 </content>

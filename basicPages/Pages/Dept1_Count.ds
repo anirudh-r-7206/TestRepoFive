@@ -1,15 +1,12 @@
 <page linkname = "Dept1_Count" displayname = "Dept 1 Count"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <file name:Dept1_Count_Panel.ds/>
-      </column>
-    </row>
-  </layout>
+	<layout>
+		<row>
+			<column width='100%'>
+				<file name:Dept1_Count_Panel.ds/>
+			</column>
+		</row>
+	</layout>
 </zml>
 </content>
-<script>
-dept1_count = Staff[Dept == "Dept 1"].count();
-</script>

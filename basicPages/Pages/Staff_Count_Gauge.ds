@@ -1,12 +1,13 @@
 <page linkname = "Staff_Count_Gauge" displayname = "Staff Count Gauge"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <file name:Staff_Count_Gauge.ds/>
-      </column>
-    </row>
-  </layout>
+	<layout>
+		<row>
+			<column width='100%'>
+				<gauge elementName='Staff_Count_Gauge' title='Total Staff Count' boldTitle='true' titleColor='#222326' color='#8A3DFB' size='24px' bold='true' fontFamily='lato, arimo, sans-serif' bgColor='#FFFFFF' theme='#F37D16' displayType='actual' type='1' filledColor='#F37D16' nonFilledColor='#FFCDBC' needleColor='#2A70E7' targetColor='#2A70E7' value='thisapp.Staff.ID.count'>
+					<target size=\"15px\" color=\"#2A70E7\" fontFamily=\"lato, arimo, sans-serif\" value=\"51\" /><maximumvalue size=\"15px\" color=\"#0ABB51\" value=\"100\" fontFamily=\"lato, arimo, sans-serif\" /> </gauge>
+			</column>
+		</row>
+	</layout>
 </zml>
 </content>

@@ -1,0 +1,28 @@
+<panel elementName='Staff_Report_Panel'>
+					<pr width='fill' height='fill'>
+						<pc padding='40px' width='100%' hAlign='center' vAlign='middle'>
+							<pr width='auto' height='auto'>
+								<pc padding='5px'>
+									<pr>
+										<pc hAlign='center'>
+											<text color='#222326' size='20px' bold='true' type='Text' value='Staff Directory'>
+											</text>
+
+										</pc>
+									</pr>
+									<pr>
+										<pc hAlign='center'>
+											<text color='#888888' size='14px' type='Text' value='Click the button below to view all staff records'>
+											</text>
+
+										</pc>
+									</pr>
+									<pr>
+										<pc hAlign='center'>
+											<button marginTop='16px' paddingTop='12px' paddingLeft='24px' paddingRight='24px' paddingBottom='12px' action='OpenReport' componentLinkName='Staff_Report' target='same-window' color='#FFFFFF' size='15px' bold='true' text='View Staff Report' bgColor='#0072F4' cornerRadius='6px' /> </pc>
+									</pr>
+								</pc>
+							</pr>
+						</pc>
+					</pr>
+</panel>

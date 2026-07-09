@@ -1,12 +1,11 @@
 <page linkname = "Dept_Avg_Age" displayname = "Dept Average Age"/>
 <content>
 <zml>
-  <layout>
-    <row>
-      <column width='100%'>
-        <file name:Avg_Age_Chart.ds/>
-      </column>
-    </row>
-  </layout>
+	<layout>
+		<row>
+			<column width='100%'>
+				<chart elementName='Avg_Age_Chart' title='Average Age by Department' boldTitle='true' titleColor='#222326' type='Bar' xtitle='Department' ytitle='Average Age' bgColor='#FFFFFF' theme='theme1' legendPos='none' heightType='custom' heightValue='400px' appLinkName='thisapp' formLinkName='Staff' xfield='Dept' yfields='avg:Age' showDataLabel='true' /> </column>
+		</row>
+	</layout>
 </zml>
 </content>
