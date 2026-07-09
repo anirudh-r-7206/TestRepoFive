@@ -1,0 +1,12 @@
+<page linkname = "Form_One_Board" displayname = "Form One Board"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Subject_Board.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
