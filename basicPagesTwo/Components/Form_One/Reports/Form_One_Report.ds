@@ -1,0 +1,12 @@
+default list Form_One_Report
+{
+
+			displayName = "Form One Report"
+			show all rows from Form_One    
+			(
+				Age
+				Name
+				Subject_field as "Subject"
+			)
+		
+}
