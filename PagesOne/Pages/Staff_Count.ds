@@ -1,0 +1,15 @@
+<page linkname = "Staff_Count" parameters = "int totalStaffs" displayname = "Staff Count"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Total_Staff_Panel.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
+<script>
+totalStaffs = Staff_Details.count();
+</script>
