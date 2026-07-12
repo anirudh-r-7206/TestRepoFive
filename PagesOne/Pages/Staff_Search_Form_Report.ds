@@ -30,6 +30,18 @@
         </panel>
       </column>
     </row>
+    <row>
+      <column width='100%'>
+        <dsp id='Hello_Snippet' elementName='Hello_Snippet'>
+          <![CDATA[htmlpage Hello_Snippet()
+             content
+             <%{%>
+                 <file name:Hello_Snippet.dshtml/>
+             <%}%>
+         ]]>
+        </dsp>
+      </column>
+    </row>
   </layout>
 </zml>
 </content>
