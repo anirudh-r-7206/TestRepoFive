@@ -1,0 +1,35 @@
+<page linkname = "Staff_Search_Form_Report" displayname = "Staff Search Form Report"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <search elementName="Department_Search" resultComponent="report" linkName="Staff_Details_Report" placeholder="Search Department" shape="rounded" style="2" target="same-window" criteriaString="Department == input.searchString" fontFamily="default" appLinkName="thisapp" title="Search by Department" titleColor="#222326" titleSize="16px" boldTitle="true" paddingTop="20px" paddingLeft="20px" paddingRight="20px" paddingBottom="20px" bgtype="none" bgColor="#FFFFFF">
+          <searchbar color="#111827" bgColor="#FFFFFF" fontSize="15px" />
+          <searchbutton color="#FFFFFF" bgColor="#2563EB" fontSize="15px" bold="true" />
+        </search>
+      </column>
+    </row>
+    <row>
+      <column width='100%'>
+        <form elementName='Staff_Details_Form' title='Staff Details Form' titleColor='#222326' titleSize='16px' boldTitle='true' appLinkName='thisapp' linkName='Staff_Details' heightType='auto' urlType='none' zc_Header='true' zc_SuccMsg='Staff details saved successfully' zc_SubmitVal='Submit' zc_ResetVal='Reset' />
+      </column>
+    </row>
+    <row>
+      <column width='100%'>
+        <panel elementName="Staff_Report_Button_Panel">
+          <pr width="fill" height="fill">
+            <pc padding="20px" bgColor="#FFFFFF" width="100%" hAlign="center" vAlign="middle">
+              <pr width="auto" height="auto">
+                <pc>
+                  <button text="Open Staff Details Report" action="OpenReport" componentLinkName="Staff_Details_Report" appLinkName="thisapp" target="same-window" bgColor="#2563EB" color="#FFFFFF" size="16px" bold="true" cornerRadius="6px" width="auto" paddingTop="12px" paddingLeft="18px" paddingRight="18px" paddingBottom="12px" />
+                </pc>
+              </pr>
+            </pc>
+          </pr>
+        </panel>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
