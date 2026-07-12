@@ -1,0 +1,12 @@
+<page linkname = "Average_Age_By_Department" displayname = "Average Age By Department"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <chart elementName='Average_Age_By_Department_Chart' title='Average Age by Department' titleColor='#222326' titleSize='16px' boldTitle='true' type='Column' xtitle='Department' ytitle='Average Age' bgColor='#FFFFFF' theme='theme1' legendPos='none' heightType='auto' heightValue='300px' appLinkName='thisapp' formLinkName='Staff_Details' xfield='Department' yfields='avg:Age' yAxisInterval='5' quickFilters='Department' showDataLabel='true' underlyingReport='Staff_Details_Report' />
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
