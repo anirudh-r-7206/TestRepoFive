@@ -1,0 +1,52 @@
+<page linkname = "Staff_By_Department" displayname = "Staff By Department"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <board bgColor="#FFFFFF" bgColorType="solid" padding="0px" elementName="Staff_Department_Board" layoutType="grid" items="2" appLinkName="thisapp" formLinkName="Staff_Details" groupBy="Department" rankBy="Name" rankOrder="highestToLowest" rankAggregate="count" limit="15">
+          <boardHeader>
+            <pr width="fill" height="fill">
+              <pc paddingTop="14px" paddingLeft="15px" paddingRight="15px" paddingBottom="14px" width="100%" hAlign="left" vAlign="middle">
+                <pr width="auto" height="auto">
+                  <pc>
+                    <text color="#000000" size="17px" bold="true" type="Text" value="Staffs by Department" />
+                  </pc>
+                </pr>
+              </pc>
+            </pr>
+          </boardHeader>
+          <boardLayout paddingRight="15px" paddingBottom="14px" paddingLeft="15px" paddingTop="2px" itemGap="10px">
+            <pr width="fill" height="fill">
+              <pc padding="10px" borderColor="#E5E7EB" borderWidth="1px" width="100%" hAlign="left" vAlign="middle" cornerRadius="12px">
+                <pr width="auto" height="auto">
+                  <pc padding="5px">
+                    <pr>
+                      <pc>
+                        <image marginBottom="10px" borderWidth="0px" color="#2563EB" bgColor="#EFF6FF" width="44px" height="44px" type="icon" value="users-multiple-19" size="24px" cornerRadius="22px" iconType="outline" />
+                      </pc>
+                    </pr>
+                    <pr>
+                      <pc>
+                        <text marginBottom="8px" color="#111827" size="16px" type="boardData" lineHeight="22" numOfLines="1" value="groupedField" />
+                      </pc>
+                    </pr>
+                    <pr>
+                      <pc>
+                        <text color="theme" size="24px" bold="true" type="boardData" lineHeight="30" numOfLines="1" value="rankAggregate" />
+                      </pc>
+                      <pc>
+                        <text marginLeft="6px" color="#64748B" size="14px" type="Text" value="staffs" />
+                      </pc>
+                    </pr>
+                  </pc>
+                </pr>
+              </pc>
+            </pr>
+          </boardLayout>
+        </board>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
