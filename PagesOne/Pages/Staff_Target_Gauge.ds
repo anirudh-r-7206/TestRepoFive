@@ -1,0 +1,15 @@
+<page linkname = "Staff_Target_Gauge" displayname = "Staff Target Gauge"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <gauge elementName='Staff_Target_Gauge' title='Total Staffs Target' titleColor='#222326' titleSize='16px' boldTitle='true' color='#111827' size='24px' bold='true' fontFamily='default' bgColor='#FFFFFF' theme='#2563EB' displayType='actual' type='1' filledColor='#2563EB' nonFilledColor='#DBEAFE' needleColor='#1E40AF' targetColor='#EF4444' value='thisapp.Staff_Details.Name.count'>
+          <target size="15px" color="#EF4444" fontFamily="default" value="50" />
+          <maximumvalue size="15px" color="#64748B" value="100" fontFamily="default" />
+        </gauge>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
