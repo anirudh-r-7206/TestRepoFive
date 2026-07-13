@@ -1,0 +1,17 @@
+Teachers_Report_Hello as "Teachers Report Hello"
+{
+	type = functions
+	form = Teachers
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info "Hello";
+			)
+		}
+	}
+}

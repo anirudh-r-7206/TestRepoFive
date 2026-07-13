@@ -7,6 +7,13 @@ default list Teachers_Report
 				Name
 				Age
 				Birthday
+				custom action "Hello"
+				(
+					workflow = Teachers_Report_Hello
+					show action for each record = true
+					column header = "Actions"
+					success message = "Hello"
+				)
 			)
 		
 }
