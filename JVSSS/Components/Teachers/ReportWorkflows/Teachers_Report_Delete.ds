@@ -1,0 +1,17 @@
+Teachers_Report_Delete as "Teachers Report Delete"
+{
+	type = functions
+	form = Teachers
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info "Delete";
+			)
+		}
+	}
+}

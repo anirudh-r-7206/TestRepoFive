@@ -1,0 +1,17 @@
+Teachers_Report_Update_One as "Teachers Report Update One"
+{
+	type = functions
+	form = Teachers
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info "Update One";
+			)
+		}
+	}
+}

@@ -21,6 +21,20 @@ default list Teachers_Report
 					column header = "Actions"
 					success message = "Added"
 				)
+				custom action "Delete"
+				(
+					workflow = Teachers_Report_Delete
+					show action for each record = true
+					column header = "Actions"
+					success message = "Delete"
+				)
+				custom action "Update One"
+				(
+					workflow = Teachers_Report_Update_One
+					show action for each record = true
+					column header = "Actions"
+					success message = "Update One"
+				)
 			)
 		
 }
