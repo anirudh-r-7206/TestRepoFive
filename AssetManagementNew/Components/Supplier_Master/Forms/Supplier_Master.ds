@@ -1,0 +1,147 @@
+form Supplier_Master
+{
+
+		
+				    displayname = "Supplier Master"
+				    Supplier_Details
+				    (
+				        type = section
+				        displayname = "Supplier Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Supplier_Code
+				    (
+				        type = autonumber
+				        displayname = "Supplier Code"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have unique Supplier_Name
+				    (
+				        type = text
+				        displayname = "Supplier Name"
+				        maxchar = 150
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Supplier_Type
+				    (
+				        type = picklist
+				        displayname = "Supplier Type"
+				        values = {"Machinery","Spare Parts","Both"}
+				        initial value = "Spare Parts"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Contact_Person
+				    (
+				        type = text
+				        displayname = "Contact Person"
+				        maxchar = 100
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    must have Email
+				    (
+				        type = email
+				        displayname = "Email"
+				        maxchar = 80
+				        row = 1
+				        column = 1
+				        width = medium
+				        personal data = true
+				    )
+				    Phone
+				    (
+				        type = phonenumber
+				        displayname = "Phone"
+				        row = 1
+				        column = 2
+				        width = medium
+				        personal data = true
+				    )
+				    Address
+				    (
+				        type = textarea
+				        displayname = "Address"
+				        height = 120px
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Payment_Terms
+				    (
+				        type = text
+				        displayname = "Payment Terms"
+				        maxchar = 100
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Lead_Time_Days
+				    (
+				        type = number
+				        displayname = "Lead Time Days"
+				        maxchar = 5
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Status
+				    (
+				        type = picklist
+				        displayname = "Status"
+				        values = {"Active","Inactive"}
+				        initial value = "Active"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Remarks
+				    (
+				        type = textarea
+				        displayname = "Remarks"
+				        height = 100px
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

@@ -1,0 +1,63 @@
+WF_Create_Procurement_Request as "Create Procurement Request"
+{
+
+			
+						    type = functions
+						    form = Spare_Parts_Request
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                if(part_rec.count() > 0)
+						                {
+						                    req_id = insert into Procurement_Request
+						                    [
+						                        Spare_Part = input.Spare_Part
+						                        Supplier = part_rec.Supplier
+						                        Quantity_Requested = input.Quantity_Requested
+						                        Linked_Spare_Request = input.ID
+						                        Procurement_Status = "Open"
+						                        Request_Date = zoho.currentdate
+						                        Reason = "Created from spare request " + input.Request_No
+						                    ];
+						                    input.Procurement_Request = req_id;
+						                    input.Request_Status = "Procurement Required";
+						                    if(input.Request_Type == "Incident" && input.Incident != null)
+						                    {
+						                        inc_rec = Incident[ID == input.Incident];
+						                        if(inc_rec.count() > 0)
+						                        {
+						                            inc_rec.Incident_Status = "Waiting for Spare";
+						                        }
+						                    }
+						                    if(input.Request_Type == "Preventive Maintenance" && input.PM_Work_Order != null)
+						                    {
+						                        pm_rec = Preventive_Maintenance_Work_Order[ID == input.PM_Work_Order];
+						                        if(pm_rec.count() > 0)
+						                        {
+						                            pm_rec.PM_Status = "Waiting for Spare";
+						                        }
+						                    }
+						                    insert into Notification_Log
+						                    [
+						                        Notification_Date_Time = zoho.currenttime
+						                        Recipient_Profile = "Storekeeper"
+						                        Title = "Procurement Required"
+						                        Related_Module = "Procurement Request"
+						                        Related_Record_ID = req_id.toString()
+						                        Message = "Procurement request created for spare part " + part_rec.Part_Name
+						                        Action_Type = "Process Procurement"
+						                        Notification_Status = "New"
+						                    ];
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

@@ -1,0 +1,288 @@
+form Production_Order
+{
+
+		
+				    displayname = "Production Order"
+				    Order_Details
+				    (
+				        type = section
+				        displayname = "Order Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Production_Order_No
+				    (
+				        type = autonumber
+				        displayname = "Production Order No"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Customer
+				    (
+				        type = picklist
+				        displayname = "Customer"
+				        values = Customer_Master[Status == "Active"].ID
+				        displayformat = [Customer_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    must have Order_Date
+				    (
+				        type = date
+				        displayname = "Order Date"
+				        initial value = "${zoho.currentdate}"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Customer_Reference
+				    (
+				        type = text
+				        displayname = "Customer Reference"
+				        maxchar = 100
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Order_Status
+				    (
+				        type = picklist
+				        displayname = "Status"
+				        values = {"Order Placed","Scheduled","Pending Assignment","Assigned - Yet to Start","In Progress","Incident Marked","Completed","Cancelled"}
+				        initial value = "Order Placed"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    End_Product
+				    (
+				        type = text
+				        displayname = "Product Summary"
+				        maxchar = 150
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Requested_Quantity
+				    (
+				        type = number
+				        displayname = "Total Quantity"
+				        maxchar = 12
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Unit
+				    (
+				        type = text
+				        displayname = "Unit"
+				        maxchar = 50
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Required_Delivery_Date
+				    (
+				        type = date
+				        displayname = "Required Delivery Date"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Schedule_Details
+				    (
+				        type = section
+				        displayname = "Schedule Details"
+				        visibility = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Scheduled_Date
+				    (
+				        type = date
+				        displayname = "Scheduled Start Date"
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Scheduled_Start_Time
+				    (
+				        type = time
+				        displayname = "Scheduled Start Time"
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Scheduled_End_Time
+				    (
+				        type = time
+				        displayname = "Scheduled End Time"
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Workspace
+				    (
+				        type = picklist
+				        displayname = "Scheduled Workspace"
+				        values = Workspace_Master[Status == "Active"].ID
+				        displayformat = [Workspace_Name]
+				        searchable = true
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Production_Line
+				    (
+				        type = picklist
+				        displayname = "Scheduled Production Line"
+				        values = Production_Line_Master[Status == "Active"].ID
+				        displayformat = [Line_Name]
+				        searchable = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Assigned_Manager
+				    (
+				        type = picklist
+				        displayname = "Assigned To / Manager"
+				        values = User_Master[Active == true && Creator_Profile == "Manager"].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Actual_Quantity_Produced
+				    (
+				        type = number
+				        displayname = "Actual Quantity Produced"
+				        maxchar = 12
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Completion_Date
+				    (
+				        type = date
+				        displayname = "Completion Date"
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Remarks
+				    (
+				        type = textarea
+				        displayname = "Remarks"
+				        height = 120px
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Product_Details_Section
+				    (
+				        type = section
+				        displayname = "Products"
+				        visibility = false
+				        row = 3
+				        column = 1
+				        width = medium
+				    )
+				    Product_Details
+				    (
+				        type = grid
+				        displayname = "Products"
+				        defaultrow = 1
+				        maxrow = 50
+				        must have Product_Name
+				        (
+				            type = text
+				            displayname = "Product Name"
+				            maxchar = 150
+				        )
+				        must have Product_Quantity
+				        (
+				            type = number
+				            displayname = "Quantity"
+				            maxchar = 12
+				        )
+				        row = 3
+				        column = 1
+				        width = medium
+				    )
+				    Customer_Tools_Section
+				    (
+				        type = section
+				        displayname = "Customer Tools"
+				        visibility = false
+				        row = 4
+				        column = 1
+				        width = medium
+				    )
+				    Customer_Tools
+				    (
+				        type = grid
+				        displayname = "Customer Tools"
+				        defaultrow = 0
+				        maxrow = 50
+				        must have Tool_Name
+				        (
+				            type = text
+				            displayname = "Tool Name"
+				            maxchar = 150
+				        )
+				        Tool_Quantity
+				        (
+				            type = number
+				            displayname = "Tool Quantity"
+				            maxchar = 10
+				        )
+				        Tool_Description
+				        (
+				            type = textarea
+				            displayname = "Description / Condition"
+				            height = 80px
+				        )
+				        row = 4
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

@@ -1,0 +1,40 @@
+WF_Create_Spare_Request_Issue as "Create Spare Request Issue"
+{
+
+			
+						    type = functions
+						    form = Procurement_Request
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                if(input.Linked_Spare_Request != null)
+						                {
+						                    spare_req = Spare_Parts_Request[ID == input.Linked_Spare_Request];
+						                    if(spare_req.count() > 0)
+						                    {
+						                        spare_req.Request_Status = "Received";
+						                        spare_req.Procurement_Request = input.ID;
+						                        insert into Notification_Log
+						                        [
+						                            Notification_Date_Time = zoho.currenttime
+						                            Recipient_Profile = "Asset_Manager"
+						                            Title = "Spare Request Ready"
+						                            Message = "Linked spare request for procurement #" + input.Procurement_Request_No + " is ready for issue."
+						                            Related_Module = "Spare Parts Request"
+						                            Related_Record_ID = spare_req.ID.toString()
+						                            Action_Type = "Review Spare Request"
+						                            Notification_Status = "New"
+						                        ];
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

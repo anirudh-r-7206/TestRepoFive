@@ -1,0 +1,139 @@
+form PM_Schedule
+{
+
+		
+				    displayname = "Preventive Maintenance Schedule"
+				    Schedule_Details
+				    (
+				        type = section
+				        displayname = "Schedule Details"
+				        row = 1
+				        column = 0
+				    )
+				    Schedule_No
+				    (
+				        type = autonumber
+				        displayname = "Schedule No"
+				        start index = 1
+				        row = 1
+				        column = 1
+				    )
+				    must have Asset
+				    (
+				        type = picklist
+				        displayname = "Asset"
+				        values = Asset_Master[Active == true].ID
+				        displayformat = [Asset_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Frequency
+				    (
+				        type = picklist
+				        displayname = "Frequency"
+				        values = {"Weekly","Monthly","Yearly"}
+				        initial value = "Monthly"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    must have Start_Date
+				    (
+				        type = date
+				        displayname = "Start Date"
+				        initial value = "${zoho.currentdate}"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Next_Due_Date
+				    (
+				        type = date
+				        displayname = "Next Due Date"
+				        initial value = "${zoho.currentdate}"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Schedule_Status
+				    (
+				        type = picklist
+				        displayname = "Schedule Status"
+				        values = {"Active","Inactive"}
+				        initial value = "Active"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Assignment_Defaults
+				    (
+				        type = section
+				        displayname = "Assignment Defaults"
+				        visibility = true
+				        row = 2
+				        column = 1
+				    )
+				    Default_Technician
+				    (
+				        type = picklist
+				        displayname = "Default Technician"
+				        values = User_Master[Active == true && Creator_Profile == "Technician"].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Production_Line_Manager
+				    (
+				        type = picklist
+				        displayname = "Production Line Manager"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Last_Work_Order_Generated_Date
+				    (
+				        type = date
+				        displayname = "Last Work Order Generated Date"
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

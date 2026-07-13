@@ -1,0 +1,38 @@
+PM_Schedule_On_User_Input as "PM Schedule On User Input"
+{
+
+			
+						    type = form
+						    form = Preventive_Maintenance_Work_Order
+						    record event = on add or edit
+						
+						    on user input of PM_Schedule
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.PM_Schedule != null)
+						                {
+						                    sched = PM_Schedule[ID == input.PM_Schedule];
+						                    if(sched.count() > 0)
+						                    {
+						                        input.Asset = sched.Asset;
+						                        input.Assigned_Technician = sched.Default_Technician;
+						                        input.Assigned_Start_Date = sched.Next_Due_Date;
+						                        if(input.Asset != null)
+						                        {
+						                            asset_rec = Asset_Master[ID == input.Asset];
+						                            if(asset_rec.count() > 0)
+						                            {
+						                                input.Production_Line = asset_rec.Production_Line;
+						                            }
+						                        }
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

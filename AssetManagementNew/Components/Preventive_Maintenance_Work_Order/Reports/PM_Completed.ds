@@ -1,0 +1,32 @@
+list PM_Completed
+{
+
+		
+				    displayName = "PM Completed"
+				    show all rows from Preventive_Maintenance_Work_Order [PM_Status == "Completed"]
+				    (
+				        PM_Work_Order_No as "PM Work Order No"
+				        PM_Schedule as "PM Schedule"
+				        Asset
+				        Production_Line as "Production Line"
+				        Assigned_Technician as "Assigned Technician"
+				        Completion_Date_Time as "Completion Date Time"
+				        Completion_Remarks as "Completion Remarks"
+				        PM_Status as "PM Status"
+				    )
+				    filters
+				    (
+				        PM_Schedule
+				        Asset
+				        Production_Line
+				        Assigned_Technician
+				        Completion_Date_Time
+				        PM_Status
+				    )
+				    sort by
+				    (
+				        Completion_Date_Time descending
+				    )
+				
+		
+}

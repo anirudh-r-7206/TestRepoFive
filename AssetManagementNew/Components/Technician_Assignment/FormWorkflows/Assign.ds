@@ -1,0 +1,46 @@
+Assign as "Validate Technician Assignment"
+{
+
+			
+						    type = form
+						    form = Technician_Assignment
+						    record event = on add
+						
+						    on validate
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                tech_rec = User_Master[ID == input.Technician && Active == true && Creator_Profile == "Technician"];
+						                if(tech_rec.count() == 0)
+						                {
+						                    alert "Select an active technician.";
+						                    cancel submit;
+						                }
+						                if(input.Assignment_Type == "Incident" && input.Incident == null)
+						                {
+						                    alert "Select the incident to assign.";
+						                    cancel submit;
+						                }
+						                if(input.Assignment_Type == "RCA Analysis" && input.RCA_Report == null)
+						                {
+						                    alert "Select the RCA report to assign.";
+						                    cancel submit;
+						                }
+						                if(input.Assignment_Type == "Preventive Maintenance" && input.PM_Work_Order == null)
+						                {
+						                    alert "Select the PM work order to assign.";
+						                    cancel submit;
+						                }
+						                if(input.Assignment_Type == "Production Order" && input.Production_Order == null)
+						                {
+						                    alert "Select the production order to assign.";
+						                    cancel submit;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

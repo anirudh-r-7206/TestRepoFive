@@ -1,0 +1,63 @@
+WF_Mark_Procurement_Received as "Mark Procurement Received"
+{
+
+			
+						    type = functions
+						    form = Procurement_Request
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                received_qty = ifnull(input.Received_Quantity,0);
+						                if(received_qty <= 0)
+						                {
+						                    received_qty = ifnull(input.Quantity_Requested,0);
+						                    input.Received_Quantity = received_qty;
+						                }
+						                if(received_qty > 0)
+						                {
+						                    part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                    if(part_rec.count() > 0)
+						                    {
+						                        part_rec.Available_Quantity = ifnull(part_rec.Available_Quantity,0) + received_qty;
+						                    }
+						                    input.Received_Date = zoho.currentdate;
+						                    if(received_qty >= ifnull(input.Quantity_Requested,0))
+						                    {
+						                        input.Procurement_Status = "Received";
+						                    }
+						                    else
+						                    {
+						                        input.Procurement_Status = "Ordered";
+						                    }
+						                    if(input.Linked_Spare_Request != null)
+						                    {
+						                        spare_req = Spare_Parts_Request[ID == input.Linked_Spare_Request];
+						                        if(spare_req.count() > 0)
+						                        {
+						                            spare_req.Request_Status = "Received";
+						                            spare_req.Procurement_Request = input.ID;
+						                        }
+						                    }
+						                    insert into Notification_Log
+						                    [
+						                        Notification_Date_Time = zoho.currenttime
+						                        Recipient_Profile = "Storekeeper"
+						                        Title = "Procurement Received"
+						                        Message = "Received " + received_qty.toString() + " units for procurement request #" + input.Procurement_Request_No + "."
+						                        Related_Module = "Procurement Request"
+						                        Related_Record_ID = input.ID.toString()
+						                        Action_Type = "Process Procurement"
+						                        Notification_Status = "New"
+						                    ];
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

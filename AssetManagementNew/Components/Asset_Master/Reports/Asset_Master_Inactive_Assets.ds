@@ -1,0 +1,39 @@
+list Asset_Master_Inactive_Assets
+{
+
+		
+				    displayName = "Inactive Assets"
+				    show all rows from Asset_Master [Asset_Status == "Inactive"]
+				    (
+				        Asset_ID as "Asset ID"
+				        Asset_Name as "Asset Name"
+				        Asset_Type as "Asset Type"
+				        Serial_Number as "Serial Number"
+				        Supplier
+				        Asset_Status as "Asset Status"
+				        Operational_Status as "Operational Status"
+				        Criticality
+				        Active
+				        custom action "Assign Workspace Line"
+				        (
+				            workflow = WF_Open_Asset_Location_Assignment
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Opening asset location assignment..."
+				        )
+				    )
+				    filters
+				    (
+				        Asset_Type
+				        Asset_Status
+				        Operational_Status
+				        Criticality
+				        Active
+				    )
+				    sort by
+				    (
+				        Asset_Name ascending
+				    )
+				
+		
+}

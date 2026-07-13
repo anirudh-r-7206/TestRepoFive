@@ -1,0 +1,36 @@
+Incident_On_User_Input as "Incident On User Input"
+{
+
+			
+						    type = form
+						    form = RCA_Report
+						    record event = on add or edit
+						
+						    on user input of Incident
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Incident != null)
+						                {
+						                    inc_rec = Incident[ID == input.Incident];
+						                    if(inc_rec.count() > 0)
+						                    {
+						                        input.Production_Line = inc_rec.Production_Line;
+						                        if(input.Production_Line != null)
+						                        {
+						                            line_rec = Production_Line_Master[ID == input.Production_Line];
+						                            if(line_rec.count() > 0)
+						                            {
+						                                input.Production_Line_Manager = line_rec.Line_Manager;
+						                            }
+						                        }
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

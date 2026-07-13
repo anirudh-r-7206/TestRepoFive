@@ -1,0 +1,33 @@
+default list All_Spare_Part_Usage
+{
+
+		
+				    displayName = "All Spare Part Usage"
+				    show all rows from Spare_Part_Usage
+				    (
+				        Usage_No as "Usage No"
+				        Usage_Date as "Usage Date"
+				        Spare_Part as "Spare Part"
+				        Quantity_Used as "Quantity Used"
+				        Usage_Context as "Usage Context"
+				        Incident
+				        PM_Work_Order as "PM Work Order"
+				        Asset
+				        Requested_By as "Requested By"
+				        Issued_By as "Issued By"
+				        Spare_Request as "Spare Request"
+				    )
+				    filters
+				    (
+				        Usage_Date
+				        Spare_Part
+				        Usage_Context
+				        Asset
+				    )
+				    sort by
+				    (
+				        Usage_Date descending
+				    )
+				
+		
+}

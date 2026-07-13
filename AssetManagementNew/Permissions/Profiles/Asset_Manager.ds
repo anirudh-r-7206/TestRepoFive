@@ -1,0 +1,90 @@
+"Asset_Manager"
+{
+
+	
+		    name        = "Asset_Manager"
+		    type        = Users_Permissions
+		    permissions = { Chat:true, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+		    description = "Asset Manager profile for asset master/location assignment, asset status oversight, spare/procurement oversight, and asset history."
+		
+		    ModulePermissions
+		    {
+		        Supplier_Master
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Suppliers={"View"}
+		                Active_Suppliers={"View"}
+		            }
+		        }
+		        Asset_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Asset_Master_All_Assets={"View"}
+		                Asset_Master_Active_Assets={"View"}
+		                Asset_Master_Inactive_Assets={"View"}
+		            }
+		        }
+		        Asset_Location_Assignment
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Spare_Parts_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Parts={"View"}
+		                Available_Spare_Parts={"View"}
+		                Low_Stock_Spare_Parts={"View"}
+		            }
+		        }
+		        Spare_Parts_Request
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Pending_Spare_Requests={"View"}
+		            }
+		        }
+		        Procurement_Request
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Procurement_Requests={"View"}
+		                Open_Procurement_Requests={"View"}
+		            }
+		        }
+		        Spare_Part_Usage
+		        {
+		            enabled = Viewall,Tab,View,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Part_Usage={"View"}
+		            }
+		        }
+		        Asset_History
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Asset_History={"View"}
+		            }
+		        }
+		        Asset_Manager_Dashboard { enabled = tab }
+		    }
+		
+	
+}

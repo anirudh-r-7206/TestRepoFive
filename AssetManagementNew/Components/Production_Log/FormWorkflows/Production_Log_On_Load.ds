@@ -1,0 +1,55 @@
+Production_Log_On_Load as "Production Log On Load"
+{
+
+			
+						    type = form
+						    form = Production_Log
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                disable Production_Order;
+						                disable Workspace;
+						                disable Production_Line;
+						                disable Started_By;
+						                if(input.Start_Date_Time == null)
+						                {
+						                    input.Start_Date_Time = zoho.currenttime;
+						                }
+						                if(input.Production_Order != null)
+						                {
+						                    order_rec = Production_Order[ID == input.Production_Order];
+						                    if(order_rec.count() > 0)
+						                    {
+						                        input.Workspace = order_rec.Workspace;
+						                        input.Production_Line = order_rec.Production_Line;
+						                    }
+						                }
+						                current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+						                if(current_user.count() > 0)
+						                {
+						                    if(input.Started_By == null)
+						                    {
+						                        input.Started_By = current_user.ID;
+						                    }
+						                    if(input.Completion_Date_Time != null && input.Completed_By == null)
+						                    {
+						                        input.Completed_By = current_user.ID;
+						                    }
+						                }
+						                if(input.Log_Status == "Completed")
+						                {
+						                    disable Log_Status;
+						                    disable Completion_Date_Time;
+						                    disable Completed_By;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

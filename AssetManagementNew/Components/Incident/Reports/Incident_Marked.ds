@@ -1,0 +1,40 @@
+default list Incident_Marked
+{
+
+		
+				    displayName = "Incident Marked"
+				    show all rows from Incident [Incident_Status == "Incident Marked"]
+				    (
+				        Incident_No as "Incident No"
+				        Production_Order as "Production Order"
+				        Asset
+				        Production_Line as "Production Line"
+				        Incident_Date_Time as "Incident Date Time"
+				        Severity
+				        Incident_Status as "Status"
+				        Assigned_Technician as "Assigned Technician"
+				        custom action "Assign Technician"
+				        (
+				            workflow = WF_Open_Technician_Assignment
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Opening technician assignment"
+				            condition = (Incident_Status == "Incident Marked")
+				        )
+				    )
+				    filters
+				    (
+				        Production_Order
+				        Asset
+				        Production_Line
+				        Severity
+				        Incident_Status
+				        Incident_Date_Time
+				    )
+				    sort by
+				    (
+				        Incident_Date_Time descending
+				    )
+				
+		
+}

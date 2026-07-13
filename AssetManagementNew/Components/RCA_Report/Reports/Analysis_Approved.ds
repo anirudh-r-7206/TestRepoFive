@@ -1,0 +1,34 @@
+list Analysis_Approved
+{
+
+		
+				    displayName = "Analysis Approved"
+				    show all rows from RCA_Report [Analysis_Status == "Approved"]
+				    (
+				        RCA_No as "RCA No"
+				        Incident
+				        Production_Line as "Production Line"
+				        Production_Line_Manager as "Production Line Manager"
+				        Analysis_Technician as "Analysis Technician"
+				        Analysis_Completion_Date_Time as "Analysis Completion Date Time"
+				        Approved_By as "Approved By"
+				        Approved_On as "Approved On"
+				        Analysis_Status as "Analysis Status"
+				    )
+				    filters
+				    (
+				        Incident
+				        Production_Line
+				        Production_Line_Manager
+				        Analysis_Technician
+				        Approved_By
+				        Approved_On
+				        Analysis_Status
+				    )
+				    sort by
+				    (
+				        Approved_On descending
+				    )
+				
+		
+}

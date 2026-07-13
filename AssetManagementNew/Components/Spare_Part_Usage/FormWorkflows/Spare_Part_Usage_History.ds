@@ -1,0 +1,57 @@
+Spare_Part_Usage_History as "Spare Part Usage History"
+{
+
+			
+						    type = form
+						    form = Spare_Part_Usage
+						    record event = on add
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                partName = "";
+						                partRec = Spare_Parts_Master[ID == input.Spare_Part];
+						                if(partRec.ID != null)
+						                {
+						                    partName = partRec.Part_Name;
+						                }
+						                usageRemarks = "Spare part used: " + partName + ", Quantity: " + input.Quantity_Used.toString() + ", Context: " + input.Usage_Context + ". " + ifnull(input.Remarks,"");
+						                if(input.Asset != null)
+						                {
+						                    insert into Asset_History
+						                    [
+						                        Asset = input.Asset
+						                        Related_Module = "Spare Part Usage"
+						                        Related_Record_ID = input.ID.toString()
+						                        Action_Performed = "Spare parts issued and replaced"
+						                        Performed_By_Email = zoho.loginuser
+						                        Action_Date_Time = zoho.currenttime
+						                        Remarks = usageRemarks
+						                    ];
+						                }
+						                if(input.Usage_Context == "Incident" && input.Incident != null)
+						                {
+						                    incidentRec = Incident[ID == input.Incident];
+						                    if(incidentRec.ID != null && incidentRec.Production_Order != null)
+						                    {
+						                        insert into Project_History
+						                        [
+						                            Production_Order = incidentRec.Production_Order
+						                            Related_Module = "Spare Parts Request"
+						                            Related_Record_ID = input.ID.toString()
+						                            Action_Performed = "Spare Parts Usage"
+						                            Performed_By_Email = zoho.loginuser
+						                            Action_Date_Time = zoho.currenttime
+						                            Remarks = usageRemarks
+						                        ];
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

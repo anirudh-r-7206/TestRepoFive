@@ -1,0 +1,27 @@
+list Active_Customers
+{
+
+		
+				    displayName = "Active Customers"
+				    show all rows from Customer_Master [Status == "Active"]
+				    (
+				        Customer_Code as "Customer Code"
+				        Customer_Name as "Customer Name"
+				        Contact_Person as "Contact Person"
+				        Email
+				        Phone
+				        Industry_Segment as "Industry Segment"
+				        Status
+				    )
+				    filters
+				    (
+				        Industry_Segment
+				        Status
+				    )
+				    sort by
+				    (
+				        Customer_Name ascending
+				    )
+				
+		
+}

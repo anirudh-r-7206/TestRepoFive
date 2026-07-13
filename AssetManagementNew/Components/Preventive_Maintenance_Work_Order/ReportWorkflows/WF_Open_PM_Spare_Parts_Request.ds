@@ -1,0 +1,22 @@
+WF_Open_PM_Spare_Parts_Request as "Open PM Spare Parts Request"
+{
+
+			
+						    type = functions
+						    form = Preventive_Maintenance_Work_Order
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                input.PM_Status = "Waiting for Spare";
+						                openUrl("#Form:Spare_Parts_Request?Request_Type=Preventive Maintenance&PM_Work_Order=" + input.ID + "&Asset=" + input.Asset, "same window");
+						            )
+						        }
+						    }
+						
+			
+}

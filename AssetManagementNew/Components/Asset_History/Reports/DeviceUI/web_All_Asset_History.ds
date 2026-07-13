@@ -1,0 +1,18 @@
+report All_Asset_History
+{
+
+		
+				    quickview
+				    (
+				        layout ( type = -1 datablock1 ( layout type = -1 fields ( History_No Asset Related_Module Related_Record_ID Action_Performed History_Type Action_Date_Time History_Date Performed_By_Email ) ) )
+				        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+				        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+				    )
+				    detailview
+				    (
+				        layout ( type = 1 datablock1 ( layout type = -2 fields ( History_No Asset Related_Module Related_Record_ID Action_Performed History_Type Action_Date_Time History_Date Performed_By_Email ) ) )
+				        menu ( header ( Edit Duplicate Delete ) )
+				    )
+				
+		
+}

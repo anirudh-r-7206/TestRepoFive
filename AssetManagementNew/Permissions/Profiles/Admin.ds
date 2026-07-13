@@ -1,0 +1,281 @@
+"Admin"
+{
+
+	
+		    name        = "Admin"
+		    type        = Users_Permissions
+		    permissions = { Chat:true, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:false }
+		    description = "Custom admin profile for full app administration and user management through User Master."
+		
+		    ModulePermissions
+		    {
+		        Workgroup_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Workgroup_Master_All_Workgroups={"View","Edit","Delete"}
+		            }
+		        }
+		        Update_Workgroup_Status
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Skill_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Skills={"View","Edit","Delete"}
+		            }
+		        }
+		        Role_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Roles={"View","Edit","Delete"}
+		            }
+		        }
+		        User_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Users_Master={"View","Edit","Delete"}
+		                Active_Technicians={"View","Edit","Delete"}
+		                Available_Technicians={"View","Edit","Delete"}
+		            }
+		        }
+		        Add_Users
+		        {
+		            enabled = Create,Tab
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Users={"View"}
+		            }
+		        }
+		        Supplier_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Suppliers={"View","Edit","Delete"}
+		                Active_Suppliers={"View","Edit","Delete"}
+		            }
+		        }
+		        Customer_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Customers={"View","Edit","Delete"}
+		                Active_Customers={"View","Edit","Delete"}
+		            }
+		        }
+		        Workspace_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Workspaces={"View","Edit","Delete"}
+		            }
+		        }
+		        Production_Line_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Production_Lines={"View","Edit","Delete"}
+		                Active_Production_Lines={"View","Edit","Delete"}
+		                Lines_By_Workspace={"View","Edit","Delete"}
+		            }
+		        }
+		        Asset_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Asset_Master_All_Assets={"View","Edit","Delete"}
+		                Asset_Master_Active_Assets={"View","Edit","Delete"}
+		                Asset_Master_Inactive_Assets={"View","Edit","Delete"}
+		            }
+		        }
+		        Asset_Location_Assignment
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Spare_Parts_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Parts={"View","Edit","Delete"}
+		                Available_Spare_Parts={"View","Edit","Delete"}
+		                Low_Stock_Spare_Parts={"View","Edit","Delete"}
+		            }
+		        }
+		        Spare_Part_Usage
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Part_Usage={"View","Edit","Delete"}
+		            }
+		        }
+		        Production_Order
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Order_Placed={"View","Edit","Delete"}
+		                Scheduled_Production_Orders={"View","Edit","Delete"}
+		                Pending_Assignment={"View","Edit","Delete"}
+		                Assigned_Yet_To_Start_Production={"View","Edit","Delete"}
+		                Production_In_Progress={"View","Edit","Delete"}
+		                Completed_Production_Orders={"View","Edit","Delete"}
+		            }
+		        }
+		        Customer_Tool
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Schedule_Production
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Production_Log
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Production_Logs={"View","Edit","Delete"}
+		            }
+		        }
+		        Incident
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Incident_Marked={"View","Edit","Delete"}
+		                Incident_Assigned_Yet_To_Start={"View","Edit","Delete"}
+		                Incident_In_Progress={"View","Edit","Delete"}
+		                Completed_Incidents={"View","Edit","Delete"}
+		            }
+		        }
+		        Technician_Assignment
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Spare_Parts_Request
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Pending_Spare_Requests={"View","Edit","Delete"}
+		            }
+		        }
+		        Procurement_Request
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Procurement_Requests={"View","Edit","Delete"}
+		                Open_Procurement_Requests={"View","Edit","Delete"}
+		            }
+		        }
+		        RCA_Report
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Pending_Analysis_Assignment={"View","Edit","Delete"}
+		                Analysis_Assigned_Yet_To_Start={"View","Edit","Delete"}
+		                Analysis_In_Progress={"View","Edit","Delete"}
+		                Pending_Analysis_Approval={"View","Edit","Delete"}
+		                Analysis_Approved={"View","Edit","Delete"}
+		            }
+		        }
+		        PM_Schedule
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Active_PM_Schedules={"View","Edit","Delete"}
+		            }
+		        }
+		        Preventive_Maintenance_Work_Order
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Import,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                PM_Pending_Assignment={"View","Edit","Delete"}
+		                PM_Assigned_Yet_To_Start={"View","Edit","Delete"}
+		                PM_In_Progress={"View","Edit","Delete"}
+		                PM_Completed={"View","Edit","Delete"}
+		            }
+		        }
+		        Project_History
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Project_History={"View","Edit","Delete"}
+		            }
+		        }
+		        Asset_History
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Asset_History={"View","Edit","Delete"}
+		            }
+		        }
+		        Notification_Log
+		        {
+		            enabled = Create,Viewall,Modifyall,Delete,Export,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Notifications={"View","Edit","Delete"}
+		                My_New_Notifications={"View","Edit","Delete"}
+		            }
+		        }
+		        Machine_Operator_Dashboard { enabled = tab }
+		        Technician_Dashboard { enabled = tab }
+		        Maintenance_Planner_Dashboard { enabled = tab }
+		        Storekeeper_Dashboard { enabled = tab }
+		        Asset_Manager_Dashboard { enabled = tab }
+		        Manager_Dashboard { enabled = tab }
+		        Admin_Dashboard { enabled = tab }
+		    }
+		
+	
+}

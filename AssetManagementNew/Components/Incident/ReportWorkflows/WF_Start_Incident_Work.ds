@@ -1,0 +1,30 @@
+WF_Start_Incident_Work as "Start Incident Work"
+{
+
+			
+						    type = functions
+						    form = Incident
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                input.Start_Date_Time = zoho.currenttime;
+						                input.Incident_Status = "In Progress";
+						                insert into Project_History
+						                [
+						                    Production_Order = input.Production_Order
+						                    Event_Type = "Incident Work Started"
+						                    Event_Date = zoho.currentdate
+						                    Event_Details = "Work started for incident " + input.Incident_No
+						                    Recorded_By = zoho.loginuser
+						                ];
+						            )
+						        }
+						    }
+						
+			
+}

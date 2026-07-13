@@ -1,0 +1,25 @@
+Customer_Tool_On_Validate as "Customer Tool On Validate"
+{
+
+			
+						    type = form
+						    form = Customer_Tool
+						    record event = on add or edit
+						
+						    on validate
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(ifnull(input.Quantity,0) <= 0)
+						                {
+						                    alert "Quantity must be greater than zero.";
+						                    cancel submit;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

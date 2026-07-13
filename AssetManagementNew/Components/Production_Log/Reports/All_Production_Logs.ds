@@ -1,0 +1,38 @@
+default list All_Production_Logs
+{
+
+		
+				    displayName = "All Production Logs"
+				    show all rows from Production_Log
+				    (
+				        Log_No as "Log No"
+				        Production_Order as "Production Order"
+				        Workspace
+				        Production_Line as "Production Line"
+				        Incident
+				        Asset
+				        Start_Date_Time as "Start Date Time"
+				        Started_By as "Started By"
+				        Log_Status as "Log Status"
+				        Completion_Date_Time as "Completion Date Time"
+				        Completed_By as "Completed By"
+				        Quantity_Produced as "Quantity Produced"
+				        Downtime_Minutes as "Downtime Minutes"
+				    )
+				    filters
+				    (
+				        Production_Order
+				        Workspace
+				        Production_Line
+				        Incident
+				        Asset
+				        Log_Status
+				        Start_Date_Time
+				    )
+				    sort by
+				    (
+				        Start_Date_Time descending
+				    )
+				
+		
+}

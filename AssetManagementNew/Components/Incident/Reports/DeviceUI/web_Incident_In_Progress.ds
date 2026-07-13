@@ -1,0 +1,18 @@
+report Incident_In_Progress
+{
+
+		
+				    quickview
+				    (
+				        layout ( type = -1 datablock1 ( layout type = -1 fields ( Incident_No Production_Order Asset Production_Line Incident_Date_Time Severity Incident_Status Assigned_Technician Start_Date_Time ) ) )
+				        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+				        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+				    )
+				    detailview
+				    (
+				        layout ( type = 1 datablock1 ( layout type = -2 fields ( Incident_No Production_Order Asset Production_Line Incident_Date_Time Severity Incident_Status Assigned_Technician Start_Date_Time ) ) )
+				        menu ( header ( Edit Duplicate Delete ) )
+				    )
+				
+		
+}

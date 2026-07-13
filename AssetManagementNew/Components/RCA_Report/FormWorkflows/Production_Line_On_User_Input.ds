@@ -1,0 +1,28 @@
+Production_Line_On_User_Input as "Production Line On User Input"
+{
+
+			
+						    type = form
+						    form = RCA_Report
+						    record event = on add or edit
+						
+						    on user input of Production_Line
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Production_Line != null)
+						                {
+						                    line_rec = Production_Line_Master[ID == input.Production_Line];
+						                    if(line_rec.count() > 0)
+						                    {
+						                        input.Production_Line_Manager = line_rec.Line_Manager;
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

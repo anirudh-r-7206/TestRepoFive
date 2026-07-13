@@ -1,0 +1,18 @@
+report Active_PM_Schedules
+{
+
+		
+				    quickview
+				    (
+				        layout ( type = -1 datablock1 ( layout type = -1 fields ( Schedule_No Asset Frequency Start_Date Next_Due_Date Default_Technician Production_Line_Manager Schedule_Status Last_Work_Order_Generated_Date ) ) )
+				        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+				        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+				    )
+				    detailview
+				    (
+				        layout ( type = 1 datablock1 ( layout type = -2 fields ( Schedule_No Asset Frequency Start_Date Next_Due_Date Default_Technician Production_Line_Manager Schedule_Status Last_Work_Order_Generated_Date ) ) )
+				        menu ( header ( Edit Duplicate Delete ) )
+				    )
+				
+		
+}

@@ -1,0 +1,34 @@
+default list All_Asset_History
+{
+
+		
+				    displayName = "All Asset History"
+				    show all rows from Asset_History
+				    (
+				        History_No as "History No"
+				        Asset
+				        Related_Module as "Related Module"
+				        Related_Record_ID as "Related Record ID"
+				        Action_Performed as "Action Performed"
+				        History_Type as "History Type"
+				        Action_Date_Time as "Action Date Time"
+				        History_Date as "History Date"
+				        Performed_By_Email as "Performed By Email"
+				    )
+				    filters
+				    (
+				        Asset
+				        Related_Module
+				        Action_Date_Time
+				        History_Date
+				        Performed_By_Email
+				    )
+				    sort by
+				    (
+				        Action_Date_Time descending
+				        History_Date descending
+				        History_No descending
+				    )
+				
+		
+}

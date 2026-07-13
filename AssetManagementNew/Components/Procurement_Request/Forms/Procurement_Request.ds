@@ -1,0 +1,186 @@
+form Procurement_Request
+{
+
+		
+				    displayname = "Procurement Request"
+				    Procurement_Details
+				    (
+				        type = section
+				        displayname = "Procurement Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Procurement_Request_No
+				    (
+				        type = autonumber
+				        displayname = "Procurement No"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Linked_Spare_Request
+				    (
+				        type = picklist
+				        displayname = "Spare Request"
+				        values = Spare_Parts_Request.ID
+				        displayformat = [Request_No]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Spare_Part
+				    (
+				        type = picklist
+				        displayname = "Spare Part"
+				        values = Spare_Parts_Master[Status == "Active"].ID
+				        displayformat = [Part_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    must have Supplier
+				    (
+				        type = picklist
+				        displayname = "Supplier"
+				        values = Supplier_Master[Status == "Active"].ID
+				        displayformat = [Supplier_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Quantity_Requested
+				    (
+				        type = number
+				        displayname = "Quantity"
+				        maxchar = 10
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Requested_By
+				    (
+				        type = picklist
+				        displayname = "Requested By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Request_Date
+				    (
+				        type = date
+				        displayname = "Requested On"
+				        initial value = "${zoho.currentdate}"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Expected_Receipt_Date
+				    (
+				        type = date
+				        displayname = "Expected Receipt Date"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Procurement_Status
+				    (
+				        type = picklist
+				        displayname = "Procurement Status"
+				        values = {"Open","Ordered","Received","Closed"}
+				        initial value = "Open"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Supplier_Email
+				    (
+				        type = email
+				        displayname = "Supplier Email"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Reason
+				    (
+				        type = textarea
+				        displayname = "Remarks"
+				        height = 100px
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Receipt_Details
+				    (
+				        type = section
+				        displayname = "Receipt Details"
+				        visibility = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Received_Quantity
+				    (
+				        type = number
+				        displayname = "Received Quantity"
+				        maxchar = 10
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Received_Date
+				    (
+				        type = date
+				        displayname = "Received On"
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Receipt_Remarks
+				    (
+				        type = textarea
+				        displayname = "Receipt Remarks"
+				        height = 100px
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

@@ -1,0 +1,52 @@
+default list All_Procurement_Requests
+{
+
+		
+				    displayName = "All Procurement Requests"
+				    show all rows from Procurement_Request
+				    (
+				        Procurement_Request_No as "Procurement No"
+				        Linked_Spare_Request as "Spare Request"
+				        Spare_Part as "Spare Part"
+				        Supplier
+				        Quantity_Requested as "Quantity"
+				        Requested_By as "Requested By"
+				        Request_Date as "Requested On"
+				        Expected_Receipt_Date as "Expected Receipt Date"
+				        Procurement_Status as "Procurement Status"
+				        Supplier_Email as "Supplier Email"
+				        Received_Quantity as "Received Quantity"
+				        Received_Date as "Received On"
+				        custom action "Mark Received"
+				        (
+				            workflow = WF_Mark_Procurement_Received
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Receipt marked"
+				            condition = (Procurement_Status == "Open" || Procurement_Status == "Ordered")
+				        )
+				        custom action "Create Spare Request Issue"
+				        (
+				            workflow = WF_Create_Spare_Request_Issue
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Linked spare request updated"
+				            condition = (Procurement_Status == "Received" && Linked_Spare_Request is not null)
+				        )
+				    )
+				    filters
+				    (
+				        Spare_Part
+				        Supplier
+				        Requested_By
+				        Request_Date
+				        Expected_Receipt_Date
+				        Procurement_Status
+				    )
+				    sort by
+				    (
+				        Request_Date descending
+				    )
+				
+		
+}

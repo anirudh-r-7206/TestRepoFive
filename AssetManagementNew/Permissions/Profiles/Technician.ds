@@ -1,0 +1,73 @@
+"Technician"
+{
+
+	
+		    name        = "Technician"
+		    type        = Users_Permissions
+		    permissions = { Chat:true, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+		    description = "Technician profile for assigned incident/PM execution, spare requests, and assigned RCA analysis."
+		
+		    ModulePermissions
+		    {
+		        Asset_Master
+		        {
+		            enabled = Viewall,Tab,View,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Asset_Master_All_Assets={"View"}
+		                Asset_Master_Active_Assets={"View"}
+		            }
+		        }
+		        Spare_Parts_Master
+		        {
+		            enabled = Viewall,Tab,View,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Parts={"View"}
+		                Available_Spare_Parts={"View"}
+		            }
+		        }
+		        Incident
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Incident_Assigned_Yet_To_Start={"View"}
+		                Incident_In_Progress={"View"}
+		                Completed_Incidents={"View"}
+		            }
+		        }
+		        Preventive_Maintenance_Work_Order
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                PM_Assigned_Yet_To_Start={"View"}
+		                PM_In_Progress={"View"}
+		                PM_Completed={"View"}
+		            }
+		        }
+		        Spare_Parts_Request
+		        {
+		            enabled = Create,Viewall,Tab,View,Search
+		            allFieldsVisible = true
+		        }
+		        RCA_Report
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Analysis_Assigned_Yet_To_Start={"View"}
+		                Analysis_In_Progress={"View"}
+		            }
+		        }
+		        Technician_Dashboard { enabled = tab }
+		    }
+		
+	
+}

@@ -1,0 +1,17 @@
+default list All_Roles
+{
+
+		
+				    displayName = "All Roles"
+				    show all rows from Role_Master
+				    (
+				        Role_Code as "Role Code"
+				        Role_Name as "Role"
+				    )
+				    sort by
+				    (
+				        Role_Name ascending
+				    )
+				
+		
+}

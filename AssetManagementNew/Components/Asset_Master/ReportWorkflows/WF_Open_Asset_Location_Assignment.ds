@@ -1,0 +1,21 @@
+WF_Open_Asset_Location_Assignment as "Open Asset Location Assignment"
+{
+
+			
+						    type = functions
+						    form = Asset_Master
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                openUrl("#Form:Asset_Location_Assignment?Asset=" + input.ID, "same window");
+						            )
+						        }
+						    }
+						
+			
+}

@@ -1,0 +1,28 @@
+Request_Type_On_User_Input as "Request Type On User Input"
+{
+
+			
+						    type = form
+						    form = Procurement_Request
+						    record event = on add or edit
+						
+						    on user input of Spare_Part
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Spare_Part != null)
+						                {
+						                    part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                    if(part_rec.count() > 0 && input.Supplier == null)
+						                    {
+						                        input.Supplier = part_rec.Supplier;
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

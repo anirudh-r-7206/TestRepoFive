@@ -1,0 +1,73 @@
+form Workspace_Master
+{
+
+		
+				    displayname = "Workspace Master"
+				    Workspace_Details
+				    (
+				        type = section
+				        displayname = "Workspace Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Workspace_Code
+				    (
+				        type = autonumber
+				        displayname = "Workspace Code"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have unique Workspace_Name
+				    (
+				        type = text
+				        displayname = "Workspace Name"
+				        maxchar = 120
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Status
+				    (
+				        type = picklist
+				        displayname = "Status"
+				        values = {"Active","Inactive"}
+				        initial value = "Active"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

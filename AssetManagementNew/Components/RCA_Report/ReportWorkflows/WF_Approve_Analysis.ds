@@ -1,0 +1,47 @@
+WF_Approve_Analysis as "Approve Analysis"
+{
+
+			
+						    type = functions
+						    form = RCA_Report
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                approver = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+						                if(approver.count() > 0)
+						                {
+						                    input.Approved_By = approver.ID;
+						                }
+						                input.Approved_On = zoho.currenttime;
+						                input.Analysis_Status = "Approved";
+						                if(input.Incident != null)
+						                {
+						                    inc_rec = Incident[ID == input.Incident];
+						                    if(inc_rec.count() > 0)
+						                    {
+						                        inc_rec.Incident_Status = "Completed";
+						                    }
+						                }
+						                insert into Notification_Log
+						                [
+						                    Notification_Date_Time = zoho.currenttime
+						                    Recipient_Profile = "Technician"
+						                    Recipient_User = input.Analysis_Technician
+						                    Title = "RCA Analysis Approved"
+						                    Message = "RCA " + input.RCA_No + " analysis has been approved."
+						                    Related_Module = "RCA Report"
+						                    Related_Record_ID = input.ID.toString()
+						                    Action_Type = "View RCA"
+						                    Notification_Status = "New"
+						                ];
+						            )
+						        }
+						    }
+						
+			
+}

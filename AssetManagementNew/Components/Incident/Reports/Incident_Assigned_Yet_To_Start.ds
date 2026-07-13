@@ -1,0 +1,43 @@
+list Incident_Assigned_Yet_To_Start
+{
+
+		
+				    displayName = "Incident Assigned Yet To Start"
+				    show all rows from Incident [Incident_Status == "Assigned - Yet to Start"]
+				    (
+				        Incident_No as "Incident No"
+				        Production_Order as "Production Order"
+				        Asset
+				        Production_Line as "Production Line"
+				        Incident_Date_Time as "Incident Date Time"
+				        Severity
+				        Incident_Status as "Status"
+				        Assigned_Technician as "Assigned Technician"
+				        Assigned_Start_Date as "Assigned Start Date"
+				        custom action "Start Incident Work"
+				        (
+				            workflow = WF_Start_Incident_Work
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Incident work started"
+				            condition = (Incident_Status == "Assigned - Yet to Start" && Assigned_Start_Date <= zoho.currentdate)
+				        )
+				    )
+				    filters
+				    (
+				        Production_Order
+				        Asset
+				        Production_Line
+				        Severity
+				        Incident_Status
+				        Assigned_Technician
+				        Assigned_Start_Date
+				    )
+				    sort by
+				    (
+				        Assigned_Start_Date ascending
+				        Incident_Date_Time descending
+				    )
+				
+		
+}

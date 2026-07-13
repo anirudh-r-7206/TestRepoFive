@@ -1,0 +1,35 @@
+default list Pending_Analysis_Assignment
+{
+
+		
+				    displayName = "Pending Analysis Assignment"
+				    show all rows from RCA_Report [Analysis_Status == "Pending Analysis Assignment"]
+				    (
+				        RCA_No as "RCA No"
+				        Incident
+				        Production_Line as "Production Line"
+				        Production_Line_Manager as "Production Line Manager"
+				        Analysis_Status as "Analysis Status"
+				        custom action "Assign Technician"
+				        (
+				            workflow = WF_Assign_RCA_Technician
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Opening technician assignment"
+				            condition = (Analysis_Status == "Pending Analysis Assignment")
+				        )
+				    )
+				    filters
+				    (
+				        Incident
+				        Production_Line
+				        Production_Line_Manager
+				        Analysis_Status
+				    )
+				    sort by
+				    (
+				        RCA_No descending
+				    )
+				
+		
+}

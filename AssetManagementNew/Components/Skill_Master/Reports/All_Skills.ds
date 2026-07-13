@@ -1,0 +1,17 @@
+default list All_Skills
+{
+
+		
+				    displayName = "All Skills"
+				    show all rows from Skill_Master
+				    (
+				        Skill_Code as "Skill Code"
+				        Skill_Name as "Skill"
+				    )
+				    sort by
+				    (
+				        Skill_Name ascending
+				    )
+				
+		
+}

@@ -1,0 +1,55 @@
+Production_Order_On_Load as "Production Order On Load"
+{
+
+			
+						    type = form
+						    form = Production_Order
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                disable Order_Status;
+						                disable Scheduled_Date;
+						                disable Scheduled_Start_Time;
+						                disable Scheduled_End_Time;
+						                disable Workspace;
+						                disable Production_Line;
+						                disable Assigned_Manager;
+						                disable Actual_Quantity_Produced;
+						                disable Completion_Date;
+						                if(input.Order_Status == null || input.Order_Status == "Order Placed")
+						                {
+						                    hide Schedule_Details;
+						                    hide Scheduled_Date;
+						                    hide Scheduled_Start_Time;
+						                    hide Scheduled_End_Time;
+						                    hide Workspace;
+						                    hide Production_Line;
+						                    hide Assigned_Manager;
+						                    hide Actual_Quantity_Produced;
+						                    hide Completion_Date;
+						                }
+						                else
+						                {
+						                    show Schedule_Details;
+						                    show Scheduled_Date;
+						                    show Scheduled_Start_Time;
+						                    show Scheduled_End_Time;
+						                    show Workspace;
+						                    show Production_Line;
+						                    show Assigned_Manager;
+						                }
+						                if(input.Workspace != null)
+						                {
+						                    input.Production_Line:ui.add(Production_Line_Master[Workspace == input.Workspace && Status == "Active"].ID.getAll());
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

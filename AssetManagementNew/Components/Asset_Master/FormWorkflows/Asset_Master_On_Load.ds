@@ -1,0 +1,36 @@
+Asset_Master_On_Load as "Asset Master On Load"
+{
+
+			
+						    type = form
+						    form = Asset_Master
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                hide Workspace;
+						                disable Workspace;
+						                hide Production_Line;
+						                disable Production_Line;
+						                hide Current_Location;
+						                disable Current_Location;
+						                hide Asset_Status;
+						                disable Asset_Status;
+						                if(input.Workspace != null)
+						                {
+						                    currentLine = input.Production_Line;
+						                    clear Production_Line;
+						                    lineList = Production_Line_Master[Workspace == input.Workspace && Status == "Active"].ID.getAll();
+						                    input.Production_Line:ui.add(lineList);
+						                    input.Production_Line = currentLine;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

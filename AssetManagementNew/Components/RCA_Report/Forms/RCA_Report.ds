@@ -1,0 +1,192 @@
+form RCA_Report
+{
+
+		
+				    displayname = "RCA Report"
+				    RCA_Context
+				    (
+				        type = section
+				        displayname = "RCA Context"
+				        row = 1
+				        column = 0
+				    )
+				    RCA_No
+				    (
+				        type = autonumber
+				        displayname = "RCA No"
+				        start index = 1
+				        row = 1
+				        column = 1
+				    )
+				    must have Incident
+				    (
+				        type = picklist
+				        displayname = "Incident"
+				        values = Incident.ID
+				        displayformat = [Incident_No]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Production_Line
+				    (
+				        type = picklist
+				        displayname = "Production Line"
+				        values = Production_Line_Master[Status == "Active"].ID
+				        displayformat = [Line_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Production_Line_Manager
+				    (
+				        type = picklist
+				        displayname = "Production Line Manager"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Analysis_Technician
+				    (
+				        type = picklist
+				        displayname = "Analysis Technician"
+				        values = User_Master[Active == true && Creator_Profile == "Technician"].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Analysis_Status
+				    (
+				        type = picklist
+				        displayname = "Analysis Status"
+				        values = {"Pending Analysis Assignment","Analysis Assigned - Yet to Start","Analysis In Progress","Pending Analysis Approval","Approved"}
+				        initial value = "Pending Analysis Assignment"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Assigned_Start_Date
+				    (
+				        type = date
+				        displayname = "Assigned Start Date"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Analysis_Details
+				    (
+				        type = section
+				        displayname = "Analysis Details"
+				        visibility = true
+				        row = 2
+				        column = 1
+				    )
+				    Analysis_Start_Date_Time
+				    (
+				        type = datetime
+				        displayname = "Analysis Start Date Time"
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Analysis_Completion_Date_Time
+				    (
+				        type = datetime
+				        displayname = "Analysis Completion Date Time"
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Analysis_Remarks
+				    (
+				        type = textarea
+				        displayname = "Analysis Remarks"
+				        height = 100px
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Root_Cause_Analysis
+				    (
+				        type = textarea
+				        displayname = "Root Cause Analysis"
+				        height = 120px
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Preventive_Measures
+				    (
+				        type = textarea
+				        displayname = "Preventive Measures"
+				        height = 120px
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Approval_Details
+				    (
+				        type = section
+				        displayname = "Approval Details"
+				        visibility = true
+				        row = 3
+				        column = 1
+				    )
+				    Approved_By
+				    (
+				        type = picklist
+				        displayname = "Approved By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 3
+				        column = 1
+				        width = medium
+				    )
+				    Approved_On
+				    (
+				        type = datetime
+				        displayname = "Approved On"
+				        row = 3
+				        column = 2
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

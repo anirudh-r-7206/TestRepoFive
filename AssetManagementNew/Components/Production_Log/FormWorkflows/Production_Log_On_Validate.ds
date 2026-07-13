@@ -1,0 +1,42 @@
+Production_Log_On_Validate as "Production Log On Validate"
+{
+
+			
+						    type = form
+						    form = Production_Log
+						    record event = on add or edit
+						
+						    on validate
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Log_Status == "Started")
+						                {
+						                    active_count = Production_Log[Production_Order == input.Production_Order && Log_Status == "Started" && ID != input.ID].count();
+						                    if(active_count > 0)
+						                    {
+						                        alert "There is already an active production log for this production order.";
+						                        cancel submit;
+						                    }
+						                }
+						                if(input.Log_Status == "Completed")
+						                {
+						                    if(input.Completion_Date_Time == null)
+						                    {
+						                        alert "Completion Date Time is required to complete production.";
+						                        cancel submit;
+						                    }
+						                    if(input.Completion_Date_Time != null && input.Start_Date_Time != null && input.Completion_Date_Time < input.Start_Date_Time)
+						                    {
+						                        alert "Completion Date Time cannot be earlier than Start Date Time.";
+						                        cancel submit;
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

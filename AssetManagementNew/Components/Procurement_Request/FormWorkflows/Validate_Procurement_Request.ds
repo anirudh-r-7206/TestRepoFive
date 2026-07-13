@@ -1,0 +1,44 @@
+Validate_Procurement_Request as "Validate Procurement Request"
+{
+
+			
+						    type = form
+						    form = Procurement_Request
+						    record event = on add or edit
+						
+						    on validate
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(ifnull(input.Quantity_Requested,0) <= 0)
+						                {
+						                    alert "Quantity must be greater than zero.";
+						                    cancel submit;
+						                }
+						                if(ifnull(input.Received_Quantity,0) < 0)
+						                {
+						                    alert "Received Quantity cannot be negative.";
+						                    cancel submit;
+						                }
+						                if(input.Supplier != null)
+						                {
+						                    supplier_rec = Supplier_Master[ID == input.Supplier];
+						                    if(supplier_rec.count() == 0 || supplier_rec.Status != "Active")
+						                    {
+						                        alert "Select an active supplier.";
+						                        cancel submit;
+						                    }
+						                }
+						                if(input.Procurement_Status == "Received" && ifnull(input.Received_Quantity,0) <= 0)
+						                {
+						                    alert "Enter Received Quantity before marking receipt.";
+						                    cancel submit;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

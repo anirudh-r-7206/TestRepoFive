@@ -1,0 +1,63 @@
+Spare_Parts_Request_On_Load as "Spare Parts Request On Load"
+{
+
+			
+						    type = form
+						    form = Spare_Parts_Request
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                disable Request_Status;
+						                disable Stock_Available;
+						                disable Requested_By;
+						                disable Request_Date;
+						                disable Approved_By;
+						                disable Assigned_By;
+						                disable Received_By;
+						                if(input.Request_Date == null)
+						                {
+						                    input.Request_Date = zoho.currenttime;
+						                }
+						                current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+						                if(current_user.count() > 0 && input.Requested_By == null)
+						                {
+						                    input.Requested_By = current_user.ID;
+						                }
+						                if(input.Incident != null)
+						                {
+						                    input.Request_Type = "Incident";
+						                    show Incident;
+						                    hide PM_Work_Order;
+						                    inc_rec = Incident[ID == input.Incident];
+						                    if(inc_rec.count() > 0 && input.Asset == null)
+						                    {
+						                        input.Asset = inc_rec.Asset;
+						                    }
+						                }
+						                else if(input.PM_Work_Order != null)
+						                {
+						                    input.Request_Type = "Preventive Maintenance";
+						                    hide Incident;
+						                    show PM_Work_Order;
+						                    pm_rec = Preventive_Maintenance_Work_Order[ID == input.PM_Work_Order];
+						                    if(pm_rec.count() > 0 && input.Asset == null)
+						                    {
+						                        input.Asset = pm_rec.Asset;
+						                    }
+						                }
+						                else
+						                {
+						                    show Incident;
+						                    hide PM_Work_Order;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

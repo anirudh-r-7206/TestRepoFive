@@ -1,0 +1,29 @@
+Incident_Production_Order_On_User_Input as "Incident Production Order On User Input"
+{
+
+			
+						    type = form
+						    form = Incident
+						    record event = on add or edit
+						
+						    on user input of Production_Order
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Production_Order != null)
+						                {
+						                    order_rec = Production_Order[ID == input.Production_Order];
+						                    if(order_rec.count() > 0)
+						                    {
+						                        input.Workspace = order_rec.Workspace;
+						                        input.Production_Line = order_rec.Production_Line;
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

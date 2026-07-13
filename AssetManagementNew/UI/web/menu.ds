@@ -1,0 +1,440 @@
+menu
+{
+
+	
+		    unused
+		    {
+		        form Customer_Tool
+		        {
+		            icon = "objects-key-25"
+		        }
+		        form Project_History
+		        {
+		            icon = "files-archive-content"
+		        }
+		    }
+		
+		    space Manufacturing_Operations
+		    {
+		        displayname = "Asset Management"
+		        icon = "business-factory"
+		
+		        section Role_Dashboards
+		        {
+		            displayname = "Role Dashboards"
+		            icon = "business-chart-bar-33"
+		
+		            page Admin_Dashboard
+		            {
+		                icon = "design-app"
+		            }
+		            page Manager_Dashboard
+		            {
+		                icon = "business-chart"
+		            }
+		            page Machine_Operator_Dashboard
+		            {
+		                icon = "tech-desktop"
+		            }
+		            page Technician_Dashboard
+		            {
+		                icon = "objects-support-17"
+		            }
+		            page Maintenance_Planner_Dashboard
+		            {
+		                icon = "business-agenda"
+		            }
+		            page Storekeeper_Dashboard
+		            {
+		                icon = "business-stock"
+		            }
+		            page Asset_Manager_Dashboard
+		            {
+		                icon = "business-safe"
+		            }
+		        }
+		
+		        section Admin_Setup
+		        {
+		            displayname = "Admin Setup"
+		            icon = "users-contacts"
+		
+		            form User_Master
+		            {
+		                icon = "users-single-body"
+		            }
+		            report All_Users_Master
+		            {
+		                icon = "users-contacts"
+		            }
+		            report Active_Technicians
+		            {
+		                icon = "objects-support-16"
+		            }
+		            report Available_Technicians
+		            {
+		                icon = "users-single-position"
+		            }
+		            report All_Project_History
+		            {
+		                icon = "files-archive-content"
+		            }
+		            report All_Notifications
+		            {
+		                icon = "files-paper"
+		            }
+		        }
+		
+		        section Master_Data
+		        {
+		            displayname = "Master Data"
+		            icon = "files-folder-14"
+		
+		            form Workgroup_Master
+		            {
+		                icon = "users-multiple-11"
+		            }
+		            form Update_Workgroup_Status
+		            {
+		                icon = "files-edit"
+		            }
+		            report Workgroup_Master_All_Workgroups
+		            {
+		                icon = "users-multiple-19"
+		            }
+		            form Skill_Master
+		            {
+		                icon = "business-award-48"
+		            }
+		            report All_Skills
+		            {
+		                icon = "files-book-07"
+		            }
+		            form Role_Master
+		            {
+		                icon = "business-hierarchy-53"
+		            }
+		            report All_Roles
+		            {
+		                icon = "business-hierarchy-56"
+		            }
+		            form Customer_Master
+		            {
+		                icon = "business-handshake"
+		            }
+		            report All_Customers
+		            {
+		                icon = "business-contacts"
+		            }
+		            report Active_Customers
+		            {
+		                icon = "business-badge"
+		            }
+		            form Supplier_Master
+		            {
+		                icon = "business-handout"
+		            }
+		            report All_Suppliers
+		            {
+		                icon = "business-briefcase-25"
+		            }
+		            report Active_Suppliers
+		            {
+		                icon = "business-badge"
+		            }
+		            form Workspace_Master
+		            {
+		                icon = "business-building"
+		            }
+		            report All_Workspaces
+		            {
+		                icon = "business-building"
+		            }
+		            form Production_Line_Master
+		            {
+		                icon = "business-hierarchy-54"
+		            }
+		            report All_Production_Lines
+		            {
+		                icon = "business-factory"
+		            }
+		            report Active_Production_Lines
+		            {
+		                icon = "business-badge"
+		            }
+		            report Lines_By_Workspace
+		            {
+		                icon = "business-hierarchy-55"
+		            }
+		        }
+		
+		        section Production_Manager
+		        {
+		            displayname = "Production Manager"
+		            icon = "business-factory"
+		
+		            form Production_Order
+		            {
+		                icon = "business-factory"
+		            }
+		            form Schedule_Production
+		            {
+		                icon = "business-agenda"
+		            }
+		            form Production_Log
+		            {
+		                icon = "files-notebook"
+		            }
+		            form Incident
+		            {
+		                icon = "files-exclamation"
+		            }
+		            form RCA_Report
+		            {
+		                icon = "files-search"
+		            }
+		            form Technician_Assignment
+		            {
+		                icon = "users-single-position"
+		            }
+		            report Order_Placed
+		            {
+		                icon = "files-add"
+		            }
+		            report Scheduled_Production_Orders
+		            {
+		                icon = "business-agenda"
+		            }
+		            report Pending_Assignment
+		            {
+		                icon = "files-folder-time"
+		            }
+		            report Incident_Marked
+		            {
+		                icon = "files-exclamation"
+		            }
+		            report Pending_Analysis_Assignment
+		            {
+		                icon = "users-single-position"
+		            }
+		            report Pending_Analysis_Approval
+		            {
+		                icon = "business-signature"
+		            }
+		            report Analysis_Approved
+		            {
+		                icon = "files-check"
+		            }
+		            report All_Production_Logs
+		            {
+		                icon = "files-book-07"
+		            }
+		        }
+		
+		        section Production_Line_Execution
+		        {
+		            displayname = "Production Line Execution"
+		            icon = "tech-desktop"
+		
+		            report Assigned_Yet_To_Start_Production
+		            {
+		                icon = "files-folder-time"
+		            }
+		            report Production_In_Progress
+		            {
+		                icon = "files-refresh"
+		            }
+		            report Completed_Production_Orders
+		            {
+		                icon = "files-check"
+		            }
+		        }
+		
+		        section Technician_Work
+		        {
+		            displayname = "Technician Work"
+		            icon = "users-single-position"
+		
+		            report Incident_Assigned_Yet_To_Start
+		            {
+		                icon = "files-folder-time"
+		            }
+		            report Incident_In_Progress
+		            {
+		                icon = "files-refresh"
+		            }
+		            report Completed_Incidents
+		            {
+		                icon = "files-check"
+		            }
+		            report Analysis_Assigned_Yet_To_Start
+		            {
+		                icon = "files-folder-time"
+		            }
+		            report Analysis_In_Progress
+		            {
+		                icon = "files-refresh"
+		            }
+		            form Spare_Parts_Request
+		            {
+		                icon = "files-box"
+		            }
+		        }
+		
+		        section Asset_Spare_Management
+		        {
+		            displayname = "Asset/Spare Management"
+		            icon = "business-safe"
+		
+		            form Asset_Master
+		            {
+		                icon = "business-safe"
+		            }
+		            form Asset_Location_Assignment
+		            {
+		                icon = "business-building"
+		            }
+		            report Asset_Master_All_Assets
+		            {
+		                icon = "files-box"
+		            }
+		            report Asset_Master_Active_Assets
+		            {
+		                icon = "files-check"
+		            }
+		            report Asset_Master_Inactive_Assets
+		            {
+		                icon = "files-exclamation"
+		            }
+		            form Spare_Parts_Master
+		            {
+		                icon = "files-drawer"
+		            }
+		            report All_Spare_Parts
+		            {
+		                icon = "files-box"
+		            }
+		            report Available_Spare_Parts
+		            {
+		                icon = "files-check"
+		            }
+		            report Low_Stock_Spare_Parts
+		            {
+		                icon = "files-exclamation"
+		            }
+		            report Pending_Spare_Requests
+		            {
+		                icon = "files-folder-time"
+		            }
+		            form Procurement_Request
+		            {
+		                icon = "business-handshake"
+		            }
+		            report Open_Procurement_Requests
+		            {
+		                icon = "files-folder-time"
+		            }
+		            report All_Procurement_Requests
+		            {
+		                icon = "files-folder-check"
+		            }
+		            form Spare_Part_Usage
+		            {
+		                icon = "files-refresh"
+		            }
+		            report All_Spare_Part_Usage
+		            {
+		                icon = "files-time"
+		            }
+		            form Asset_History
+		            {
+		                icon = "files-archive"
+		            }
+		            report All_Asset_History
+		            {
+		                icon = "files-archive-content"
+		            }
+		        }
+		
+		        section Preventive_Maintenance
+		        {
+		            displayname = "Preventive Maintenance"
+		            icon = "business-agenda"
+		
+		            form PM_Schedule
+		            {
+		                icon = "business-agenda"
+		            }
+		            report Active_PM_Schedules
+		            {
+		                icon = "files-check"
+		            }
+		            form Preventive_Maintenance_Work_Order
+		            {
+		                icon = "files-settings-99"
+		            }
+		            report PM_Pending_Assignment
+		            {
+		                icon = "files-folder-time"
+		            }
+		            report PM_Assigned_Yet_To_Start
+		            {
+		                icon = "users-single-position"
+		            }
+		            report PM_In_Progress
+		            {
+		                icon = "files-refresh"
+		            }
+		            report PM_Completed
+		            {
+		                icon = "files-check"
+		            }
+		        }
+		
+		        section Notifications
+		        {
+		            displayname = "Notifications"
+		            icon = "files-info"
+		
+		            form Notification_Log
+		            {
+		                icon = "files-info"
+		            }
+		            report My_New_Notifications
+		            {
+		                icon = "files-star"
+		            }
+		        }
+		
+		        section Users
+		        {
+		            displayname = "Users"
+		            icon = "users-multiple-11"
+		            form Add_Users
+		            {
+		                icon = "users-add-29"
+		            }
+		            report All_Users
+		            {
+		                icon = "tech-desktop"
+		            }
+		        }
+		
+		        section SharedAnalytics_Section
+		        {
+		            type = shared_user_report_section
+		            displayname = "Reports"
+		            icon = "business-chart-bar-33"
+		        }
+		    }
+		    preference
+		    {
+		        icon
+		        {
+		            style = outline
+		            show = {space,section,component}
+		        }
+		    }
+		
+	
+}

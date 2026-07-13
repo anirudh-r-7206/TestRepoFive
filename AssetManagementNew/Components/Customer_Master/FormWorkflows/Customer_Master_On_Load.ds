@@ -1,0 +1,22 @@
+Customer_Master_On_Load as "Customer Master On Load"
+{
+
+			
+						    type = form
+						    form = Customer_Master
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                hide Status;
+						                disable Status;
+						            )
+						        }
+						    }
+						
+			
+}

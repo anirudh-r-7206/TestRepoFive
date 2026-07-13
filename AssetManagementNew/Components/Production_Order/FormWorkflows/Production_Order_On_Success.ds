@@ -1,0 +1,30 @@
+Production_Order_On_Success as "Production Order On Success"
+{
+
+			
+						    type = form
+						    form = Production_Order
+						    record event = on add
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                input.Order_Status = "Order Placed";
+						                history_note = "Production order placed: " + ifnull(input.End_Product,"Production order") + " (Status: " + input.Order_Status + ")";
+						                insert into Project_History
+						                [
+						                    Production_Order = input.ID
+						                    Event_Type = "Order Placed"
+						                    Event_Date = zoho.currentdate
+						                    Event_Details = history_note
+						                    Recorded_By = zoho.loginuser
+						                ];
+						            )
+						        }
+						    }
+						
+			
+}

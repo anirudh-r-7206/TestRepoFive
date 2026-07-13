@@ -1,0 +1,41 @@
+Spare_Parts_Request_On_Validate as "Spare Parts Request On Validate"
+{
+
+			
+						    type = form
+						    form = Spare_Parts_Request
+						    record event = on add or edit
+						
+						    on validate
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(ifnull(input.Quantity_Requested,0) <= 0)
+						                {
+						                    alert "Quantity requested must be greater than zero.";
+						                    cancel submit;
+						                }
+						                if(input.Request_Type == "Incident")
+						                {
+						                    if(input.Incident == null || input.PM_Work_Order != null)
+						                    {
+						                        alert "Incident requests must have exactly one Incident and no PM Work Order.";
+						                        cancel submit;
+						                    }
+						                }
+						                else if(input.Request_Type == "Preventive Maintenance")
+						                {
+						                    if(input.PM_Work_Order == null || input.Incident != null)
+						                    {
+						                        alert "Preventive Maintenance requests must have exactly one PM Work Order and no Incident.";
+						                        cancel submit;
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

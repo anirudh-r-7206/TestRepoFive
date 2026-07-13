@@ -1,0 +1,38 @@
+default list PM_Pending_Assignment
+{
+
+		
+				    displayName = "PM Pending Assignment"
+				    show all rows from Preventive_Maintenance_Work_Order [PM_Status == "Pending Assignment"]
+				    (
+				        PM_Work_Order_No as "PM Work Order No"
+				        PM_Schedule as "PM Schedule"
+				        Asset
+				        Production_Line as "Production Line"
+				        Assigned_Start_Date as "Assigned Start Date"
+				        PM_Status as "PM Status"
+				        custom action "Assign Technician"
+				        (
+				            workflow = WF_Open_PM_Technician_Assignment
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Opening technician assignment"
+				            condition = (PM_Status == "Pending Assignment")
+				        )
+				    )
+				    filters
+				    (
+				        PM_Schedule
+				        Asset
+				        Production_Line
+				        Assigned_Start_Date
+				        PM_Status
+				    )
+				    sort by
+				    (
+				        Assigned_Start_Date ascending
+				        PM_Work_Order_No ascending
+				    )
+				
+		
+}

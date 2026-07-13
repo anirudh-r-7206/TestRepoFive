@@ -1,0 +1,51 @@
+list Incident_In_Progress
+{
+
+		
+				    displayName = "Incident In Progress"
+				    show all rows from Incident [Incident_Status == "In Progress" || Incident_Status == "Spare Requested" || Incident_Status == "Waiting for Spare"]
+				    (
+				        Incident_No as "Incident No"
+				        Production_Order as "Production Order"
+				        Asset
+				        Production_Line as "Production Line"
+				        Incident_Date_Time as "Incident Date Time"
+				        Severity
+				        Incident_Status as "Status"
+				        Assigned_Technician as "Assigned Technician"
+				        Start_Date_Time as "Start Date Time"
+				        custom action "Stop Incident Work"
+				        (
+				            workflow = WF_Stop_Incident_Work
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Incident work completed"
+				            condition = (Incident_Status == "In Progress")
+				        )
+				        custom action "Request for Spare"
+				        (
+				            workflow = WF_Open_Incident_Spare_Request
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Opening spare request"
+				            condition = (Incident_Status == "In Progress")
+				        )
+				    )
+				    filters
+				    (
+				        Production_Order
+				        Asset
+				        Production_Line
+				        Severity
+				        Incident_Status
+				        Assigned_Technician
+				        Start_Date_Time
+				    )
+				    sort by
+				    (
+				        Start_Date_Time descending
+				        Incident_Date_Time descending
+				    )
+				
+		
+}

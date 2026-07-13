@@ -1,0 +1,30 @@
+customize
+{
+
+	
+		    layout
+		    {
+		        theme = "theme_2"
+		        variant = "variant_2"
+		    }
+		
+		    font = "lato"
+		
+		    color options
+		    {
+		        color = "11"
+		    }
+		
+		    logo
+		    {
+		        preference = "app_icon"
+		        placement = "left"
+		    }
+		
+		    custom css
+		    {
+		        content = ".zc-app-header { background: #123344; } .zc-menu-space, .zc-left-nav { font-family: Lato, Arial, sans-serif; } .zc-menu-section-title { letter-spacing: .02em; }"
+		    }
+		
+	
+}

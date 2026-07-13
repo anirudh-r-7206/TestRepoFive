@@ -1,0 +1,70 @@
+WF_Send_Procurement_Email as "Send Procurement Email"
+{
+
+			
+						    type = functions
+						    form = Procurement_Request
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                supplier_email = input.Supplier_Email;
+						                if(input.Supplier != null)
+						                {
+						                    supplier_rec = Supplier_Master[ID == input.Supplier];
+						                    if(supplier_rec.count() > 0 && supplier_email in {null,"","null"})
+						                    {
+						                        supplier_email = supplier_rec.Email;
+						                        input.Supplier_Email = supplier_rec.Email;
+						                    }
+						                }
+						                item_name = "requested item";
+						                if(input.Spare_Part != null)
+						                {
+						                    part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                    if(part_rec.count() > 0)
+						                    {
+						                        item_name = part_rec.Part_Name;
+						                    }
+						                }
+						                if(supplier_email not in {null,"","null"})
+						                {
+						                    input.Procurement_Status = "PO Sent";
+						                    mail_msg = "Please process procurement request #" + input.Procurement_Request_No + " for " + item_name + ". Quantity: " + input.Quantity_Requested.toString() + ". Expected receipt: " + ifnull(input.Expected_Receipt_Date,"Not specified") + ".";
+						                    sendmail
+						                    (
+						                        from : zoho.adminuserid
+						                        to : supplier_email
+						                        subject : "Procurement Request #" + input.Procurement_Request_No
+						                        message : mail_msg
+						                    )
+						                    insert into Notification_Log
+						                    [
+						                        Notification_Date_Time = zoho.currenttime
+						                        Recipient_Profile = "Asset_Manager"
+						                        Recipient_Email = supplier_email
+						                        Title = "Procurement Email Sent"
+						                        Message = mail_msg
+						                        Related_Module = "Procurement Request"
+						                        Related_Record_ID = input.ID.toString()
+						                        Action_Type = "View Record"
+						                        Notification_Status = "New"
+						                        Email_Sent = true
+						                        Email_Sent_Date_Time = zoho.currenttime
+						                        Added_User = zoho.loginuser
+						                    ];
+						                }
+						                else
+						                {
+						                    input.Receipt_Remarks = ifnull(input.Receipt_Remarks,"") + " Supplier email is not available.";
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

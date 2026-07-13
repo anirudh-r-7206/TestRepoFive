@@ -1,0 +1,39 @@
+list Analysis_Assigned_Yet_To_Start
+{
+
+		
+				    displayName = "Analysis Assigned - Yet To Start"
+				    show all rows from RCA_Report [Analysis_Status == "Analysis Assigned - Yet to Start"]
+				    (
+				        RCA_No as "RCA No"
+				        Incident
+				        Production_Line as "Production Line"
+				        Production_Line_Manager as "Production Line Manager"
+				        Analysis_Technician as "Analysis Technician"
+				        Assigned_Start_Date as "Assigned Start Date"
+				        Analysis_Status as "Analysis Status"
+				        custom action "Start Analysis"
+				        (
+				            workflow = WF_Start_Analysis
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Analysis started"
+				            condition = (Analysis_Status == "Analysis Assigned - Yet to Start" && Assigned_Start_Date <= zoho.currentdate)
+				        )
+				    )
+				    filters
+				    (
+				        Incident
+				        Production_Line
+				        Analysis_Technician
+				        Assigned_Start_Date
+				        Analysis_Status
+				    )
+				    sort by
+				    (
+				        Assigned_Start_Date ascending
+				        RCA_No ascending
+				    )
+				
+		
+}

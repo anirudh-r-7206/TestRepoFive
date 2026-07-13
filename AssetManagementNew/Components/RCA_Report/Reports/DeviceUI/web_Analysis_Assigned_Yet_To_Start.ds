@@ -1,0 +1,18 @@
+report Analysis_Assigned_Yet_To_Start
+{
+
+		
+				    quickview
+				    (
+				        layout ( type = -1 datablock1 ( layout type = -1 fields ( RCA_No Incident Production_Line Production_Line_Manager Analysis_Technician Assigned_Start_Date Analysis_Status ) ) )
+				        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+				        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+				    )
+				    detailview
+				    (
+				        layout ( type = 1 datablock1 ( layout type = -2 fields ( RCA_No Incident Production_Line Production_Line_Manager Analysis_Technician Assigned_Start_Date Analysis_Status ) ) )
+				        menu ( header ( Edit Duplicate Delete ) )
+				    )
+				
+		
+}

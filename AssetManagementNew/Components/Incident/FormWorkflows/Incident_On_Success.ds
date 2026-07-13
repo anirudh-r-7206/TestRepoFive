@@ -1,0 +1,76 @@
+Incident_On_Success as "Incident On Success"
+{
+
+			
+						    type = form
+						    form = Incident
+						    record event = on add
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                input.Incident_Status = "Incident Marked";
+						                lineManager = null;
+						                if(input.Production_Line != null)
+						                {
+						                    line_rec = Production_Line_Master[ID == input.Production_Line];
+						                    if(line_rec.count() > 0)
+						                    {
+						                        lineManager = line_rec.Line_Manager;
+						                    }
+						                }
+						                insert into RCA_Report
+						                [
+						                    Incident = input.ID
+						                    Production_Line = input.Production_Line
+						                    Production_Line_Manager = lineManager
+						                    Analysis_Status = "Pending Analysis Assignment"
+						                ];
+						                if(input.Production_Order != null)
+						                {
+						                    order_rec = Production_Order[ID == input.Production_Order];
+						                    if(order_rec.count() > 0)
+						                    {
+						                        order_rec.Order_Status = "Incident Marked";
+						                    }
+						                    insert into Project_History
+						                    [
+						                        Production_Order = input.Production_Order
+						                        Event_Type = "Incident Marked"
+						                        Event_Date = zoho.currentdate
+						                        Event_Details = "Incident " + input.Incident_No + " marked with severity " + input.Severity
+						                        Recorded_By = zoho.loginuser
+						                    ];
+						                }
+						                if(input.Asset != null)
+						                {
+						                    insert into Asset_History
+						                    [
+						                        Asset = input.Asset
+						                        History_Date = zoho.currentdate
+						                        History_Type = "Incident Marked"
+						                        Related_Module = "Incident"
+						                        Related_Record_ID = input.ID.toString()
+						                        Details = "Incident " + input.Incident_No + " status: " + input.Incident_Status
+						                    ];
+						                }
+						                insert into Notification_Log
+						                [
+						                    Notification_Date_Time = zoho.currenttime
+						                    Recipient_Profile = "Manager"
+						                    Title = "Incident Marked"
+						                    Related_Module = "Incident"
+						                    Related_Record_ID = input.ID.toString()
+						                    Message = "Incident " + input.Incident_No + " reported with severity " + input.Severity
+						                    Action_Type = "Assign Technician"
+						                    Notification_Status = "New"
+						                ];
+						            )
+						        }
+						    }
+						
+			
+}

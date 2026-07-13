@@ -1,0 +1,20 @@
+<page linkname = "Maintenance_Planner_Dashboard" displayname = "Maintenance Planner Dashboard"/>
+<content>
+<zml>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='MP_Header_KPIs' elementName='MP_Header_KPIs'>
+          <![CDATA[htmlpage MP_Header_KPIs()
+						content
+			<%{%>
+            <file name:MP_Header_KPIs.dshtml/>
+			<%}%>
+      
+      ]]>
+        </dsp>
+			</column>
+		</row>
+	</layout>
+</zml>
+</content>

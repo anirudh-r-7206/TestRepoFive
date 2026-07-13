@@ -1,0 +1,18 @@
+report Open_Procurement_Requests
+{
+
+		
+				    quickview
+				    (
+				        layout ( type = -1 datablock1 ( layout type = -1 fields ( Procurement_Request_No Supplier Expected_Receipt_Date Procurement_Status ) ) )
+				        menu ( header ( Edit Delete ) record ( Edit Delete ) )
+				        action ( on tap ( View Record ) on long press ( Edit Delete Duplicate View Record ) on left swipe ( Delete ) on right swipe ( Edit ) )
+				    )
+				    detailview
+				    (
+				        layout ( type = 1 datablock1 ( layout type = -2 fields ( Procurement_Request_No Linked_Spare_Request Spare_Part Supplier Quantity_Requested Request_Date Expected_Receipt_Date Procurement_Status Received_Quantity Received_Date ) ) )
+				        menu ( header ( Edit Duplicate Delete ) )
+				    )
+				
+		
+}

@@ -1,0 +1,40 @@
+PM_Schedule_On_Success as "PM Schedule On Success"
+{
+
+			
+						    type = form
+						    form = PM_Schedule
+						    record event = on add or edit
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Schedule_Status == null)
+						                {
+						                    input.Schedule_Status = "Active";
+						                }
+						                if(input.Next_Due_Date == null)
+						                {
+						                    input.Next_Due_Date = input.Start_Date;
+						                }
+						                if(input.Asset != null && input.Production_Line_Manager == null)
+						                {
+						                    asset_rec = Asset_Master[ID == input.Asset];
+						                    if(asset_rec.count() > 0 && asset_rec.Production_Line != null)
+						                    {
+						                        line_rec = Production_Line_Master[ID == asset_rec.Production_Line];
+						                        if(line_rec.count() > 0)
+						                        {
+						                            input.Production_Line_Manager = line_rec.Line_Manager;
+						                        }
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

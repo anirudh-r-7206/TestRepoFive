@@ -1,0 +1,47 @@
+RCA_Report_On_Success as "RCA Report On Success"
+{
+
+			
+						    type = form
+						    form = RCA_Report
+						    record event = on add
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Analysis_Status == null)
+						                {
+						                    input.Analysis_Status = "Pending Analysis Assignment";
+						                }
+						                if(input.Production_Line_Manager == null && input.Production_Line != null)
+						                {
+						                    line_rec = Production_Line_Master[ID == input.Production_Line];
+						                    if(line_rec.count() > 0)
+						                    {
+						                        input.Production_Line_Manager = line_rec.Line_Manager;
+						                    }
+						                }
+						                if(input.Production_Line_Manager != null)
+						                {
+						                    insert into Notification_Log
+						                    [
+						                        Notification_Date_Time = zoho.currenttime
+						                        Recipient_Profile = "Production_Line_Manager"
+						                        Recipient_User = input.Production_Line_Manager
+						                        Title = "RCA Awaiting Technician Assignment"
+						                        Message = "RCA " + input.RCA_No + " has been created and is awaiting technician assignment."
+						                        Related_Module = "RCA Report"
+						                        Related_Record_ID = input.ID.toString()
+						                        Action_Type = "Assign RCA Technician"
+						                        Notification_Status = "New"
+						                    ];
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

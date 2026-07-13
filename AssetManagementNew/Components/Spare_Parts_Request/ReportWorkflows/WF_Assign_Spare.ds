@@ -1,0 +1,47 @@
+WF_Assign_Spare as "Assign Spare"
+{
+
+			
+						    type = functions
+						    form = Spare_Parts_Request
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                if(part_rec.count() > 0 && ifnull(part_rec.Available_Quantity,0) >= ifnull(input.Quantity_Requested,0))
+						                {
+						                    qty = ifnull(input.Quantity_Requested,0);
+						                    part_rec.Available_Quantity = ifnull(part_rec.Available_Quantity,0) - qty;
+						                    input.Issued_Quantity = qty;
+						                    input.Issued_Date_Time = zoho.currenttime;
+						                    input.Request_Status = "Assigned";
+						                    current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+						                    if(current_user.count() > 0)
+						                    {
+						                        input.Assigned_By = current_user.ID;
+						                    }
+						                    insert into Spare_Part_Usage
+						                    [
+						                        Usage_Date = zoho.currenttime
+						                        Spare_Part = input.Spare_Part
+						                        Quantity_Used = qty
+						                        Usage_Context = input.Request_Type
+						                        Incident = input.Incident
+						                        PM_Work_Order = input.PM_Work_Order
+						                        Asset = input.Asset
+						                        Requested_By = input.Requested_By
+						                        Spare_Request = input.ID
+						                        Remarks = "Assigned from spare request " + input.Request_No
+						                    ];
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

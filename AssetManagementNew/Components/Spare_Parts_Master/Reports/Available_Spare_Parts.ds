@@ -1,0 +1,30 @@
+list Available_Spare_Parts
+{
+
+		
+				    displayName = "Available Spare Parts"
+				    show all rows from Spare_Parts_Master [Available_Quantity > 0 && Status == "Active"]
+				    (
+				        Part_Code as "Part Code"
+				        Part_Name as "Part Name"
+				        Part_Category as "Part Category"
+				        Supplier
+				        Unit_Of_Measure as "Unit Of Measure"
+				        Available_Quantity as "Available Quantity"
+				        Minimum_Quantity as "Minimum Quantity"
+				        Store_Location as "Store Location"
+				        Status
+				    )
+				    filters
+				    (
+				        Part_Category
+				        Supplier
+				        Status
+				    )
+				    sort by
+				    (
+				        Part_Name ascending
+				    )
+				
+		
+}

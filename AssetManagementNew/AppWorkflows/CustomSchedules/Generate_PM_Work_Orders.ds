@@ -1,0 +1,71 @@
+Generate_PM_Work_Orders as "Generate PM Work Orders"
+{
+
+			
+						    type = schedule
+						    start = "2025-01-01 06:00:00"
+						    frequency = daily
+						    time zone = "Asia/Kolkata"
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on load
+						            (
+						                dueSchedules = PM_Schedule[Schedule_Status == "Active" && Next_Due_Date <= zoho.currentdate];
+						                for each pm_sched in dueSchedules
+						                {
+						                    asset_rec = Asset_Master[ID == pm_sched.Asset];
+						                    productionLine = null;
+						                    if(asset_rec.count() > 0)
+						                    {
+						                        productionLine = asset_rec.Production_Line;
+						                    }
+						                    existingWO = Preventive_Maintenance_Work_Order[PM_Schedule == pm_sched.ID && Asset == pm_sched.Asset && PM_Status != "Completed"];
+						                    if(existingWO.count() == 0)
+						                    {
+						                        wo_id = insert into Preventive_Maintenance_Work_Order
+						                        [
+						                            PM_Schedule = pm_sched.ID
+						                            Asset = pm_sched.Asset
+						                            Production_Line = productionLine
+						                            Assigned_Technician = pm_sched.Default_Technician
+						                            Assigned_Start_Date = pm_sched.Next_Due_Date
+						                            PM_Status = "Pending Assignment"
+						                        ];
+						                        pm_sched.Last_Work_Order_Generated_Date = zoho.currentdate;
+						                        next_date = pm_sched.Next_Due_Date;
+						                        if(pm_sched.Frequency == "Weekly")
+						                        {
+						                            next_date = next_date.addDay(7);
+						                        }
+						                        else if(pm_sched.Frequency == "Monthly")
+						                        {
+						                            next_date = next_date.addMonth(1);
+						                        }
+						                        else if(pm_sched.Frequency == "Yearly")
+						                        {
+						                            next_date = next_date.addYear(1);
+						                        }
+						                        pm_sched.Next_Due_Date = next_date;
+						                        insert into Notification_Log
+						                        [
+						                            Notification_Date_Time = zoho.currenttime
+						                            Recipient_Profile = "Production_Line_Manager"
+						                            Recipient_User = pm_sched.Production_Line_Manager
+						                            Title = "PM Work Order Due"
+						                            Message = "Preventive maintenance work order generated for schedule " + pm_sched.Schedule_No + "."
+						                            Related_Module = "Preventive Maintenance Work Order"
+						                            Related_Record_ID = wo_id.toString()
+						                            Action_Type = "Assign Technician"
+						                            Notification_Status = "New"
+						                        ];
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

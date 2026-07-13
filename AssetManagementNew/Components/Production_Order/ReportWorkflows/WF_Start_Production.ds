@@ -1,0 +1,21 @@
+WF_Start_Production as "Start Production"
+{
+
+			
+						    type = functions
+						    form = Production_Order
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                openUrl("#Form:Production_Log?Production_Order=" + input.ID + "&Production_Line=" + input.Production_Line, "same window");
+						            )
+						        }
+						    }
+						
+			
+}

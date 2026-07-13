@@ -1,0 +1,54 @@
+default list All_Notifications
+{
+
+		
+				    displayName = "All Notifications"
+				    show all rows from Notification_Log
+				    (
+				        Notification_No as "Notification No"
+				        Notification_Date_Time as "Notification Date Time"
+				        Recipient_Profile as "Recipient Profile"
+				        Recipient_User as "Recipient User"
+				        Recipient_Email as "Recipient Email"
+				        Title
+				        Message
+				        Related_Module as "Related Module"
+				        Related_Record_ID as "Related Record ID"
+				        Action_Type as "Action Type"
+				        Notification_Status as "Notification Status"
+				        Email_Sent as "Email Sent"
+				        custom action "Mark Read"
+				        (
+				            workflow = WF_Mark_Notification_Read
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Notification marked read"
+				            condition = (Notification_Status == "New")
+				        )
+				        custom action "Mark Actioned"
+				        (
+				            workflow = WF_Mark_Notification_Actioned
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Notification marked actioned"
+				            condition = (Notification_Status == "New" || Notification_Status == "Read")
+				        )
+				    )
+				    filters
+				    (
+				        Notification_Date_Time
+				        Recipient_Profile
+				        Recipient_User
+				        Related_Module
+				        Action_Type
+				        Notification_Status
+				        Email_Sent
+				    )
+				    sort by
+				    (
+				        Notification_Date_Time descending
+				        Notification_No descending
+				    )
+				
+		
+}

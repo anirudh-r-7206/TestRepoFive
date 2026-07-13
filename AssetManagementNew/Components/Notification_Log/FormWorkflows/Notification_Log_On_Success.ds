@@ -1,0 +1,40 @@
+Notification_Log_On_Success as "Notification Log On Success"
+{
+
+			
+						    type = form
+						    form = Notification_Log
+						    record event = on add
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Notification_Status == null)
+						                {
+						                    input.Notification_Status = "New";
+						                }
+						                if(input.Title in {null,"","null"})
+						                {
+						                    input.Title = "Notification";
+						                }
+						                if(input.Recipient_Email not in {null,"","null"} && input.Email_Sent != true)
+						                {
+						                    sendmail
+						                    (
+						                        from : zoho.adminuserid
+						                        to : input.Recipient_Email
+						                        subject : input.Title
+						                        message : input.Message + "\n\nAction: " + ifnull(input.Action_Type,"View Record")
+						                    )
+						                    input.Email_Sent = true;
+						                    input.Email_Sent_Date_Time = zoho.currenttime;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

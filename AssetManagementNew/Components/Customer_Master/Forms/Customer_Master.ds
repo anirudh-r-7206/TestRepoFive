@@ -1,0 +1,120 @@
+form Customer_Master
+{
+
+		
+				    displayname = "Customer Master"
+				    Customer_Details
+				    (
+				        type = section
+				        displayname = "Customer Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Customer_Code
+				    (
+				        type = autonumber
+				        displayname = "Customer Code"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have unique Customer_Name
+				    (
+				        type = text
+				        displayname = "Customer Name"
+				        maxchar = 150
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Contact_Person
+				    (
+				        type = text
+				        displayname = "Contact Person"
+				        maxchar = 100
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Email
+				    (
+				        type = email
+				        displayname = "Email"
+				        maxchar = 80
+				        row = 1
+				        column = 2
+				        width = medium
+				        personal data = true
+				    )
+				    Phone
+				    (
+				        type = phonenumber
+				        displayname = "Phone"
+				        row = 1
+				        column = 1
+				        width = medium
+				        personal data = true
+				    )
+				    Address
+				    (
+				        type = textarea
+				        displayname = "Address"
+				        height = 120px
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Industry_Segment
+				    (
+				        type = picklist
+				        displayname = "Industry Segment"
+				        values = {"Automotive OEM","Tier 1","Tier 2","Aftermarket","Other"}
+				        initial value = "Automotive OEM"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Status
+				    (
+				        type = picklist
+				        displayname = "Status"
+				        values = {"Active","Inactive"}
+				        initial value = "Active"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

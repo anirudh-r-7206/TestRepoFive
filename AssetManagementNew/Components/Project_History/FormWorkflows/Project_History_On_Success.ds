@@ -1,0 +1,36 @@
+Project_History_On_Success as "Project History On Success"
+{
+
+			
+						    type = form
+						    form = Project_History
+						    record event = on add or edit
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Action_Performed in {null,"","null"} && input.Event_Type not in {null,"","null"})
+						                {
+						                    input.Action_Performed = input.Event_Type;
+						                }
+						                if(input.Remarks in {null,"","null"} && input.Event_Details not in {null,"","null"})
+						                {
+						                    input.Remarks = input.Event_Details;
+						                }
+						                if(input.Action_Date_Time == null && input.Event_Date != null)
+						                {
+						                    input.Action_Date_Time = input.Event_Date.toDateTime();
+						                }
+						                if(input.Performed_By_Email in {null,"","null"} && input.Recorded_By not in {null,"","null"})
+						                {
+						                    input.Performed_By_Email = input.Recorded_By;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

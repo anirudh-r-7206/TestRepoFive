@@ -1,0 +1,21 @@
+WF_Mark_Notification_Actioned as "Mark Notification Actioned"
+{
+
+			
+						    type = functions
+						    form = Notification_Log
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                input.Notification_Status = "Actioned";
+						            )
+						        }
+						    }
+						
+			
+}

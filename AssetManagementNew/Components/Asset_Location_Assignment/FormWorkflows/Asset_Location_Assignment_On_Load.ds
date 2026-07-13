@@ -1,0 +1,34 @@
+Asset_Location_Assignment_On_Load as "Asset Location Assignment On Load"
+{
+
+			
+						    type = form
+						    form = Asset_Location_Assignment
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                input.Assigned_By = zoho.loginuser;
+						                if(input.Asset != null)
+						                {
+						                    hide Asset;
+						                    disable Asset;
+						                }
+						                if(input.Workspace != null)
+						                {
+						                    currentLine = input.Production_Line;
+						                    clear Production_Line;
+						                    lineList = Production_Line_Master[Workspace == input.Workspace && Status == "Active"].ID.getAll();
+						                    input.Production_Line:ui.add(lineList);
+						                    input.Production_Line = currentLine;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

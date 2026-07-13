@@ -1,0 +1,38 @@
+User_Master_On_Success as "User Master On Success"
+{
+
+			
+						    type = form
+						    form = User_Master
+						    record event = on add or edit
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.User_Email not in {null,""," "} && input.Creator_Profile not in {null,""," "})
+						                {
+						                    info thisapp.permissions.assignUserInProfile(input.User_Email,input.Creator_Profile);
+						                }
+						                if(input.Creator_Profile == "Technician")
+						                {
+						                    openIncidents = Incident[Assigned_Technician == input.ID && (Incident_Status == "Technician Assigned" || Incident_Status == "In Maintenance" || Incident_Status == "On Hold")].count();
+						                    openPM = Preventive_Maintenance_Work_Order[Assigned_Technician == input.ID && (PM_Status == "Assigned - Yet to Start" || PM_Status == "In Progress" || PM_Status == "Waiting for Spare")].count();
+						                    userRec = User_Master[ID == input.ID];
+						                    if(openIncidents > 0 || openPM > 0)
+						                    {
+						                        userRec.Availability_Status = "Busy";
+						                    }
+						                    else if(userRec.Availability_Status == "Busy")
+						                    {
+						                        userRec.Availability_Status = "Available";
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

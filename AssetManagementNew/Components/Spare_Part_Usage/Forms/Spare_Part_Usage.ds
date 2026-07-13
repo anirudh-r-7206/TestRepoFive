@@ -1,0 +1,177 @@
+form Spare_Part_Usage
+{
+
+		
+				    displayname = "Spare Part Usage"
+				    Usage_Details
+				    (
+				        type = section
+				        displayname = "Usage Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Usage_No
+				    (
+				        type = autonumber
+				        displayname = "Usage No"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Usage_Date
+				    (
+				        type = datetime
+				        displayname = "Usage Date"
+				        initial value = "${zoho.currenttime}"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    must have Spare_Part
+				    (
+				        type = picklist
+				        displayname = "Spare Part"
+				        values = Spare_Parts_Master[Status == "Active"].ID
+				        displayformat = [Part_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Quantity_Used
+				    (
+				        type = number
+				        displayname = "Quantity Used"
+				        maxchar = 10
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Usage_Context
+				    (
+				        type = picklist
+				        displayname = "Usage Context"
+				        values = {"Incident","Preventive Maintenance","Manual Adjustment"}
+				        initial value = "Manual Adjustment"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Related_Work
+				    (
+				        type = section
+				        displayname = "Related Work"
+				        visibility = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Incident
+				    (
+				        type = picklist
+				        displayname = "Incident"
+				        values = Incident.ID
+				        displayformat = [Incident_No]
+				        searchable = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    PM_Work_Order
+				    (
+				        type = picklist
+				        displayname = "PM Work Order"
+				        values = Preventive_Maintenance_Work_Order.ID
+				        displayformat = [PM_Work_Order_No]
+				        searchable = true
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Asset
+				    (
+				        type = picklist
+				        displayname = "Asset"
+				        values = Asset_Master.ID
+				        displayformat = [Asset_Name]
+				        searchable = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Requested_By
+				    (
+				        type = picklist
+				        displayname = "Requested By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Issued_By
+				    (
+				        type = picklist
+				        displayname = "Issued By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Spare_Request
+				    (
+				        type = picklist
+				        displayname = "Spare Request"
+				        values = Spare_Parts_Request.ID
+				        displayformat = [Request_No]
+				        searchable = true
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Remarks
+				    (
+				        type = textarea
+				        displayname = "Remarks"
+				        height = 100px
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Submit"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Update"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

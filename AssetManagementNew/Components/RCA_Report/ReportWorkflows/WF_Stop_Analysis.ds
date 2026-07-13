@@ -1,0 +1,37 @@
+WF_Stop_Analysis as "Stop Analysis"
+{
+
+			
+						    type = functions
+						    form = RCA_Report
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                if(input.Analysis_Completion_Date_Time == null)
+						                {
+						                    input.Analysis_Completion_Date_Time = zoho.currenttime;
+						                }
+						                input.Analysis_Status = "Pending Analysis Approval";
+						                insert into Notification_Log
+						                [
+						                    Notification_Date_Time = zoho.currenttime
+						                    Recipient_Profile = "Production_Line_Manager"
+						                    Recipient_User = input.Production_Line_Manager
+						                    Title = "RCA Pending Approval"
+						                    Message = "RCA " + input.RCA_No + " analysis is pending approval."
+						                    Related_Module = "RCA Report"
+						                    Related_Record_ID = input.ID.toString()
+						                    Action_Type = "Approve RCA Analysis"
+						                    Notification_Status = "New"
+						                ];
+						            )
+						        }
+						    }
+						
+			
+}

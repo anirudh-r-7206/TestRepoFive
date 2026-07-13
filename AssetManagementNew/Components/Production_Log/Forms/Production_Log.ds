@@ -1,0 +1,194 @@
+form Production_Log
+{
+
+		
+				    displayname = "Production Log"
+				    Log_Details
+				    (
+				        type = section
+				        displayname = "Log Details"
+				        row = 1
+				        column = 0
+				        width = medium
+				    )
+				    Log_No
+				    (
+				        type = autonumber
+				        displayname = "Log No"
+				        start index = 1
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Production_Order
+				    (
+				        type = picklist
+				        displayname = "Production Order"
+				        values = Production_Order.ID
+				        displayformat = [Production_Order_No]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Workspace
+				    (
+				        type = picklist
+				        displayname = "Workspace"
+				        values = Workspace_Master[Status == "Active"].ID
+				        displayformat = [Workspace_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Production_Line
+				    (
+				        type = picklist
+				        displayname = "Production Line"
+				        values = Production_Line_Master[Status == "Active"].ID
+				        displayformat = [Line_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Incident
+				    (
+				        type = picklist
+				        displayname = "Incident"
+				        values = Incident.ID
+				        displayformat = [Incident_No]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Asset
+				    (
+				        type = picklist
+				        displayname = "Asset"
+				        values = Asset_Master[Active == true].ID
+				        displayformat = [Asset_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Start_Date_Time
+				    (
+				        type = datetime
+				        displayname = "Start Date Time"
+				        initial value = "${zoho.currenttime}"
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Started_By
+				    (
+				        type = picklist
+				        displayname = "Started By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Execution_Details
+				    (
+				        type = section
+				        displayname = "Completion Details"
+				        visibility = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Log_Status
+				    (
+				        type = picklist
+				        displayname = "Log Status"
+				        values = {"Started","Completed"}
+				        initial value = "Started"
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Completion_Date_Time
+				    (
+				        type = datetime
+				        displayname = "Completion Date Time"
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Completed_By
+				    (
+				        type = picklist
+				        displayname = "Completed By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Quantity_Produced
+				    (
+				        type = number
+				        displayname = "Quantity Produced"
+				        maxchar = 12
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    Downtime_Minutes
+				    (
+				        type = number
+				        displayname = "Downtime Minutes"
+				        maxchar = 10
+				        row = 2
+				        column = 1
+				        width = medium
+				    )
+				    Completion_Remarks
+				    (
+				        type = textarea
+				        displayname = "Completion Remarks"
+				        height = 100px
+				        row = 2
+				        column = 2
+				        width = medium
+				    )
+				    actions
+				    {
+				        on add
+				        {
+				            Submit
+				            (
+				                type = submit
+				                displayname = "Start Production"
+				            )
+				            Reset
+				            (
+				                type = reset
+				                displayname = "Reset"
+				            )
+				        }
+				        on edit
+				        {
+				            Update
+				            (
+				                type = submit
+				                displayname = "Complete Production"
+				            )
+				            Cancel
+				            (
+				                type = cancel
+				                displayname = "Cancel"
+				            )
+				        }
+				    }
+				
+		
+}

@@ -1,0 +1,123 @@
+form Technician_Assignment
+{
+
+		
+				    displayname = "Assign Technician"
+				    store data in zc = false
+				    Assignment_Details
+				    (
+				        type = section
+				        displayname = "Assignment Details"
+				        row = 1
+				        column = 0
+				    )
+				    must have Assignment_Type
+				    (
+				        type = picklist
+				        displayname = "Assignment Type"
+				        values = {"Incident","RCA Analysis","Preventive Maintenance","Production Order"}
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Incident
+				    (
+				        type = picklist
+				        displayname = "Incident"
+				        values = Incident.ID
+				        displayformat = [Incident_No]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    RCA_Report
+				    (
+				        type = picklist
+				        displayname = "RCA Report"
+				        values = RCA_Report.ID
+				        displayformat = [RCA_No]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    PM_Work_Order
+				    (
+				        type = picklist
+				        displayname = "PM Work Order"
+				        values = Preventive_Maintenance_Work_Order.ID
+				        displayformat = [PM_Work_Order_No]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Production_Order
+				    (
+				        type = picklist
+				        displayname = "Production Order"
+				        values = Production_Order.ID
+				        displayformat = [Production_Order_No]
+				        searchable = true
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    must have Technician
+				    (
+				        type = picklist
+				        displayname = "Technician"
+				        values = User_Master[Active == true && Creator_Profile == "Technician"].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    must have Assigned_Start_Date
+				    (
+				        type = date
+				        displayname = "Assigned Start Date"
+				        initial value = "${zoho.currentdate}"
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    Assigned_By
+				    (
+				        type = picklist
+				        displayname = "Assigned By"
+				        values = User_Master[Active == true].ID
+				        displayformat = [Full_Name]
+				        searchable = true
+				        row = 1
+				        column = 2
+				        width = medium
+				    )
+				    Notes
+				    (
+				        type = textarea
+				        displayname = "Notes"
+				        height = 100px
+				        row = 1
+				        column = 1
+				        width = medium
+				    )
+				    actions
+				    {
+				        Assign
+				        (
+				            type = submit
+				            displayname = "Assign"
+				            tooltip = "Assign the selected technician"
+				        )
+				        Reset
+				        (
+				            type = reset
+				            displayname = "Reset"
+				        )
+				    }
+				
+		
+}

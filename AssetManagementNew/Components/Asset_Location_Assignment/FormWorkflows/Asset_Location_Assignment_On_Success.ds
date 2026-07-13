@@ -1,0 +1,40 @@
+Asset_Location_Assignment_On_Success as "Asset Location Assignment On Success"
+{
+
+			
+						    type = form
+						    form = Asset_Location_Assignment
+						    record event = on add or edit
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                assetRec = Asset_Master[ID == input.Asset];
+						                if(assetRec.ID != null)
+						                {
+						                    assetRec.Workspace = input.Workspace;
+						                    assetRec.Production_Line = input.Production_Line;
+						                    assetRec.Current_Location = input.Location_Details;
+						                    assetRec.Asset_Status = "Active";
+						                    assetRec.Operational_Status = "Available";
+						                    assetRec.Active = true;
+						                    insert into Asset_History
+						                    [
+						                        Asset = input.Asset
+						                        Related_Module = "Asset Location Assignment"
+						                        Related_Record_ID = input.ID.toString()
+						                        Action_Performed = "Asset location assigned"
+						                        Performed_By_Email = zoho.loginuser
+						                        Action_Date_Time = zoho.currenttime
+						                        Remarks = "Asset assigned to workspace and production line. " + ifnull(input.Location_Details,"")
+						                    ];
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

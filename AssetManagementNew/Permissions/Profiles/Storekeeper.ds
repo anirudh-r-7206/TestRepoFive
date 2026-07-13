@@ -1,0 +1,65 @@
+"Storekeeper"
+{
+
+	
+		    name        = "Storekeeper"
+		    type        = Users_Permissions
+		    permissions = { Chat:true, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+		    description = "Storekeeper profile for spare inventory, pending spare requests, procurement receipts, and usage logs."
+		
+		    ModulePermissions
+		    {
+		        Supplier_Master
+		        {
+		            enabled = Viewall,View,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Suppliers={"View"}
+		                Active_Suppliers={"View"}
+		            }
+		        }
+		        Spare_Parts_Master
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Parts={"View"}
+		                Available_Spare_Parts={"View"}
+		                Low_Stock_Spare_Parts={"View"}
+		            }
+		        }
+		        Spare_Part_Usage
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Spare_Part_Usage={"View"}
+		            }
+		        }
+		        Spare_Parts_Request
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Pending_Spare_Requests={"View"}
+		            }
+		        }
+		        Procurement_Request
+		        {
+		            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                All_Procurement_Requests={"View"}
+		                Open_Procurement_Requests={"View"}
+		            }
+		        }
+		        Storekeeper_Dashboard { enabled = tab }
+		    }
+		
+	
+}

@@ -1,0 +1,18 @@
+report All_Workspaces
+{
+
+		
+				    quickview
+				    (
+				        layout ( type = -1 datablock1 ( layout type = -1 fields ( Workspace_Code Workspace_Name ) ) )
+				        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+				        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+				    )
+				    detailview
+				    (
+				        layout ( type = 1 datablock1 ( layout type = -2 fields ( Workspace_Code Workspace_Name ) ) )
+				        menu ( header ( Edit Duplicate Delete ) )
+				    )
+				
+		
+}

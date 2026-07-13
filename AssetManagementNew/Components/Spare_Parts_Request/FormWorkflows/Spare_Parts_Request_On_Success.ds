@@ -1,0 +1,40 @@
+Spare_Parts_Request_On_Success as "Spare Parts Request On Success"
+{
+
+			
+						    type = form
+						    form = Spare_Parts_Request
+						    record event = on add
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Spare_Part != null)
+						                {
+						                    part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                    if(part_rec.count() > 0)
+						                    {
+						                        input.Stock_Available = ifnull(part_rec.Available_Quantity,0);
+						                    }
+						                }
+						                input.Request_Status = "Pending";
+						                insert into Notification_Log
+						                [
+						                    Notification_Date_Time = zoho.currenttime
+						                    Recipient_Profile = "Asset_Manager"
+						                    Title = "Spare Request Pending"
+						                    Related_Module = "Spare Parts Request"
+						                    Related_Record_ID = input.ID.toString()
+						                    Message = "Spare parts request " + input.Request_No + " is pending approval."
+						                    Action_Type = "Approve Spare Request"
+						                    Notification_Status = "New"
+						                ];
+						            )
+						        }
+						    }
+						
+			
+}

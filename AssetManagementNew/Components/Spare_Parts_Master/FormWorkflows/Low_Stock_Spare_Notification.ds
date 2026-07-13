@@ -1,0 +1,70 @@
+Low_Stock_Spare_Notification as "Low Stock Spare Notification"
+{
+
+			
+						    type = form
+						    form = Spare_Parts_Master
+						    record event = on add or edit
+						
+						    on success
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(input.Status == "Active" && ifnull(input.Available_Quantity,0) <= ifnull(input.Minimum_Quantity,0))
+						                {
+						                    openNotifCount = Notification_Log[Related_Module == "Spare Parts Master" && Related_Record_ID == input.ID.toString() && Action_Type == "Create Procurement Request" && (Notification_Status == "New" || Notification_Status == "Read")].count();
+						                    if(openNotifCount == 0)
+						                    {
+						                        msg = "Spare part " + input.Part_Name + " (" + input.Part_Code + ") has reached or fallen below minimum stock. Available: " + input.Available_Quantity.toString() + ", Minimum: " + input.Minimum_Quantity.toString() + ". Create a Procurement Request from the low-stock queue.";
+						                        insert into Notification_Log
+						                        [
+						                            Notification_Date_Time = zoho.currenttime
+						                            Recipient_Profile = "Asset_Manager"
+						                            Title = "Low Spare Part Stock"
+						                            Message = msg
+						                            Related_Module = "Spare Parts Master"
+						                            Related_Record_ID = input.ID.toString()
+						                            Action_Type = "Create Procurement Request"
+						                            Notification_Status = "New"
+						                            Added_User = zoho.loginuser
+						                        ];
+						                        insert into Notification_Log
+						                        [
+						                            Notification_Date_Time = zoho.currenttime
+						                            Recipient_Profile = "Storekeeper"
+						                            Title = "Low Spare Part Stock"
+						                            Message = msg
+						                            Related_Module = "Spare Parts Master"
+						                            Related_Record_ID = input.ID.toString()
+						                            Action_Type = "Create Procurement Request"
+						                            Notification_Status = "New"
+						                            Added_User = zoho.loginuser
+						                        ];
+						                        managerEmails = list();
+						                        for each am_rec in User_Master[Creator_Profile == "Asset_Manager" && Active == true]
+						                        {
+						                            if(am_rec.User_Email not in {null,"","null"})
+						                            {
+						                                managerEmails.add(am_rec.User_Email);
+						                            }
+						                        }
+						                        if(managerEmails.size() > 0)
+						                        {
+						                            sendmail
+						                            (
+						                                from : zoho.adminuserid
+						                                to : managerEmails
+						                                subject : "Low Spare Part Stock - " + input.Part_Name
+						                                message : msg
+						                            )
+						                        }
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

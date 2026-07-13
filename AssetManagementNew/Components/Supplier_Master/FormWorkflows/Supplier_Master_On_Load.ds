@@ -1,0 +1,20 @@
+Supplier_Master_On_Load as "Supplier Master On Load"
+{
+
+			
+						    type = form
+						    form = Supplier_Master
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						            )
+						        }
+						    }
+						
+			
+}

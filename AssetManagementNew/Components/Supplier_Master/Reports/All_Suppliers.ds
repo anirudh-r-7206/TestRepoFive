@@ -1,0 +1,28 @@
+default list All_Suppliers
+{
+
+		
+				    displayName = "All Suppliers"
+				    show all rows from Supplier_Master
+				    (
+				        Supplier_Code as "Supplier Code"
+				        Supplier_Name as "Supplier Name"
+				        Supplier_Type as "Supplier Type"
+				        Contact_Person as "Contact Person"
+				        Email
+				        Phone
+				        Lead_Time_Days as "Lead Time Days"
+				        Status
+				    )
+				    filters
+				    (
+				        Supplier_Type
+				        Status
+				    )
+				    sort by
+				    (
+				        Supplier_Name ascending
+				    )
+				
+		
+}

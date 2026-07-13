@@ -1,0 +1,67 @@
+default list Pending_Spare_Requests
+{
+
+		
+				    displayName = "Pending Spare Requests"
+				    show all rows from Spare_Parts_Request [Request_Status == "Pending" || Request_Status == "Approved" || Request_Status == "Assigned" || Request_Status == "Received" || Request_Status == "Procurement Required"]
+				    (
+				        Request_No as "Request No"
+				        Request_Type as "Request Type"
+				        Incident
+				        PM_Work_Order as "PM Work Order"
+				        Asset
+				        Spare_Part as "Spare Part"
+				        Quantity_Requested as "Quantity Requested"
+				        Stock_Available as "Stock Available"
+				        Requested_By as "Requested By"
+				        Request_Date as "Request Date"
+				        Request_Status as "Request Status"
+				        custom action "Approve"
+				        (
+				            workflow = WF_Approve_Spare_Request
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Spare request approved"
+				            condition = (Request_Status == "Pending")
+				        )
+				        custom action "Assign Spare"
+				        (
+				            workflow = WF_Assign_Spare
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Spare assigned"
+				            condition = (Request_Status == "Approved")
+				        )
+				        custom action "Receive Spare"
+				        (
+				            workflow = WF_Receive_Spare
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Spare received/issued"
+				            condition = (Request_Status == "Assigned" || Request_Status == "Received")
+				        )
+				        custom action "Create Procurement Request"
+				        (
+				            workflow = WF_Create_Procurement_Request
+				            show action for each record = true
+				            column header = "Actions"
+				            success message = "Procurement request created"
+				            condition = (Request_Status == "Pending" || Request_Status == "Procurement Required")
+				        )
+				    )
+				    filters
+				    (
+				        Request_Type
+				        Asset
+				        Spare_Part
+				        Requested_By
+				        Request_Status
+				        Request_Date
+				    )
+				    sort by
+				    (
+				        Request_Date descending
+				    )
+				
+		
+}

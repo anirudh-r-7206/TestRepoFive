@@ -1,0 +1,30 @@
+Validate_Spare_Parts_Master as "Validate Spare Parts Master"
+{
+
+			
+						    type = form
+						    form = Spare_Parts_Master
+						    record event = on add or edit
+						
+						    on validate
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                if(ifnull(input.Available_Quantity,0) < 0)
+						                {
+						                    alert "Available Quantity cannot be negative.";
+						                    cancel submit;
+						                }
+						                if(ifnull(input.Minimum_Quantity,0) < 0)
+						                {
+						                    alert "Minimum Quantity cannot be negative.";
+						                    cancel submit;
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

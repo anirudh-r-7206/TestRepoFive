@@ -1,0 +1,39 @@
+WF_Stop_PM_Work_Order as "Stop PM Work Order"
+{
+
+			
+						    type = functions
+						    form = Preventive_Maintenance_Work_Order
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                input.PM_Status = "Completed";
+						                input.Completion_Date_Time = zoho.currenttime;
+						                if(input.Asset != null)
+						                {
+						                    asset_rec = Asset_Master[ID == input.Asset];
+						                    if(asset_rec.count() > 0)
+						                    {
+						                        asset_rec.Operational_Status = "Available";
+						                    }
+						                    insert into Asset_History
+						                    [
+						                        Asset = input.Asset
+						                        History_Date = zoho.currentdate
+						                        History_Type = "PM work order completed"
+						                        Related_Module = "Preventive Maintenance Work Order"
+						                        Related_Record_ID = input.ID.toString()
+						                        Details = "PM work order " + input.PM_Work_Order_No + " completed."
+						                    ];
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

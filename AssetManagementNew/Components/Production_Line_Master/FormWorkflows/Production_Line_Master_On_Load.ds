@@ -1,0 +1,20 @@
+Production_Line_Master_On_Load as "Production Line Master On Load"
+{
+
+			
+						    type = form
+						    form = Production_Line_Master
+						    record event = on add or edit
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						            )
+						        }
+						    }
+						
+			
+}

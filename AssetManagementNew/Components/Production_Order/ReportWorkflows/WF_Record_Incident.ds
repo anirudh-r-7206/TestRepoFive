@@ -1,0 +1,21 @@
+WF_Record_Incident as "Record Incident"
+{
+
+			
+						    type = functions
+						    form = Production_Order
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                openUrl("#Form:Incident?Production_Order=" + input.ID + "&Production_Line=" + input.Production_Line, "same window");
+						            )
+						        }
+						    }
+						
+			
+}

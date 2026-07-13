@@ -1,0 +1,62 @@
+"Maintenance_Planner"
+{
+
+	
+		    name        = "Maintenance_Planner"
+		    type        = Users_Permissions
+		    permissions = { Chat:true, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+		    description = "Maintenance Planner profile for PM schedule creation, due maintenance, and PM work order assignment."
+		
+		    ModulePermissions
+		    {
+		        User_Master
+		        {
+		            enabled = Viewall,Tab,View,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Active_Technicians={"View"}
+		                Available_Technicians={"View"}
+		            }
+		        }
+		        Asset_Master
+		        {
+		            enabled = Viewall,Tab,View,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Asset_Master_All_Assets={"View"}
+		                Asset_Master_Active_Assets={"View"}
+		            }
+		        }
+		        PM_Schedule
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                Active_PM_Schedules={"View"}
+		            }
+		        }
+		        Preventive_Maintenance_Work_Order
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		            ReportPermissions
+		            {
+		                PM_Pending_Assignment={"View"}
+		                PM_Assigned_Yet_To_Start={"View"}
+		                PM_In_Progress={"View"}
+		                PM_Completed={"View"}
+		            }
+		        }
+		        Technician_Assignment
+		        {
+		            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+		            allFieldsVisible = true
+		        }
+		        Maintenance_Planner_Dashboard { enabled = tab }
+		    }
+		
+	
+}

@@ -1,0 +1,36 @@
+Schedule_Production_On_Load as "Schedule Production On Load"
+{
+
+			
+						    type = form
+						    form = Schedule_Production
+						    record event = on add
+						
+						    on load
+						    {
+						        actions
+						        {
+						            custom deluge script
+						            (
+						                hide Production_Order;
+						                disable Production_Order;
+						                if(input.Production_Order != null)
+						                {
+						                    order_rec = Production_Order[ID == input.Production_Order];
+						                    if(order_rec.count() > 0)
+						                    {
+						                        input.Workspace = order_rec.Workspace;
+						                        input.Production_Line = order_rec.Production_Line;
+						                    }
+						                }
+						                input.Production_Line:ui.add(list());
+						                if(input.Workspace != null)
+						                {
+						                    input.Production_Line:ui.add(Production_Line_Master[Workspace == input.Workspace && Status == "Active"].ID.getAll());
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

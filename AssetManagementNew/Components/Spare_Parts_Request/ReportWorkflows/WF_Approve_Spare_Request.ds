@@ -1,0 +1,38 @@
+WF_Approve_Spare_Request as "Approve Spare Request"
+{
+
+			
+						    type = functions
+						    form = Spare_Parts_Request
+						    execution type = for each record
+						
+						    on start
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+						                if(part_rec.count() > 0)
+						                {
+						                    input.Stock_Available = ifnull(part_rec.Available_Quantity,0);
+						                    current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+						                    if(current_user.count() > 0)
+						                    {
+						                        input.Approved_By = current_user.ID;
+						                    }
+						                    if(ifnull(part_rec.Available_Quantity,0) >= ifnull(input.Quantity_Requested,0))
+						                    {
+						                        input.Request_Status = "Approved";
+						                    }
+						                    else
+						                    {
+						                        input.Request_Status = "Procurement Required";
+						                    }
+						                }
+						            )
+						        }
+						    }
+						
+			
+}

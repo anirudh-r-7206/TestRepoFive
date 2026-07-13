@@ -1,0 +1,36 @@
+Update_Workgroup_Status_Button as "Update Workgroup Status Button"
+{
+
+			
+						    type = form
+						    form = Update_Workgroup_Status
+						    button = Update_Status
+						
+						    on click
+						    {
+						        actions
+						        {
+						            on click
+						            (
+						                workgroupRec = Workgroup_Master[ID == input.Workgroup_Record_ID];
+						                if(workgroupRec.ID != null)
+						                {
+						                    oldStatus = workgroupRec.Status;
+						                    workgroupRec.Status = input.Status;
+						                    insert into Notification_Log
+						                    [
+						                        Added_User = zoho.loginuser
+						                        Title = "Workgroup status changed"
+						                        Message = "Workgroup status changed from " + oldStatus + " to " + input.Status
+						                        Related_Module = "Workgroup_Master"
+						                        Related_Record_ID = input.Workgroup_Record_ID
+						                        Notification_Status = "New"
+						                    ];
+						                    openUrl("#Report:Workgroup_Master_All_Workgroups", "same window");
+						                }
+						            )
+						        }
+						    }
+						
+			
+}
