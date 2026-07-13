@@ -1,0 +1,20 @@
+<page linkname = "Technician_Dashboard" displayname = "Technician Dashboard"/>
+<content>
+<zml>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='Technician_Dashboard_Main' elementName='Technician_Dashboard_Main'>
+          <![CDATA[htmlpage Technician_Dashboard_Main()
+						content
+			<%{%>
+            <file name:Technician_Dashboard_Main.dshtml/>
+			<%}%>
+      
+      ]]>
+        </dsp>
+			</column>
+		</row>
+	</layout>
+</zml>
+</content>

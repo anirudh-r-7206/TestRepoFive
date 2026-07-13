@@ -1,0 +1,19 @@
+WF_Open_PM_Technician_Assignment as "Open PM Technician Assignment"
+{
+
+			    type = functions
+			    form = Preventive_Maintenance_Work_Order
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                openUrl("#Form:Technician_Assignment?Assignment_Type=Preventive Maintenance&PM_Work_Order=" + input.ID, "same window");
+			            )
+			        }
+			    }
+			
+}

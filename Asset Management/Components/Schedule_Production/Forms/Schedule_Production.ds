@@ -1,0 +1,95 @@
+form Schedule_Production
+{
+
+		    displayname = "Schedule Production"
+		    store data in zc = false
+		    Schedule_Details
+		    (
+		        type = section
+		        displayname = "Schedule Details"
+		        row = 1
+		        column = 0
+		    )
+		    must have Production_Order
+		    (
+		        type = picklist
+		        displayname = "Production Order"
+		        values = Production_Order[Order_Status == "Order Placed"].ID
+		        displayformat = [Production_Order_No]
+		        searchable = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Production_Date
+		    (
+		        type = date
+		        displayname = "Scheduled Date"
+		        initial value = "${zoho.currentdate}"
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    must have Start_Time
+		    (
+		        type = time
+		        displayname = "Start Time"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have End_Time
+		    (
+		        type = time
+		        displayname = "End Time"
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    must have Workspace
+		    (
+		        type = picklist
+		        displayname = "Workspace"
+		        values = Workspace_Master[Status == "Active"].ID
+		        displayformat = [Workspace_Name]
+		        searchable = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Production_Line
+		    (
+		        type = picklist
+		        displayname = "Production Line"
+		        values = Production_Line_Master[Status == "Active"].ID
+		        displayformat = [Line_Name]
+		        searchable = true
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Scheduling_Remarks
+		    (
+		        type = textarea
+		        displayname = "Scheduling Remarks"
+		        height = 100px
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    actions
+		    {
+		        Confirm_Schedule
+		        (
+		            type = submit
+		            displayname = "Confirm Schedule"
+		            tooltip = "Update the production order with this schedule"
+		        )
+		        Reset
+		        (
+		            type = reset
+		            displayname = "Reset"
+		        )
+		    }
+		
+}

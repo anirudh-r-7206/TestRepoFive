@@ -1,0 +1,24 @@
+list Active_Production_Lines
+{
+
+		    displayName = "Active Production Lines"
+		    show all rows from Production_Line_Master [Status == "Active"]
+		    (
+		        Line_Code as "Line Code"
+		        Line_Name as "Line Name"
+		        Workspace
+		        Line_Manager as "Line Manager"
+		        Product_Family as "Product Family"
+		        Status
+		    )
+		    filters
+		    (
+		        Workspace
+		        Status
+		    )
+		    sort by
+		    (
+		        Line_Name ascending
+		    )
+		
+}

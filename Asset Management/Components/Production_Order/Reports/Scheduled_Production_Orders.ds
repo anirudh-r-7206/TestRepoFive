@@ -1,0 +1,33 @@
+list Scheduled_Production_Orders
+{
+
+		    displayName = "Scheduled Production Orders"
+		    show all rows from Production_Order [Order_Status == "Scheduled"]
+		    (
+		        Production_Order_No as "Production Order No"
+		        Customer
+		        Order_Date as "Order Date"
+		        End_Product as "Product Summary"
+		        Requested_Quantity as "Total Quantity"
+		        Order_Status as "Status"
+		        Scheduled_Date as "Scheduled Start Date"
+		        Scheduled_Start_Time as "Scheduled Start Time"
+		        Workspace as "Scheduled Workspace"
+		        Production_Line as "Scheduled Production Line"
+		        Assigned_Manager as "Assigned To / Manager"
+		    )
+		    filters
+		    (
+		        Customer
+		        Order_Status
+		        Scheduled_Date
+		        Workspace
+		        Production_Line
+		    )
+		    sort by
+		    (
+		        Scheduled_Date ascending
+		        Scheduled_Start_Time ascending
+		    )
+		
+}

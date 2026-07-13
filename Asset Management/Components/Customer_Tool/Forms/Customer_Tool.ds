@@ -1,0 +1,158 @@
+form Customer_Tool
+{
+
+		    displayname = "Customer Provided Tool"
+		    Tool_Details
+		    (
+		        type = section
+		        displayname = "Tool Details"
+		        row = 1
+		        column = 0
+		    )
+		    must have unique Tool_ID
+		    (
+		        type = text
+		        displayname = "Tool ID"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Production_Order
+		    (
+		        type = picklist
+		        displayname = "Production Order"
+		        values = Production_Order.ID
+		        displayformat = [Production_Order_No]
+		        searchable = true
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Customer
+		    (
+		        type = picklist
+		        displayname = "Customer"
+		        values = Customer_Master[Status == "Active"].ID
+		        displayformat = [Customer_Name]
+		        searchable = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Tool_Type
+		    (
+		        type = picklist
+		        displayname = "Tool Type"
+		        values = {"Stamp","Die","Mold","Fixture","Jig","Gauge","Other Tooling"}
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    must have Tool_Name
+		    (
+		        type = text
+		        displayname = "Tool Name"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Serial_Number
+		    (
+		        type = text
+		        displayname = "Serial Number"
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Quantity
+		    (
+		        type = number
+		        displayname = "Quantity"
+		        initial value = 1
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Status_Details
+		    (
+		        type = section
+		        displayname = "Status Details"
+		        visibility = true
+		        row = 2
+		        column = 1
+		    )
+		    Received_Date
+		    (
+		        type = date
+		        displayname = "Received Date"
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Storage_Location
+		    (
+		        type = text
+		        displayname = "Storage Location"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Condition_On_Receipt
+		    (
+		        type = picklist
+		        displayname = "Condition On Receipt"
+		        values = {"Good","Repair Required","Damaged","Unknown"}
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Current_Status
+		    (
+		        type = picklist
+		        displayname = "Current Status"
+		        values = {"Received","In Use","Returned","Damaged","Scrapped"}
+		        initial value = "Received"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Remarks
+		    (
+		        type = textarea
+		        displayname = "Remarks"
+		        height = 100px
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

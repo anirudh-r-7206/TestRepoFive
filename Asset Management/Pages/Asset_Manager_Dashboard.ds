@@ -1,0 +1,20 @@
+<page linkname = "Asset_Manager_Dashboard" displayname = "Asset Manager Dashboard"/>
+<content>
+<zml>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='AM_Header_KPIs' elementName='AM_Header_KPIs'>
+          <![CDATA[htmlpage AM_Header_KPIs()
+						content
+			<%{%>
+            <file name:AM_Header_KPIs.dshtml/>
+			<%}%>
+      
+      ]]>
+        </dsp>
+			</column>
+		</row>
+	</layout>
+</zml>
+</content>

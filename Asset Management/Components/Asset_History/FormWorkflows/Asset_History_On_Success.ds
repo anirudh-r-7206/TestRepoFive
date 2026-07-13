@@ -1,0 +1,30 @@
+Asset_History_On_Success as "Asset History On Success"
+{
+
+			    type = form
+			    form = Asset_History
+			    record event = on add or edit
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Action_Performed in {null,"","null"} && input.History_Type not in {null,"","null"})
+			                {
+			                    input.Action_Performed = input.History_Type;
+			                }
+			                if(input.Remarks in {null,"","null"} && input.Details not in {null,"","null"})
+			                {
+			                    input.Remarks = input.Details;
+			                }
+			                if(input.Action_Date_Time == null && input.History_Date != null)
+			                {
+			                    input.Action_Date_Time = input.History_Date.toDateTime();
+			                }
+			            )
+			        }
+			    }
+			
+}

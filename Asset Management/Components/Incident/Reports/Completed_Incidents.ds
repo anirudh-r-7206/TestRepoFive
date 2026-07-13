@@ -1,0 +1,33 @@
+list Completed_Incidents
+{
+
+		    displayName = "Completed Incidents"
+		    show all rows from Incident [Incident_Status == "Completed"]
+		    (
+		        Incident_No as "Incident No"
+		        Production_Order as "Production Order"
+		        Asset
+		        Production_Line as "Production Line"
+		        Incident_Date_Time as "Incident Date Time"
+		        Severity
+		        Incident_Status as "Status"
+		        Assigned_Technician as "Assigned Technician"
+		        Completion_Date_Time as "Completion Date Time"
+		    )
+		    filters
+		    (
+		        Production_Order
+		        Asset
+		        Production_Line
+		        Severity
+		        Incident_Status
+		        Assigned_Technician
+		        Completion_Date_Time
+		    )
+		    sort by
+		    (
+		        Completion_Date_Time descending
+		        Incident_Date_Time descending
+		    )
+		
+}

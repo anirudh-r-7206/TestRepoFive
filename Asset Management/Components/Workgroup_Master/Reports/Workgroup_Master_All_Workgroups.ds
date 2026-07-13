@@ -1,0 +1,21 @@
+default list Workgroup_Master_All_Workgroups
+{
+
+		    displayName = "All Workgroups"
+		    show all rows from Workgroup_Master
+		    (
+		        Workgroup_Code as "Workgroup Code"
+		        Workgroup_Name as "Workgroup Name"
+		        Lead_Email as "Lead Email"
+		        Status
+		    )
+		    filters
+		    (
+		        Status
+		    )
+		    sort by
+		    (
+		        Workgroup_Name ascending
+		    )
+		
+}

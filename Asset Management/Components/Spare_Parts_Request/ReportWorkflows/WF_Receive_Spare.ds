@@ -1,0 +1,52 @@
+WF_Receive_Spare as "Receive Spare"
+{
+
+			    type = functions
+			    form = Spare_Parts_Request
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                input.Request_Status = "Issued/Completed";
+			                current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+			                if(current_user.count() > 0)
+			                {
+			                    input.Received_By = current_user.ID;
+			                }
+			                if(input.Request_Type == "Incident" && input.Incident != null)
+			                {
+			                    inc_rec = Incident[ID == input.Incident];
+			                    if(inc_rec.count() > 0 && (inc_rec.Incident_Status == "Waiting for Spare" || inc_rec.Incident_Status == "Spare Requested"))
+			                    {
+			                        inc_rec.Incident_Status = "In Progress";
+			                    }
+			                }
+			                if(input.Request_Type == "Preventive Maintenance" && input.PM_Work_Order != null)
+			                {
+			                    pm_rec = Preventive_Maintenance_Work_Order[ID == input.PM_Work_Order];
+			                    if(pm_rec.count() > 0 && pm_rec.PM_Status == "Waiting for Spare")
+			                    {
+			                        pm_rec.PM_Status = "In Progress";
+			                    }
+			                }
+			                insert into Notification_Log
+			                [
+			                    Notification_Date_Time = zoho.currenttime
+			                    Recipient_User = input.Requested_By
+			                    Recipient_Profile = "Technician"
+			                    Title = "Spare Issued"
+			                    Related_Module = "Spare Parts Request"
+			                    Related_Record_ID = input.ID.toString()
+			                    Message = "Spare request " + input.Request_No + " has been issued/completed."
+			                    Action_Type = "Review Spare Request"
+			                    Notification_Status = "New"
+			                ];
+			            )
+			        }
+			    }
+			
+}

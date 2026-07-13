@@ -1,0 +1,19 @@
+WF_Open_Schedule_Production as "Open Schedule Production"
+{
+
+			    type = functions
+			    form = Production_Order
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                openUrl("#Form:Schedule_Production?Production_Order=" + input.ID, "same window");
+			            )
+			        }
+			    }
+			
+}

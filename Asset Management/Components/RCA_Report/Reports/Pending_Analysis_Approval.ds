@@ -1,0 +1,39 @@
+list Pending_Analysis_Approval
+{
+
+		    displayName = "Pending Analysis Approval"
+		    show all rows from RCA_Report [Analysis_Status == "Pending Analysis Approval"]
+		    (
+		        RCA_No as "RCA No"
+		        Incident
+		        Production_Line as "Production Line"
+		        Production_Line_Manager as "Production Line Manager"
+		        Analysis_Technician as "Analysis Technician"
+		        Analysis_Completion_Date_Time as "Analysis Completion Date Time"
+		        Root_Cause_Analysis as "Root Cause Analysis"
+		        Preventive_Measures as "Preventive Measures"
+		        Analysis_Status as "Analysis Status"
+		        custom action "Approve Analysis"
+		        (
+		            workflow = WF_Approve_Analysis
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Analysis approved"
+		            condition = (Analysis_Status == "Pending Analysis Approval")
+		        )
+		    )
+		    filters
+		    (
+		        Incident
+		        Production_Line
+		        Production_Line_Manager
+		        Analysis_Technician
+		        Analysis_Completion_Date_Time
+		        Analysis_Status
+		    )
+		    sort by
+		    (
+		        Analysis_Completion_Date_Time ascending
+		    )
+		
+}

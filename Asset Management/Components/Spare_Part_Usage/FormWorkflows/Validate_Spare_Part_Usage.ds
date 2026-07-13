@@ -1,0 +1,23 @@
+Validate_Spare_Part_Usage as "Validate Spare Part Usage"
+{
+
+			    type = form
+			    form = Spare_Part_Usage
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(ifnull(input.Quantity_Used,0) <= 0)
+			                {
+			                    alert "Quantity Used must be greater than zero.";
+			                    cancel submit;
+			                }
+			            )
+			        }
+			    }
+			
+}

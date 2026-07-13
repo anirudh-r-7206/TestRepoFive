@@ -1,0 +1,41 @@
+Preventive_Maintenance_Work_Order_On_Success as "PM Work Order On Success"
+{
+
+			    type = form
+			    form = Preventive_Maintenance_Work_Order
+			    record event = on add
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.PM_Status == null)
+			                {
+			                    input.PM_Status = "Pending Assignment";
+			                }
+			                if(input.Asset != null && input.Production_Line == null)
+			                {
+			                    asset_rec = Asset_Master[ID == input.Asset];
+			                    if(asset_rec.count() > 0)
+			                    {
+			                        input.Production_Line = asset_rec.Production_Line;
+			                    }
+			                }
+			                insert into Notification_Log
+			                [
+			                    Notification_Date_Time = zoho.currenttime
+			                    Recipient_Profile = "Production_Line_Manager"
+			                    Title = "PM Work Order Pending Assignment"
+			                    Message = "PM work order " + input.PM_Work_Order_No + " is pending technician assignment."
+			                    Related_Module = "Preventive Maintenance Work Order"
+			                    Related_Record_ID = input.ID.toString()
+			                    Action_Type = "Assign Technician"
+			                    Notification_Status = "New"
+			                ];
+			            )
+			        }
+			    }
+			
+}

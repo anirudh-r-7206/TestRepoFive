@@ -1,0 +1,53 @@
+Schedule_Production_On_Success as "Schedule Production On Success"
+{
+
+			    type = form
+			    form = Schedule_Production
+			    record event = on add
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                order_rec = Production_Order[ID == input.Production_Order];
+			                if(order_rec.count() > 0)
+			                {
+			                    current_manager = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+			                    order_rec.Scheduled_Date = input.Production_Date;
+			                    order_rec.Scheduled_Start_Time = input.Start_Time;
+			                    order_rec.Scheduled_End_Time = input.End_Time;
+			                    order_rec.Workspace = input.Workspace;
+			                    order_rec.Production_Line = input.Production_Line;
+			                    order_rec.Order_Status = "Pending Assignment";
+			                    if(current_manager.count() > 0)
+			                    {
+			                        order_rec.Assigned_Manager = current_manager.ID;
+			                    }
+			                    insert into Project_History
+			                    [
+			                        Production_Order = input.Production_Order
+			                        Event_Type = "Production Scheduled"
+			                        Event_Date = zoho.currentdate
+			                        Event_Details = "Scheduled on " + input.Production_Date.toString() + " from " + input.Start_Time.toString() + " to " + input.End_Time.toString() + ". " + ifnull(input.Scheduling_Remarks,"")
+			                        Recorded_By = zoho.loginuser
+			                    ];
+			                    notification_msg = "Production order " + order_rec.Production_Order_No + " scheduled on " + input.Production_Date.toString() + " and pending assignment.";
+			                    insert into Notification_Log
+			                    [
+			                        Notification_Date_Time = zoho.currenttime
+			                        Recipient_Profile = "Manager"
+			                        Title = "Production Scheduled"
+			                        Related_Module = "Production Order"
+			                        Related_Record_ID = input.Production_Order.toString()
+			                        Message = notification_msg
+			                        Action_Type = "Review Schedule"
+			                        Notification_Status = "New"
+			                    ];
+			                }
+			            )
+			        }
+			    }
+			
+}

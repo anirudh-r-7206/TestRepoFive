@@ -1,0 +1,102 @@
+form Production_Line_Master
+{
+
+		    displayname = "Production Line Master"
+		    Line_Details
+		    (
+		        type = section
+		        displayname = "Line Details"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    Line_Code
+		    (
+		        type = autonumber
+		        displayname = "Line Code"
+		        start index = 1
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Line_Name
+		    (
+		        type = text
+		        displayname = "Line Name"
+		        maxchar = 120
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    must have Workspace
+		    (
+		        type = picklist
+		        displayname = "Workspace"
+		        values = Workspace_Master.ID
+		        displayformat = [Workspace_Name]
+		        searchable = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Line_Manager
+		    (
+		        type = picklist
+		        displayname = "Line Manager"
+		        values = User_Master[Active == true].ID
+		        displayformat = [Full_Name]
+		        searchable = true
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Product_Family
+		    (
+		        type = text
+		        displayname = "Product Family"
+		        maxchar = 120
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Status
+		    (
+		        type = picklist
+		        displayname = "Status"
+		        values = {"Active","Inactive","Under Maintenance"}
+		        initial value = "Active"
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

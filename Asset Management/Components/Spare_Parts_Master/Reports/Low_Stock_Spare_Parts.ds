@@ -1,0 +1,29 @@
+list Low_Stock_Spare_Parts
+{
+
+		    displayName = "Low Stock Spare Parts"
+		    show all rows from Spare_Parts_Master [Available_Quantity <= Minimum_Quantity && Status == "Active"]
+		    (
+		        Part_Code as "Part Code"
+		        Part_Name as "Part Name"
+		        Part_Category as "Part Category"
+		        Supplier
+		        Unit_Of_Measure as "Unit Of Measure"
+		        Available_Quantity as "Available Quantity"
+		        Minimum_Quantity as "Minimum Quantity"
+		        Store_Location as "Store Location"
+		        Status
+		    )
+		    filters
+		    (
+		        Part_Category
+		        Supplier
+		        Status
+		    )
+		    sort by
+		    (
+		        Available_Quantity ascending
+		        Part_Name ascending
+		    )
+		
+}

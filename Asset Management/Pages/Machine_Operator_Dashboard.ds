@@ -1,0 +1,20 @@
+<page linkname = "Machine_Operator_Dashboard" displayname = "Machine Operator Dashboard"/>
+<content>
+<zml>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='Operator_Dashboard_Main' elementName='Operator_Dashboard_Main'>
+          <![CDATA[htmlpage Operator_Dashboard_Main()
+						content
+			<%{%>
+            <file name:Operator_Dashboard_Main.dshtml/>
+			<%}%>
+      
+      ]]>
+        </dsp>
+			</column>
+		</row>
+	</layout>
+</zml>
+</content>

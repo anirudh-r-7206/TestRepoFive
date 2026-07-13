@@ -1,0 +1,36 @@
+default list Order_Placed
+{
+
+		    displayName = "Order Placed"
+		    show all rows from Production_Order [Order_Status == "Order Placed"]
+		    (
+		        Production_Order_No as "Production Order No"
+		        Customer
+		        Order_Date as "Order Date"
+		        End_Product as "Product Summary"
+		        Requested_Quantity as "Total Quantity"
+		        Required_Delivery_Date as "Required Delivery Date"
+		        Order_Status as "Status"
+		        custom action "Schedule Production"
+		        (
+		            workflow = WF_Open_Schedule_Production
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Opening scheduling form"
+		            condition = (Order_Status == "Order Placed")
+		        )
+		    )
+		    filters
+		    (
+		        Customer
+		        Order_Date
+		        Required_Delivery_Date
+		        Order_Status
+		    )
+		    sort by
+		    (
+		        Required_Delivery_Date ascending
+		        Production_Order_No descending
+		    )
+		
+}

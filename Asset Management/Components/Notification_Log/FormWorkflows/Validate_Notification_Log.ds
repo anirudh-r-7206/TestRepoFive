@@ -1,0 +1,27 @@
+Validate_Notification_Log as "Validate Notification Log"
+{
+
+			    type = form
+			    form = Notification_Log
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Message in {null,"","null"})
+			                {
+			                    alert "Message is required for notification log.";
+			                    cancel submit;
+			                }
+			                if(input.Title in {null,"","null"})
+			                {
+			                    input.Title = "Notification";
+			                }
+			            )
+			        }
+			    }
+			
+}

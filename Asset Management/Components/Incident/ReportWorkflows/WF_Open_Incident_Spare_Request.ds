@@ -1,0 +1,20 @@
+WF_Open_Incident_Spare_Request as "Open Incident Spare Request"
+{
+
+			    type = functions
+			    form = Incident
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                input.Incident_Status = "Spare Requested";
+			                openUrl("#Form:Spare_Parts_Request?Request_Type=Incident&Incident=" + input.ID + "&Asset=" + input.Asset, "same window");
+			            )
+			        }
+			    }
+			
+}

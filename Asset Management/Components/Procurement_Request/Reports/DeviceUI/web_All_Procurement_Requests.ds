@@ -1,0 +1,16 @@
+report All_Procurement_Requests
+{
+
+		    quickview
+		    (
+		        layout ( type = -1 datablock1 ( layout type = -1 fields ( Procurement_Request_No Linked_Spare_Request Spare_Part Supplier Quantity_Requested Requested_By Request_Date Expected_Receipt_Date Procurement_Status Supplier_Email Received_Quantity Received_Date ) ) )
+		        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+		        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+		    )
+		    detailview
+		    (
+		        layout ( type = 1 datablock1 ( layout type = -2 fields ( Procurement_Request_No Linked_Spare_Request Spare_Part Supplier Quantity_Requested Requested_By Request_Date Expected_Receipt_Date Procurement_Status Supplier_Email Received_Quantity Received_Date ) ) )
+		        menu ( header ( Edit Duplicate Delete ) )
+		    )
+		
+}
