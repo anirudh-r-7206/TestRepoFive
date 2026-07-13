@@ -1,0 +1,36 @@
+calendar Teacher_Duties_Calendar
+{
+	displayName = "Teacher Duties Calendar"
+	show all rows from Teacher_Duties
+	(
+		Name
+		Duty_Start_Date
+		(
+			displayformat = fulldate
+		)
+		Duty_End_Date
+		(
+			displayformat = fulldate
+		)
+	)
+	filters
+	(
+		Name
+		Duty_Start_Date
+		Duty_End_Date
+	)
+	options
+	(
+		display type = month
+		week start day = monday
+		display field = Name
+		start date = Duty_Start_Date
+		end date = Duty_End_Date
+		default date
+		(
+			day = Today
+			month = Currentmonth
+			year = Currentyear
+		)
+	)
+}

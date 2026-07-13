@@ -1,0 +1,27 @@
+default list Teacher_Duties_Report
+{
+	displayName = "Teacher Duties Report"
+	show all rows from Teacher_Duties
+	(
+		Name
+		Duty_Start_Date
+		(
+			displayformat = fulldate
+		)
+		Duty_End_Date
+		(
+			displayformat = fulldate
+		)
+	)
+	filters
+	(
+		Name
+		Duty_Start_Date
+		Duty_End_Date
+	)
+	sort by
+	(
+		Duty_Start_Date descending
+		Name ascending
+	)
+}
