@@ -1,0 +1,17 @@
+Teachers_Report_Added as "Teachers Report Added"
+{
+	type = functions
+	form = Teachers
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info "Added";
+			)
+		}
+	}
+}
