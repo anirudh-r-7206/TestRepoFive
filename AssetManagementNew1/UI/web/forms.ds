@@ -1,0 +1,117 @@
+forms
+{
+
+	    form Workgroup_Master
+	    {
+	        label placement = left
+	    }
+	    form Update_Workgroup_Status
+	    {
+	        label placement = left
+	    }
+	    form Skill_Master
+	    {
+	        label placement = left
+	    }
+	    form Role_Master
+	    {
+	        label placement = left
+	    }
+	    form User_Master
+	    {
+	        label placement = left
+	    }
+	    form Supplier_Master
+	    {
+	        label placement = left
+	    }
+	    form Customer_Master
+	    {
+	        label placement = left
+	    }
+	    form Workspace_Master
+	    {
+	        label placement = left
+	    }
+	    form Production_Line_Master
+	    {
+	        label placement = left
+	    }
+	    form Asset_Master
+	    {
+	        label placement = left
+	    }
+	    form Asset_Location_Assignment
+	    {
+	        label placement = left
+	    }
+	    form Spare_Parts_Master
+	    {
+	        label placement = left
+	    }
+	    form Spare_Part_Usage
+	    {
+	        label placement = left
+	    }
+	    form Production_Order
+	    {
+	        label placement = left
+	    }
+	    form Customer_Tool
+	    {
+	        label placement = left
+	    }
+	    form Schedule_Production
+	    {
+	        label placement = left
+	    }
+	    form Production_Log
+	    {
+	        label placement = left
+	    }
+	    form Incident
+	    {
+	        label placement = left
+	    }
+	    form Technician_Assignment
+	    {
+	        label placement = left
+	    }
+	    form Spare_Parts_Request
+	    {
+	        label placement = left
+	    }
+	    form Procurement_Request
+	    {
+	        label placement = left
+	    }
+	    form RCA_Report
+	    {
+	        label placement = left
+	    }
+	    form PM_Schedule
+	    {
+	        label placement = left
+	    }
+	    form Preventive_Maintenance_Work_Order
+	    {
+	        label placement = left
+	    }
+	    form Project_History
+	    {
+	        label placement = left
+	    }
+	    form Asset_History
+	    {
+	        label placement = left
+	    }
+	    form Notification_Log
+	    {
+	        label placement = left
+	    }
+	    form Add_Users
+	    {
+	        label placement = left
+	    }
+	
+}

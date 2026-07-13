@@ -1,0 +1,19 @@
+WF_Assign_RCA_Technician as "Assign RCA Technician"
+{
+
+			    type = functions
+			    form = RCA_Report
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                openUrl("#Form:Technician_Assignment?Assignment_Type=RCA Analysis&RCA_Report=" + input.ID, "same window");
+			            )
+			        }
+			    }
+			
+}

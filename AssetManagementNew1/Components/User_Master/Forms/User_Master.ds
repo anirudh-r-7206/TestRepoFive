@@ -1,0 +1,160 @@
+form User_Master
+{
+
+		    displayname = "User Master"
+		    User_Details
+		    (
+		        type = section
+		        displayname = "User Details"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    User_Code
+		    (
+		        type = autonumber
+		        displayname = "User Code"
+		        start index = 1
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Full_Name
+		    (
+		        type = text
+		        displayname = "Full Name"
+		        maxchar = 120
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    must have unique User_Email
+		    (
+		        type = email
+		        displayname = "User Email"
+		        maxchar = 80
+		        row = 1
+		        column = 1
+		        width = medium
+		        personal data = true
+		    )
+		    Phone
+		    (
+		        type = phonenumber
+		        displayname = "Phone"
+		        row = 1
+		        column = 2
+		        width = medium
+		        personal data = true
+		    )
+		    Assignment_Details
+		    (
+		        type = section
+		        displayname = "Assignment Details"
+		        visibility = true
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Workgroup
+		    (
+		        type = picklist
+		        displayname = "Workgroup"
+		        values = Workgroup_Master.ID
+		        displayformat = [Workgroup_Name]
+		        searchable = true
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Skills
+		    (
+		        type = list
+		        displayname = "Skills"
+		        values = Skill_Master.ID
+		        displayformat = [Skill_Name]
+		        searchable = true
+		        height = 120px
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Role
+		    (
+		        type = picklist
+		        displayname = "Role"
+		        values = Role_Master.ID
+		        displayformat = [Role_Name]
+		        searchable = true
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    must have Creator_Profile
+		    (
+		        type = picklist
+		        displayname = "Creator Profile"
+		        values = {"Machine_Operator","Technician","Maintenance_Planner","Storekeeper","Asset_Manager","Manager","Admin"}
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Availability_Status
+		    (
+		        type = picklist
+		        displayname = "Availability Status"
+		        values = {"Available","Busy","Off Shift","On Leave"}
+		        initial value = "Available"
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Active
+		    (
+		        type = checkbox
+		        displayname = "Active"
+		        initial value = true
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Remarks
+		    (
+		        type = textarea
+		        displayname = "Remarks"
+		        height = 100px
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

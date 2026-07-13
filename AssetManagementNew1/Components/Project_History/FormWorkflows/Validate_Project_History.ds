@@ -1,0 +1,28 @@
+Validate_Project_History as "Validate Project History"
+{
+
+			    type = form
+			    form = Project_History
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Production_Order == null)
+			                {
+			                    alert "Production Order is required for project history.";
+			                    cancel submit;
+			                }
+			                if(input.Action_Performed in {null,"","null"} && input.Event_Type in {null,"","null"})
+			                {
+			                    alert "Action Performed or Event Type is required.";
+			                    cancel submit;
+			                }
+			            )
+			        }
+			    }
+			
+}

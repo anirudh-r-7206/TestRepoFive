@@ -1,0 +1,26 @@
+Spare_Part_On_User_Input as "Spare Part On User Input"
+{
+
+			    type = form
+			    form = Spare_Parts_Request
+			    record event = on add or edit
+			
+			    on user input of Spare_Part
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Spare_Part != null)
+			                {
+			                    part_rec = Spare_Parts_Master[ID == input.Spare_Part];
+			                    if(part_rec.count() > 0)
+			                    {
+			                        input.Stock_Available = ifnull(part_rec.Available_Quantity,0);
+			                    }
+			                }
+			            )
+			        }
+			    }
+			
+}

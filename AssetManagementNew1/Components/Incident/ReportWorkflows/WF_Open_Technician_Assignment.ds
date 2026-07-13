@@ -1,0 +1,19 @@
+WF_Open_Technician_Assignment as "Open Technician Assignment"
+{
+
+			    type = functions
+			    form = Incident
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                openUrl("#Form:Technician_Assignment?Assignment_Type=Incident&Incident=" + input.ID, "same window");
+			            )
+			        }
+			    }
+			
+}

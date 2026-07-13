@@ -1,0 +1,164 @@
+form Project_History
+{
+
+		    displayname = "Project History"
+		    History_Details
+		    (
+		        type = section
+		        displayname = "History Details"
+		        row = 1
+		        column = 0
+		    )
+		    History_No
+		    (
+		        type = autonumber
+		        displayname = "History No"
+		        start index = 1
+		        row = 1
+		        column = 1
+		    )
+		    must have Production_Order
+		    (
+		        type = picklist
+		        displayname = "Production Order"
+		        values = Production_Order.ID
+		        displayformat = [Production_Order_No]
+		        searchable = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Related_Module
+		    (
+		        type = picklist
+		        displayname = "Related Module"
+		        values = {"Production Order","Production Log","Incident","Spare Parts Request","Procurement Request","RCA","Customer Tool","Preventive Maintenance","Other"}
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Related_Record_ID
+		    (
+		        type = text
+		        displayname = "Related Record ID"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Action_Performed
+		    (
+		        type = text
+		        displayname = "Action Performed"
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Performed_By_Email
+		    (
+		        type = email
+		        displayname = "Performed By Email"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Performed_By_User
+		    (
+		        type = picklist
+		        displayname = "Performed By User"
+		        values = User_Master[Active == true].ID
+		        displayformat = [Full_Name]
+		        searchable = true
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Action_Date_Time
+		    (
+		        type = datetime
+		        displayname = "Action Date Time"
+		        initial value = "${zoho.currenttime}"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Remarks
+		    (
+		        type = textarea
+		        displayname = "Remarks"
+		        height = 120px
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Legacy_Compatibility
+		    (
+		        type = section
+		        displayname = "Legacy Compatibility"
+		        visibility = true
+		        row = 2
+		        column = 1
+		    )
+		    Event_Type
+		    (
+		        type = text
+		        displayname = "Event Type"
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Event_Date
+		    (
+		        type = date
+		        displayname = "Event Date"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Event_Details
+		    (
+		        type = textarea
+		        displayname = "Event Details"
+		        height = 120px
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Recorded_By
+		    (
+		        type = email
+		        displayname = "Recorded By"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

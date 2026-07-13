@@ -1,0 +1,45 @@
+list PM_In_Progress
+{
+
+		    displayName = "PM In Progress"
+		    show all rows from Preventive_Maintenance_Work_Order [PM_Status == "In Progress" || PM_Status == "Waiting for Spare"]
+		    (
+		        PM_Work_Order_No as "PM Work Order No"
+		        PM_Schedule as "PM Schedule"
+		        Asset
+		        Production_Line as "Production Line"
+		        Assigned_Technician as "Assigned Technician"
+		        Start_Date_Time as "Start Date Time"
+		        PM_Status as "PM Status"
+		        custom action "Request Spare Parts"
+		        (
+		            workflow = WF_Open_PM_Spare_Parts_Request
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Opening spare parts request"
+		            condition = (PM_Status == "In Progress" || PM_Status == "Waiting for Spare")
+		        )
+		        custom action "Stop"
+		        (
+		            workflow = WF_Stop_PM_Work_Order
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "PM work order completed"
+		            condition = (PM_Status == "In Progress" || PM_Status == "Waiting for Spare")
+		        )
+		    )
+		    filters
+		    (
+		        PM_Schedule
+		        Asset
+		        Production_Line
+		        Assigned_Technician
+		        Start_Date_Time
+		        PM_Status
+		    )
+		    sort by
+		    (
+		        Start_Date_Time ascending
+		    )
+		
+}

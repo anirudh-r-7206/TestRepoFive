@@ -1,0 +1,16 @@
+report PM_Assigned_Yet_To_Start
+{
+
+		    quickview
+		    (
+		        layout ( type = -1 datablock1 ( layout type = -1 fields ( PM_Work_Order_No PM_Schedule Asset Production_Line Assigned_Technician Assigned_Start_Date PM_Status ) ) )
+		        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+		        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+		    )
+		    detailview
+		    (
+		        layout ( type = 1 datablock1 ( layout type = -2 fields ( PM_Work_Order_No PM_Schedule Asset Production_Line Assigned_Technician Assigned_Start_Date PM_Status ) ) )
+		        menu ( header ( Edit Duplicate Delete ) )
+		    )
+		
+}

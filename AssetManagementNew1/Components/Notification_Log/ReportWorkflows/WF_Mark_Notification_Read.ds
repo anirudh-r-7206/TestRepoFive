@@ -1,0 +1,19 @@
+WF_Mark_Notification_Read as "Mark Notification Read"
+{
+
+			    type = functions
+			    form = Notification_Log
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                input.Notification_Status = "Read";
+			            )
+			        }
+			    }
+			
+}

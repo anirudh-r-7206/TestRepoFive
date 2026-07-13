@@ -1,0 +1,119 @@
+Technician_Assignment_On_Success as "Technician Assignment On Success"
+{
+
+			    type = form
+			    form = Technician_Assignment
+			    record event = on add
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                tech_rec = User_Master[ID == input.Technician];
+			                techName = "technician";
+			                if(tech_rec.count() > 0)
+			                {
+			                    techName = tech_rec.Full_Name;
+			                    tech_rec.Availability_Status = "Busy";
+			                }
+			                relatedModule = input.Assignment_Type;
+			                relatedRecordId = "";
+			                messageText = "You have been assigned " + input.Assignment_Type + " work.";
+			                if(input.Assignment_Type == "Incident")
+			                {
+			                    incident_rec = Incident[ID == input.Incident];
+			                    if(incident_rec.count() > 0)
+			                    {
+			                        incident_rec.Assigned_Technician = input.Technician;
+			                        incident_rec.Assigned_Start_Date = input.Assigned_Start_Date;
+			                        incident_rec.Assignment_Date_Time = zoho.currenttime;
+			                        incident_rec.Incident_Status = "Assigned - Yet to Start";
+			                        relatedModule = "Incident";
+			                        relatedRecordId = input.Incident.toString();
+			                        messageText = "You have been assigned to incident " + incident_rec.Incident_No + ".";
+			                        insert into Project_History
+			                        [
+			                            Production_Order = incident_rec.Production_Order
+			                            Event_Type = "Incident Technician Assigned"
+			                            Event_Date = zoho.currentdate
+			                            Event_Details = techName + " assigned to incident " + incident_rec.Incident_No + ". " + ifnull(input.Notes,"")
+			                            Recorded_By = zoho.loginuser
+			                        ];
+			                    }
+			                }
+			                else if(input.Assignment_Type == "RCA Analysis")
+			                {
+			                    rca_rec = RCA_Report[ID == input.RCA_Report];
+			                    if(rca_rec.count() > 0)
+			                    {
+			                        rca_rec.Analysis_Technician = input.Technician;
+			                        rca_rec.Assigned_Start_Date = input.Assigned_Start_Date;
+			                        rca_rec.Analysis_Status = "Analysis Assigned - Yet to Start";
+			                        relatedModule = "RCA";
+			                        relatedRecordId = input.RCA_Report.toString();
+			                        messageText = "You have been assigned RCA analysis " + rca_rec.RCA_No + ".";
+			                    }
+			                }
+			                else if(input.Assignment_Type == "Preventive Maintenance")
+			                {
+			                    pm_rec = Preventive_Maintenance_Work_Order[ID == input.PM_Work_Order];
+			                    if(pm_rec.count() > 0)
+			                    {
+			                        pm_rec.Assigned_Technician = input.Technician;
+			                        pm_rec.Assigned_Start_Date = input.Assigned_Start_Date;
+			                        pm_rec.PM_Status = "Assigned - Yet to Start";
+			                        relatedModule = "Preventive Maintenance Work Order";
+			                        relatedRecordId = input.PM_Work_Order.toString();
+			                        messageText = "You have been assigned preventive maintenance work order " + pm_rec.PM_Work_Order_No + ".";
+			                        insert into Asset_History
+			                        [
+			                            Asset = pm_rec.Asset
+			                            History_Date = zoho.currentdate
+			                            History_Type = "PM technician assigned"
+			                            Related_Module = "Preventive Maintenance Work Order"
+			                            Related_Record_ID = pm_rec.ID.toString()
+			                            Details = techName + " assigned. " + ifnull(input.Notes,"")
+			                        ];
+			                    }
+			                }
+			                else if(input.Assignment_Type == "Production Order")
+			                {
+			                    order_rec = Production_Order[ID == input.Production_Order];
+			                    if(order_rec.count() > 0)
+			                    {
+			                        order_rec.Order_Status = "Assigned - Yet to Start";
+			                        relatedModule = "Production Order";
+			                        relatedRecordId = input.Production_Order.toString();
+			                        messageText = "You have been assigned production order " + order_rec.Production_Order_No + ".";
+			                        insert into Project_History
+			                        [
+			                            Production_Order = input.Production_Order
+			                            Event_Type = "Production Order Assigned"
+			                            Event_Date = zoho.currentdate
+			                            Event_Details = techName + " assigned to production order. " + ifnull(input.Notes,"")
+			                            Recorded_By = zoho.loginuser
+			                        ];
+			                    }
+			                }
+			                if(relatedRecordId != "")
+			                {
+			                    insert into Notification_Log
+			                    [
+			                        Notification_Date_Time = zoho.currenttime
+			                        Recipient_User = input.Technician
+			                        Recipient_Profile = "Technician"
+			                        Title = "Technician Assignment"
+			                        Related_Module = relatedModule
+			                        Related_Record_ID = relatedRecordId
+			                        Message = messageText
+			                        Action_Type = "Assign Technician"
+			                        Notification_Status = "New"
+			                    ];
+			                }
+			            )
+			        }
+			    }
+			
+}

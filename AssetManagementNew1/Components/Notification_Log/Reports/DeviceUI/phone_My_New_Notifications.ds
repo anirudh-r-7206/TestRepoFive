@@ -1,0 +1,16 @@
+report My_New_Notifications
+{
+
+		    quickview
+		    (
+		        layout ( type = -1 datablock1 ( layout type = -1 fields ( Notification_Date_Time Title Related_Module Notification_Status ) ) )
+		        menu ( header ( Edit Delete ) record ( Edit Delete ) )
+		        action ( on tap ( View Record ) on long press ( Edit Delete Duplicate View Record ) on left swipe ( Delete ) on right swipe ( Edit ) )
+		    )
+		    detailview
+		    (
+		        layout ( type = 1 datablock1 ( layout type = -2 fields ( Notification_No Notification_Date_Time Recipient_Profile Title Message Related_Module Action_Type Notification_Status ) ) )
+		        menu ( header ( Edit Duplicate Delete ) )
+		    )
+		
+}

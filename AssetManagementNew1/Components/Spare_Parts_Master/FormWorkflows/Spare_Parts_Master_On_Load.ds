@@ -1,0 +1,18 @@
+Spare_Parts_Master_On_Load as "Spare Parts Master On Load"
+{
+
+			    type = form
+			    form = Spare_Parts_Master
+			    record event = on add or edit
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			            )
+			        }
+			    }
+			
+}

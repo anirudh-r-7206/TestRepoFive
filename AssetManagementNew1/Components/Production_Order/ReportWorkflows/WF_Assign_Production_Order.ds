@@ -1,0 +1,32 @@
+WF_Assign_Production_Order as "Assign Production Order"
+{
+
+			    type = functions
+			    form = Production_Order
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                current_manager = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+			                if(current_manager.count() > 0)
+			                {
+			                    input.Assigned_Manager = current_manager.ID;
+			                }
+			                input.Order_Status = "Assigned - Yet to Start";
+			                insert into Project_History
+			                [
+			                    Production_Order = input.ID
+			                    Event_Type = "Production Order Assigned"
+			                    Event_Date = zoho.currentdate
+			                    Event_Details = "Production order assigned through manager action by " + zoho.loginuser
+			                    Recorded_By = zoho.loginuser
+			                ];
+			            )
+			        }
+			    }
+			
+}

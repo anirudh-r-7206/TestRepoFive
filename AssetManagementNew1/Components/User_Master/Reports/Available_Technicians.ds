@@ -1,0 +1,27 @@
+list Available_Technicians
+{
+
+		    displayName = "Available Technicians"
+		    show all rows from User_Master [Creator_Profile == "Technician" && Active == true && Availability_Status == "Available"]
+		    (
+		        User_Code as "User Code"
+		        Full_Name as "Full Name"
+		        User_Email as "User Email"
+		        Workgroup
+		        Role
+		        Creator_Profile as "Creator Profile"
+		        Availability_Status as "Availability Status"
+		        Active
+		    )
+		    filters
+		    (
+		        Creator_Profile
+		        Availability_Status
+		        Active
+		    )
+		    sort by
+		    (
+		        Full_Name ascending
+		    )
+		
+}

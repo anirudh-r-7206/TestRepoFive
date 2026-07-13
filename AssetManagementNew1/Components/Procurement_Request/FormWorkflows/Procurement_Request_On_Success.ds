@@ -1,0 +1,50 @@
+Procurement_Request_On_Success as "Procurement Request On Success"
+{
+
+			    type = form
+			    form = Procurement_Request
+			    record event = on add
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Procurement_Status == null)
+			                {
+			                    input.Procurement_Status = "Open";
+			                }
+			                if(input.Supplier != null)
+			                {
+			                    supplier_rec = Supplier_Master[ID == input.Supplier];
+			                    if(supplier_rec.count() > 0 && input.Supplier_Email in {null,"","null"})
+			                    {
+			                        input.Supplier_Email = supplier_rec.Email;
+			                    }
+			                }
+			                if(input.Linked_Spare_Request != null)
+			                {
+			                    spare_req = Spare_Parts_Request[ID == input.Linked_Spare_Request];
+			                    if(spare_req.count() > 0)
+			                    {
+			                        spare_req.Procurement_Request = input.ID;
+			                        spare_req.Request_Status = "Procurement Required";
+			                    }
+			                }
+			                insert into Notification_Log
+			                [
+			                    Notification_Date_Time = zoho.currenttime
+			                    Recipient_Profile = "Storekeeper"
+			                    Title = "Procurement Opened"
+			                    Message = "Procurement request " + input.Procurement_Request_No + " is open."
+			                    Related_Module = "Procurement Request"
+			                    Related_Record_ID = input.ID.toString()
+			                    Action_Type = "Process Procurement"
+			                    Notification_Status = "New"
+			                ];
+			            )
+			        }
+			    }
+			
+}

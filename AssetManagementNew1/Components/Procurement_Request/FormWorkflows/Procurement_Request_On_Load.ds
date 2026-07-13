@@ -1,0 +1,37 @@
+Procurement_Request_On_Load as "Procurement Request On Load"
+{
+
+			    type = form
+			    form = Procurement_Request
+			    record event = on add or edit
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                disable Supplier_Email;
+			                if(input.Request_Date == null)
+			                {
+			                    input.Request_Date = zoho.currentdate;
+			                }
+			                current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+			                if(current_user.count() > 0 && input.Requested_By == null)
+			                {
+			                    input.Requested_By = current_user.ID;
+			                }
+			                if(input.Linked_Spare_Request != null)
+			                {
+			                    spare_req = Spare_Parts_Request[ID == input.Linked_Spare_Request];
+			                    if(spare_req.count() > 0)
+			                    {
+			                        input.Spare_Part = spare_req.Spare_Part;
+			                        input.Quantity_Requested = spare_req.Quantity_Requested;
+			                    }
+			                }
+			            )
+			        }
+			    }
+			
+}

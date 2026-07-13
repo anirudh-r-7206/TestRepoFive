@@ -1,0 +1,28 @@
+Validate_Supplier_Master as "Validate Supplier Master"
+{
+
+			    type = form
+			    form = Supplier_Master
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Status == "Active" && input.Email in {"",null})
+			                {
+			                    alert "Email is required for active suppliers.";
+			                    cancel submit;
+			                }
+			                if(ifnull(input.Lead_Time_Days,0) < 0)
+			                {
+			                    alert "Lead Time Days cannot be negative.";
+			                    cancel submit;
+			                }
+			            )
+			        }
+			    }
+			
+}

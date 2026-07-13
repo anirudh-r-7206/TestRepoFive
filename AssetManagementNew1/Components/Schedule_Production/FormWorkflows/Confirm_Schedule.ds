@@ -1,0 +1,45 @@
+Confirm_Schedule as "Validate Schedule"
+{
+
+			    type = form
+			    form = Schedule_Production
+			    record event = on add
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Production_Date < zoho.currentdate)
+			                {
+			                    alert "Scheduled date cannot be in the past.";
+			                    cancel submit;
+			                }
+			                if(input.End_Time <= input.Start_Time)
+			                {
+			                    alert "End time must be later than start time.";
+			                    cancel submit;
+			                }
+			                order_rec = Production_Order[ID == input.Production_Order];
+			                if(order_rec.count() == 0)
+			                {
+			                    alert "Select a valid production order.";
+			                    cancel submit;
+			                }
+			                else if(order_rec.Order_Status != "Order Placed")
+			                {
+			                    alert "Only orders in Order Placed status can be scheduled.";
+			                    cancel submit;
+			                }
+			                line_rec = Production_Line_Master[ID == input.Production_Line && Workspace == input.Workspace && Status == "Active"];
+			                if(line_rec.count() == 0)
+			                {
+			                    alert "Select an active production line for the selected workspace.";
+			                    cancel submit;
+			                }
+			            )
+			        }
+			    }
+			
+}

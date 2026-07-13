@@ -1,0 +1,31 @@
+list Completed_Production_Orders
+{
+
+		    displayName = "Completed Production Orders"
+		    show all rows from Production_Order [Order_Status == "Completed"]
+		    (
+		        Production_Order_No as "Production Order No"
+		        Customer
+		        End_Product as "Product Summary"
+		        Requested_Quantity as "Total Quantity"
+		        Order_Status as "Status"
+		        Scheduled_Date as "Scheduled Start Date"
+		        Production_Line as "Scheduled Production Line"
+		        Actual_Quantity_Produced as "Actual Quantity Produced"
+		        Completion_Date as "Completion Date"
+		    )
+		    filters
+		    (
+		        Customer
+		        Order_Status
+		        Scheduled_Date
+		        Production_Line
+		        Completion_Date
+		    )
+		    sort by
+		    (
+		        Completion_Date descending
+		        Production_Order_No descending
+		    )
+		
+}

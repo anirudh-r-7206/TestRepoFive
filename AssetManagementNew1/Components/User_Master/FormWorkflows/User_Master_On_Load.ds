@@ -1,0 +1,20 @@
+User_Master_On_Load as "User Master On Load"
+{
+
+			    type = form
+			    form = User_Master
+			    record event = on add or edit
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                hide Availability_Status;
+			                disable Availability_Status;
+			            )
+			        }
+			    }
+			
+}

@@ -1,0 +1,68 @@
+"Machine_Operator"
+{
+
+	    name        = "Machine_Operator"
+	    type        = Users_Permissions
+	    permissions = { Chat:true, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+	    description = "Machine Operator profile for assigned production execution, incident recording, and read-only workspace/line/asset context."
+	
+	    ModulePermissions
+	    {
+	        Workspace_Master
+	        {
+	            enabled = Viewall,Tab,View,Search
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                All_Workspaces={"View"}
+	            }
+	        }
+	        Production_Line_Master
+	        {
+	            enabled = Viewall,Tab,View,Search
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                Active_Production_Lines={"View"}
+	                Lines_By_Workspace={"View"}
+	            }
+	        }
+	        Asset_Master
+	        {
+	            enabled = Viewall,Tab,View,Search
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                Asset_Master_Active_Assets={"View"}
+	            }
+	        }
+	        Production_Order
+	        {
+	            enabled = Viewall,Modifyall,Tab,View,Edit,Search
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                Scheduled_Production_Orders={"View"}
+	                Assigned_Yet_To_Start_Production={"View"}
+	                Production_In_Progress={"View"}
+	                Completed_Production_Orders={"View"}
+	            }
+	        }
+	        Production_Log
+	        {
+	            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                All_Production_Logs={"View"}
+	            }
+	        }
+	        Incident
+	        {
+	            enabled = Create,Viewall,Modifyall,Tab,View,Edit,Search
+	            allFieldsVisible = true
+	        }
+	        Machine_Operator_Dashboard { enabled = tab }
+	    }
+	
+}
