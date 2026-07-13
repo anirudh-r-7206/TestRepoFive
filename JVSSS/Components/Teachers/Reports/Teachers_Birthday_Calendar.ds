@@ -1,0 +1,27 @@
+calendar Teachers_Birthday_Calendar
+{
+    displayName = "Teachers Birthday Calendar"
+    show all rows from Teachers
+    (
+        Name
+        Age
+        Birthday
+    )
+    filters
+    (
+        Name
+    )
+    options
+    (
+        display type = month
+        week start day = monday
+        display field = Name
+        start date = Birthday
+        default date
+        (
+            day = Today
+            month = Currentmonth
+            year = Currentyear
+        )
+    )
+}
