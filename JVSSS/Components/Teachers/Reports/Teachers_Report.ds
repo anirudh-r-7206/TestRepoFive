@@ -1,0 +1,12 @@
+default list Teachers_Report
+{
+
+			displayName = "Teachers Report"
+			show all rows from Teachers    
+			(
+				Name
+				Age
+				Birthday
+			)
+		
+}
