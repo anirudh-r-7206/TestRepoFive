@@ -1,0 +1,60 @@
+Production_Log_On_Success as "Production Log On Success"
+{
+
+			    type = form
+			    form = Production_Log
+			    record event = on add or edit
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                order_rec = Production_Order[ID == input.Production_Order];
+			                if(order_rec.count() > 0)
+			                {
+			                    if(input.Log_Status == "Started")
+			                    {
+			                        order_rec.Order_Status = "In Progress";
+			                        insert into Project_History
+			                        [
+			                            Production_Order = input.Production_Order
+			                            Event_Type = "Production Started"
+			                            Event_Date = zoho.currentdate
+			                            Event_Details = "Production log " + input.Log_No + " started by " + zoho.loginuser
+			                            Recorded_By = zoho.loginuser
+			                        ];
+			                    }
+			                    if(input.Log_Status == "Completed")
+			                    {
+			                        order_rec.Order_Status = "Completed";
+			                        order_rec.Actual_Quantity_Produced = input.Quantity_Produced;
+			                        order_rec.Completion_Date = zoho.currentdate;
+			                        insert into Project_History
+			                        [
+			                            Production_Order = input.Production_Order
+			                            Event_Type = "Production Completed"
+			                            Event_Date = zoho.currentdate
+			                            Event_Details = "Production log " + input.Log_No + " completed. Quantity: " + ifnull(input.Quantity_Produced,0).toString() + ". " + ifnull(input.Completion_Remarks,"")
+			                            Recorded_By = zoho.loginuser
+			                        ];
+			                    }
+			                }
+			                if(input.Asset != null)
+			                {
+			                    insert into Asset_History
+			                    [
+			                        Asset = input.Asset
+			                        History_Date = zoho.currentdate
+			                        History_Type = "Production Log"
+			                        Related_Module = "Production Log"
+			                        Related_Record_ID = input.ID.toString()
+			                        Details = "Production log " + input.Log_No + " status: " + input.Log_Status
+			                    ];
+			                }
+			            )
+			        }
+			    }
+			
+}

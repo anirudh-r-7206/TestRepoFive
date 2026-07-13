@@ -1,0 +1,19 @@
+WF_Stop_Production as "Stop Production"
+{
+
+			    type = functions
+			    form = Production_Order
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                openUrl("#Report:All_Production_Logs?Production_Order=" + input.ID, "same window");
+			            )
+			        }
+			    }
+			
+}

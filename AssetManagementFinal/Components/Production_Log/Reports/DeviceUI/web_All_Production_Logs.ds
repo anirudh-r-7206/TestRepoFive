@@ -1,0 +1,16 @@
+report All_Production_Logs
+{
+
+		    quickview
+		    (
+		        layout ( type = -1 datablock1 ( layout type = -1 fields ( Log_No Production_Order Workspace Production_Line Incident Asset Start_Date_Time Started_By Log_Status Completion_Date_Time Completed_By Quantity_Produced Downtime_Minutes ) ) )
+		        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+		        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+		    )
+		    detailview
+		    (
+		        layout ( type = 1 datablock1 ( layout type = -2 fields ( Log_No Production_Order Workspace Production_Line Incident Asset Start_Date_Time Started_By Log_Status Completion_Date_Time Completed_By Quantity_Produced Downtime_Minutes ) ) )
+		        menu ( header ( Edit Duplicate Delete ) )
+		    )
+		
+}

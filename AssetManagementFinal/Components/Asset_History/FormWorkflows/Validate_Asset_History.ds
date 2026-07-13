@@ -1,0 +1,28 @@
+Validate_Asset_History as "Validate Asset History"
+{
+
+			    type = form
+			    form = Asset_History
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Asset == null)
+			                {
+			                    alert "Asset is required for asset history.";
+			                    cancel submit;
+			                }
+			                if(input.Action_Performed in {null,"","null"} && input.History_Type in {null,"","null"})
+			                {
+			                    alert "Action Performed or History Type is required.";
+			                    cancel submit;
+			                }
+			            )
+			        }
+			    }
+			
+}

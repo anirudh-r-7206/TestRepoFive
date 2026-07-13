@@ -1,0 +1,61 @@
+form Role_Master
+{
+
+		    displayname = "Role Master"
+		    Role_Details
+		    (
+		        type = section
+		        displayname = "Role Details"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    Role_Code
+		    (
+		        type = autonumber
+		        displayname = "Role Code"
+		        start index = 1
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have unique Role_Name
+		    (
+		        type = text
+		        displayname = "Role"
+		        maxchar = 100
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

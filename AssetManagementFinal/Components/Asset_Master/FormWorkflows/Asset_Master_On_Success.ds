@@ -1,0 +1,34 @@
+Asset_Master_On_Success as "Asset Master On Success"
+{
+
+			    type = form
+			    form = Asset_Master
+			    record event = on add
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                assetRec = Asset_Master[ID == input.ID];
+			                if(assetRec.ID != null)
+			                {
+			                    assetRec.Asset_Status = "Inactive";
+			                    assetRec.Operational_Status = "Available";
+			                }
+			                insert into Asset_History
+			                [
+			                    Asset = input.ID
+			                    Related_Module = "Asset"
+			                    Related_Record_ID = input.ID.toString()
+			                    Action_Performed = "Asset created inactive"
+			                    Performed_By_Email = zoho.loginuser
+			                    Action_Date_Time = zoho.currenttime
+			                    Remarks = "Asset " + input.Asset_Name + " was created and marked Inactive pending workspace/line assignment."
+			                ];
+			            )
+			        }
+			    }
+			
+}

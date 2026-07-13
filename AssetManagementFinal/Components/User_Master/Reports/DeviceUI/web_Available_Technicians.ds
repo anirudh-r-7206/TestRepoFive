@@ -1,0 +1,16 @@
+report Available_Technicians
+{
+
+		    quickview
+		    (
+		        layout ( type = -1 datablock1 ( layout type = -1 fields ( User_Code Full_Name User_Email Workgroup Role Creator_Profile Availability_Status Active ) ) )
+		        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+		        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+		    )
+		    detailview
+		    (
+		        layout ( type = 1 datablock1 ( layout type = -2 fields ( User_Code Full_Name User_Email Workgroup Role Creator_Profile Availability_Status Active ) ) )
+		        menu ( header ( Edit Duplicate Delete ) )
+		    )
+		
+}

@@ -1,0 +1,53 @@
+form Update_Workgroup_Status
+{
+
+		    displayname = "Update Workgroup Status"
+		    store data in zc = false
+		    Status_Update
+		    (
+		        type = section
+		        displayname = "Status Update"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    Workgroup_Record_ID
+		    (
+		        type = number
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Status
+		    (
+		        type = picklist
+		        displayname = "Status"
+		        values = {"Active","Inactive"}
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Remarks
+		    (
+		        type = textarea
+		        displayname = "Remarks"
+		        height = 100px
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    actions
+		    {
+		        Update_Status
+		        (
+		            type = submit
+		            displayname = "Update Status"
+		        )
+		        Reset
+		        (
+		            type = reset
+		            displayname = "Reset"
+		        )
+		    }
+		
+}

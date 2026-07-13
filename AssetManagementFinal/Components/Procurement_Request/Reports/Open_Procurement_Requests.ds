@@ -1,0 +1,40 @@
+list Open_Procurement_Requests
+{
+
+		    displayName = "Open Procurement Requests"
+		    show all rows from Procurement_Request [Procurement_Status == "Open" || Procurement_Status == "Ordered"]
+		    (
+		        Procurement_Request_No as "Procurement No"
+		        Linked_Spare_Request as "Spare Request"
+		        Spare_Part as "Spare Part"
+		        Supplier
+		        Quantity_Requested as "Quantity"
+		        Request_Date as "Requested On"
+		        Expected_Receipt_Date as "Expected Receipt Date"
+		        Procurement_Status as "Procurement Status"
+		        Received_Quantity as "Received Quantity"
+		        Received_Date as "Received On"
+		        custom action "Mark Received"
+		        (
+		            workflow = WF_Mark_Procurement_Received
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Receipt marked"
+		            condition = (Procurement_Status == "Open" || Procurement_Status == "Ordered")
+		        )
+		    )
+		    filters
+		    (
+		        Spare_Part
+		        Supplier
+		        Request_Date
+		        Expected_Receipt_Date
+		        Procurement_Status
+		    )
+		    sort by
+		    (
+		        Expected_Receipt_Date ascending
+		        Request_Date descending
+		    )
+		
+}

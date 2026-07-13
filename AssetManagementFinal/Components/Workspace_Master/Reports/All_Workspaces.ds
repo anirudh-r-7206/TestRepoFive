@@ -1,0 +1,15 @@
+default list All_Workspaces
+{
+
+		    displayName = "All Workspaces"
+		    show all rows from Workspace_Master
+		    (
+		        Workspace_Code as "Workspace Code"
+		        Workspace_Name as "Workspace Name"
+		    )
+		    sort by
+		    (
+		        Workspace_Name ascending
+		    )
+		
+}

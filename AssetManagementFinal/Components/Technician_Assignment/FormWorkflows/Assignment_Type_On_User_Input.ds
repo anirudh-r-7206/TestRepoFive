@@ -1,0 +1,42 @@
+Assignment_Type_On_User_Input as "Assignment Type On User Input"
+{
+
+			    type = form
+			    form = Technician_Assignment
+			    record event = on add
+			
+			    on user input of Assignment_Type
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                hide Incident;
+			                hide RCA_Report;
+			                hide PM_Work_Order;
+			                hide Production_Order;
+			                input.Incident = null;
+			                input.RCA_Report = null;
+			                input.PM_Work_Order = null;
+			                input.Production_Order = null;
+			                if(input.Assignment_Type == "Incident")
+			                {
+			                    show Incident;
+			                }
+			                else if(input.Assignment_Type == "RCA Analysis")
+			                {
+			                    show RCA_Report;
+			                }
+			                else if(input.Assignment_Type == "Preventive Maintenance")
+			                {
+			                    show PM_Work_Order;
+			                }
+			                else if(input.Assignment_Type == "Production Order")
+			                {
+			                    show Production_Order;
+			                }
+			            )
+			        }
+			    }
+			
+}

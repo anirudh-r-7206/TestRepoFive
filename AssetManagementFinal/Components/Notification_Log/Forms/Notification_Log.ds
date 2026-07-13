@@ -1,0 +1,174 @@
+form Notification_Log
+{
+
+		    displayname = "Notification Log"
+		    Notification_Details
+		    (
+		        type = section
+		        displayname = "Notification Details"
+		        row = 1
+		        column = 0
+		    )
+		    Notification_No
+		    (
+		        type = autonumber
+		        displayname = "Notification No"
+		        start index = 1
+		        row = 1
+		        column = 1
+		    )
+		    Notification_Date_Time
+		    (
+		        type = datetime
+		        displayname = "Notification Date Time"
+		        initial value = "${zoho.currenttime}"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Recipient_Profile
+		    (
+		        type = picklist
+		        displayname = "Recipient Profile"
+		        values = {"Machine_Operator","Technician","Maintenance_Planner","Storekeeper","Asset_Manager","Manager","Admin"}
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Recipient_User
+		    (
+		        type = picklist
+		        displayname = "Recipient User"
+		        values = User_Master[Active == true].ID
+		        displayformat = [Full_Name]
+		        searchable = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Recipient_Email
+		    (
+		        type = email
+		        displayname = "Recipient Email"
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Title
+		    (
+		        type = text
+		        displayname = "Title"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Message
+		    (
+		        type = textarea
+		        displayname = "Message"
+		        height = 120px
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Related_Details
+		    (
+		        type = section
+		        displayname = "Related Details"
+		        visibility = true
+		        row = 2
+		        column = 1
+		    )
+		    Related_Module
+		    (
+		        type = picklist
+		        displayname = "Related Module"
+		        values = {"Spare Parts Master","Spare Parts Request","Procurement Request","Incident","PM Work Order","PM Schedule","Preventive Maintenance Work Order","Production Order","Production Line","RCA","Asset","Workspace","Other"}
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Related_Record_ID
+		    (
+		        type = text
+		        displayname = "Related Record ID"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Action_Type
+		    (
+		        type = picklist
+		        displayname = "Action Type"
+		        values = {"View Record","Create Procurement Request","Approve Spare Request","Assign Technician","Review RCA","Start Production","Review Schedule","Process Procurement","Review Spare Request","Review Incident","Start Maintenance","Start PM","None"}
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Notification_Status
+		    (
+		        type = picklist
+		        displayname = "Notification Status"
+		        values = {"New","Read","Actioned","Archived"}
+		        initial value = "New"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Email_Sent
+		    (
+		        type = checkbox
+		        displayname = "Email Sent"
+		        initial value = false
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    Email_Sent_Date_Time
+		    (
+		        type = datetime
+		        displayname = "Email Sent Date Time"
+		        row = 2
+		        column = 2
+		        width = medium
+		    )
+		    Remarks
+		    (
+		        type = textarea
+		        displayname = "Remarks"
+		        height = 100px
+		        row = 2
+		        column = 1
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

@@ -1,0 +1,31 @@
+default list Active_PM_Schedules
+{
+
+		    displayName = "Active PM Schedules"
+		    show all rows from PM_Schedule [Schedule_Status == "Active"]
+		    (
+		        Schedule_No as "Schedule No"
+		        Asset
+		        Frequency
+		        Start_Date as "Start Date"
+		        Next_Due_Date as "Next Due Date"
+		        Default_Technician as "Default Technician"
+		        Production_Line_Manager as "Production Line Manager"
+		        Schedule_Status as "Schedule Status"
+		        Last_Work_Order_Generated_Date as "Last Work Order Generated Date"
+		    )
+		    filters
+		    (
+		        Asset
+		        Frequency
+		        Next_Due_Date
+		        Default_Technician
+		        Production_Line_Manager
+		        Schedule_Status
+		    )
+		    sort by
+		    (
+		        Next_Due_Date ascending
+		    )
+		
+}

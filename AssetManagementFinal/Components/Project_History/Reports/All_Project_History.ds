@@ -1,0 +1,33 @@
+default list All_Project_History
+{
+
+		    displayName = "All Project History"
+		    show all rows from Project_History
+		    (
+		        History_No as "History No"
+		        Production_Order as "Production Order"
+		        Related_Module as "Related Module"
+		        Related_Record_ID as "Related Record ID"
+		        Action_Performed as "Action Performed"
+		        Event_Type as "Event Type"
+		        Action_Date_Time as "Action Date Time"
+		        Event_Date as "Event Date"
+		        Performed_By_Email as "Performed By Email"
+		        Recorded_By as "Recorded By"
+		    )
+		    filters
+		    (
+		        Production_Order
+		        Related_Module
+		        Action_Date_Time
+		        Event_Date
+		        Performed_By_Email
+		    )
+		    sort by
+		    (
+		        Action_Date_Time descending
+		        Event_Date descending
+		        History_No descending
+		    )
+		
+}

@@ -1,0 +1,28 @@
+WF_Stop_Incident_Work as "Stop Incident Work"
+{
+
+			    type = functions
+			    form = Incident
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                input.Completion_Date_Time = zoho.currenttime;
+			                input.Incident_Status = "Completed";
+			                insert into Project_History
+			                [
+			                    Production_Order = input.Production_Order
+			                    Event_Type = "Incident Completed"
+			                    Event_Date = zoho.currentdate
+			                    Event_Details = "Incident " + input.Incident_No + " completed by " + zoho.loginuser
+			                    Recorded_By = zoho.loginuser
+			                ];
+			            )
+			        }
+			    }
+			
+}

@@ -1,0 +1,40 @@
+list Assigned_Yet_To_Start_Production
+{
+
+		    displayName = "Assigned Yet To Start Production"
+		    show all rows from Production_Order [Order_Status == "Assigned - Yet to Start"]
+		    (
+		        Production_Order_No as "Production Order No"
+		        Customer
+		        End_Product as "Product Summary"
+		        Requested_Quantity as "Total Quantity"
+		        Order_Status as "Status"
+		        Scheduled_Date as "Scheduled Start Date"
+		        Scheduled_Start_Time as "Scheduled Start Time"
+		        Workspace as "Scheduled Workspace"
+		        Production_Line as "Scheduled Production Line"
+		        Assigned_Manager as "Assigned To / Manager"
+		        custom action "Start Production"
+		        (
+		            workflow = WF_Start_Production
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Opening production log"
+		            condition = (Order_Status == "Assigned - Yet to Start" && Scheduled_Date <= zoho.currentdate)
+		        )
+		    )
+		    filters
+		    (
+		        Customer
+		        Order_Status
+		        Scheduled_Date
+		        Workspace
+		        Production_Line
+		    )
+		    sort by
+		    (
+		        Scheduled_Date ascending
+		        Scheduled_Start_Time ascending
+		    )
+		
+}

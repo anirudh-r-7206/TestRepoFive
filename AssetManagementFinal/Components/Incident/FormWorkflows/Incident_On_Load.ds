@@ -1,0 +1,61 @@
+Incident_On_Load as "Incident On Load"
+{
+
+			    type = form
+			    form = Incident
+			    record event = on add or edit
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                disable Incident_Status;
+			                disable Assigned_Technician;
+			                disable Assigned_Start_Date;
+			                disable Assignment_Date_Time;
+			                disable Start_Date_Time;
+			                disable Completion_Date_Time;
+			                if(input.Incident_Date_Time == null)
+			                {
+			                    input.Incident_Date_Time = zoho.currenttime;
+			                }
+			                current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+			                if(current_user.count() > 0 && input.Reported_By == null)
+			                {
+			                    input.Reported_By = current_user.ID;
+			                }
+			                if(input.Production_Order != null)
+			                {
+			                    order_rec = Production_Order[ID == input.Production_Order];
+			                    if(order_rec.count() > 0)
+			                    {
+			                        input.Workspace = order_rec.Workspace;
+			                        input.Production_Line = order_rec.Production_Line;
+			                    }
+			                    disable Production_Order;
+			                }
+			                if(input.Asset != null)
+			                {
+			                    asset_rec = Asset_Master[ID == input.Asset];
+			                    if(asset_rec.count() > 0)
+			                    {
+			                        input.Workspace = asset_rec.Workspace;
+			                        input.Production_Line = asset_rec.Production_Line;
+			                    }
+			                }
+			                if(input.Incident_Status == "Incident Marked" || input.Incident_Status == null)
+			                {
+			                    hide Completion_Details;
+			                    hide Completion_Date_Time;
+			                    hide Completion_Remarks;
+			                    hide Root_Cause;
+			                    hide Corrective_Actions;
+			                    hide Spare_Parts_Used;
+			                }
+			            )
+			        }
+			    }
+			
+}

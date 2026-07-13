@@ -1,0 +1,20 @@
+<page linkname = "Storekeeper_Dashboard" displayname = "Storekeeper Dashboard"/>
+<content>
+<zml>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='SK_Header_KPIs' elementName='SK_Header_KPIs'>
+          <![CDATA[htmlpage SK_Header_KPIs()
+						content
+			<%{%>
+            <file name:SK_Header_KPIs.dshtml/>
+			<%}%>
+      
+      ]]>
+        </dsp>
+			</column>
+		</row>
+	</layout>
+</zml>
+</content>

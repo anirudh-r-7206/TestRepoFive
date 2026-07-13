@@ -1,0 +1,47 @@
+list Production_In_Progress
+{
+
+		    displayName = "Production In Progress"
+		    show all rows from Production_Order [Order_Status == "In Progress"]
+		    (
+		        Production_Order_No as "Production Order No"
+		        Customer
+		        End_Product as "Product Summary"
+		        Requested_Quantity as "Total Quantity"
+		        Order_Status as "Status"
+		        Scheduled_Date as "Scheduled Start Date"
+		        Workspace as "Scheduled Workspace"
+		        Production_Line as "Scheduled Production Line"
+		        Assigned_Manager as "Assigned To / Manager"
+		        custom action "Stop Production"
+		        (
+		            workflow = WF_Stop_Production
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Opening production log"
+		            condition = (Order_Status == "In Progress")
+		        )
+		        custom action "Record Incident"
+		        (
+		            workflow = WF_Record_Incident
+		            show action for each record = true
+		            column header = "Actions"
+		            success message = "Opening incident form"
+		            condition = (Order_Status == "In Progress")
+		        )
+		    )
+		    filters
+		    (
+		        Customer
+		        Order_Status
+		        Scheduled_Date
+		        Workspace
+		        Production_Line
+		    )
+		    sort by
+		    (
+		        Scheduled_Date ascending
+		        Production_Order_No descending
+		    )
+		
+}

@@ -1,0 +1,34 @@
+default list Asset_Master_All_Assets
+{
+
+		    displayName = "All Assets"
+		    show all rows from Asset_Master
+		    (
+		        Asset_ID as "Asset ID"
+		        Asset_Name as "Asset Name"
+		        Asset_Type as "Asset Type"
+		        Serial_Number as "Serial Number"
+		        Supplier
+		        Workspace
+		        Production_Line as "Production Line"
+		        Asset_Status as "Asset Status"
+		        Operational_Status as "Operational Status"
+		        Criticality
+		        Active
+		    )
+		    filters
+		    (
+		        Asset_Type
+		        Workspace
+		        Production_Line
+		        Asset_Status
+		        Operational_Status
+		        Criticality
+		        Active
+		    )
+		    sort by
+		    (
+		        Asset_Name ascending
+		    )
+		
+}

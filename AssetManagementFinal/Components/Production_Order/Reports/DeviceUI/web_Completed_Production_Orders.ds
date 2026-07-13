@@ -1,0 +1,16 @@
+report Completed_Production_Orders
+{
+
+		    quickview
+		    (
+		        layout ( type = -1 datablock1 ( layout type = -1 fields ( Production_Order_No Customer End_Product Requested_Quantity Order_Status Scheduled_Date Production_Line Actual_Quantity_Produced Completion_Date ) ) )
+		        menu ( header ( Edit Duplicate Delete ) record ( Edit Duplicate Delete ) )
+		        action ( on click ( View Record ) on right click ( Edit Delete Duplicate View Record ) )
+		    )
+		    detailview
+		    (
+		        layout ( type = 1 datablock1 ( layout type = -2 fields ( Production_Order_No Customer End_Product Requested_Quantity Order_Status Scheduled_Date Production_Line Actual_Quantity_Produced Completion_Date ) ) )
+		        menu ( header ( Edit Duplicate Delete ) )
+		    )
+		
+}

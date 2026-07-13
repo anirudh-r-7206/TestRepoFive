@@ -1,0 +1,59 @@
+Technician_Assignment_On_Load as "Technician Assignment On Load"
+{
+
+			    type = form
+			    form = Technician_Assignment
+			    record event = on add
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                hide Incident;
+			                hide RCA_Report;
+			                hide PM_Work_Order;
+			                hide Production_Order;
+			                if(input.Assigned_Start_Date == null)
+			                {
+			                    input.Assigned_Start_Date = zoho.currentdate;
+			                }
+			                current_user = User_Master[User_Email == zoho.loginuserid && Active == true] range from 0 to 0;
+			                if(current_user.count() > 0)
+			                {
+			                    input.Assigned_By = current_user.ID;
+			                }
+			                if(input.Incident != null)
+			                {
+			                    input.Assignment_Type = "Incident";
+			                    show Incident;
+			                    disable Incident;
+			                }
+			                else if(input.RCA_Report != null)
+			                {
+			                    input.Assignment_Type = "RCA Analysis";
+			                    show RCA_Report;
+			                    disable RCA_Report;
+			                }
+			                else if(input.PM_Work_Order != null)
+			                {
+			                    input.Assignment_Type = "Preventive Maintenance";
+			                    show PM_Work_Order;
+			                    disable PM_Work_Order;
+			                }
+			                else if(input.Production_Order != null)
+			                {
+			                    input.Assignment_Type = "Production Order";
+			                    show Production_Order;
+			                    disable Production_Order;
+			                }
+			                else
+			                {
+			                    show Incident;
+			                }
+			            )
+			        }
+			    }
+			
+}

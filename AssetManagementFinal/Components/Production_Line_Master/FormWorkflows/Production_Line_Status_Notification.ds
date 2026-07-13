@@ -1,0 +1,49 @@
+Production_Line_Status_Notification as "Production Line Status Notification"
+{
+
+			    type = form
+			    form = Production_Line_Master
+			    record event = on edit
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Status != null)
+			                {
+			                    insert into Notification_Log
+			                    [
+			                        Notification_Date_Time = zoho.currenttime
+			                        Recipient_Profile = "Manager"
+			                        Title = "Production Line Status Changed"
+			                        Message = "Production line " + input.Line_Name + " status changed to " + input.Status + "."
+			                        Related_Module = "Production Line"
+			                        Related_Record_ID = input.ID.toString()
+			                        Action_Type = "View Record"
+			                        Notification_Status = "New"
+			                        Added_User = zoho.loginuser
+			                    ];
+			                    if(input.Status == "Under Maintenance")
+			                    {
+			                        assetCount = Asset_Master[Production_Line == input.ID].count();
+			                        insert into Notification_Log
+			                        [
+			                            Notification_Date_Time = zoho.currenttime
+			                            Recipient_Profile = "Asset_Manager"
+			                            Title = "Line Under Maintenance"
+			                            Message = "Production line " + input.Line_Name + " is Under Maintenance. Affected assets mapped to this line: " + assetCount.toString() + "."
+			                            Related_Module = "Production Line"
+			                            Related_Record_ID = input.ID.toString()
+			                            Action_Type = "View Record"
+			                            Notification_Status = "New"
+			                            Added_User = zoho.loginuser
+			                        ];
+			                    }
+			                }
+			            )
+			        }
+			    }
+			
+}

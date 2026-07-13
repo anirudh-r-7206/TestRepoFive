@@ -1,0 +1,26 @@
+Supplier_On_User_Input as "Supplier On User Input"
+{
+
+			    type = form
+			    form = Procurement_Request
+			    record event = on add or edit
+			
+			    on user input of Supplier
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Supplier != null)
+			                {
+			                    supplier_rec = Supplier_Master[ID == input.Supplier];
+			                    if(supplier_rec.count() > 0)
+			                    {
+			                        input.Supplier_Email = supplier_rec.Email;
+			                    }
+			                }
+			            )
+			        }
+			    }
+			
+}

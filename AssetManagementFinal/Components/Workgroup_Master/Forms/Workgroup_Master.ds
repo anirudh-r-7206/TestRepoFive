@@ -1,0 +1,99 @@
+form Workgroup_Master
+{
+
+		    displayname = "Workgroup Master"
+		    Workgroup_Details
+		    (
+		        type = section
+		        displayname = "Workgroup Details"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    Workgroup_Code
+		    (
+		        type = autonumber
+		        displayname = "Workgroup Code"
+		        start index = 1
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have unique Workgroup_Name
+		    (
+		        type = text
+		        displayname = "Workgroup Name"
+		        maxchar = 100
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    Description
+		    (
+		        type = textarea
+		        displayname = "Description"
+		        height = 100px
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Lead_Email
+		    (
+		        type = email
+		        displayname = "Lead Email"
+		        maxchar = 80
+		        row = 1
+		        column = 2
+		        width = medium
+		        personal data = true
+		    )
+		    Status
+		    (
+		        type = picklist
+		        displayname = "Status"
+		        values = {"Active","Inactive"}
+		        initial value = "Active"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Created_Remarks
+		    (
+		        type = textarea
+		        displayname = "Created Remarks"
+		        height = 100px
+		        row = 1
+		        column = 2
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		
+}

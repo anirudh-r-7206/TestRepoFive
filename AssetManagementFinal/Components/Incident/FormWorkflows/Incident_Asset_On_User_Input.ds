@@ -1,0 +1,27 @@
+Incident_Asset_On_User_Input as "Incident Asset On User Input"
+{
+
+			    type = form
+			    form = Incident
+			    record event = on add or edit
+			
+			    on user input of Asset
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                if(input.Asset != null)
+			                {
+			                    asset_rec = Asset_Master[ID == input.Asset];
+			                    if(asset_rec.count() > 0)
+			                    {
+			                        input.Workspace = asset_rec.Workspace;
+			                        input.Production_Line = asset_rec.Production_Line;
+			                    }
+			                }
+			            )
+			        }
+			    }
+			
+}

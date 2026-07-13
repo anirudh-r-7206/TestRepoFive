@@ -1,0 +1,20 @@
+<page linkname = "Manager_Dashboard" displayname = "Manager Dashboard"/>
+<content>
+<zml>
+	<layout>
+		<row>
+			<column width='100%'>
+				<dsp id='Manager_Header_KPIs' elementName='Manager_Header_KPIs'>
+          <![CDATA[htmlpage Manager_Header_KPIs()
+						content
+			<%{%>
+            <file name:Manager_Header_KPIs.dshtml/>
+			<%}%>
+      
+      ]]>
+        </dsp>
+			</column>
+		</row>
+	</layout>
+</zml>
+</content>
