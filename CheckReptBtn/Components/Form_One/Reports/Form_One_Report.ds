@@ -38,6 +38,13 @@ default list Form_One_Report
 					column header = "Info"
 					success message = "Age info logged"
 				)
+				custom action "Status"
+				(
+					workflow = Info_Status_Form_One
+					show action for each record = true
+					column header = "Info"
+					success message = "Status info logged"
+				)
 			)
 		
 }

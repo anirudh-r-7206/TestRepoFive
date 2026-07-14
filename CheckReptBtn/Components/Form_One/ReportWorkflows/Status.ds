@@ -1,0 +1,17 @@
+Info_Status_Form_One as "Status"
+{
+	type = functions
+	form = Form_One
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info input.Status;
+			)
+		}
+	}
+}
