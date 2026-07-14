@@ -24,6 +24,20 @@ default list Form_One_Report
 					success message = "Status changed to Rejected"
 					condition = (Status != "Rejected")
 				)
+				custom action "Name"
+				(
+					workflow = Info_Name_Form_One
+					show action for each record = true
+					column header = "Info"
+					success message = "Name info logged"
+				)
+				custom action "Age"
+				(
+					workflow = Info_Age_Form_One
+					show action for each record = true
+					column header = "Info"
+					success message = "Age info logged"
+				)
 			)
 		
 }

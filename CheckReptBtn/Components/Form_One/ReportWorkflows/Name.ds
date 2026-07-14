@@ -1,0 +1,17 @@
+Info_Name_Form_One as "Name"
+{
+	type = functions
+	form = Form_One
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info input.Name;
+			)
+		}
+	}
+}
