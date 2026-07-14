@@ -6,5 +6,12 @@ list Teachers_New
 		Name
 		Age
 		Birthday
+		custom action "Notify"
+		(
+			workflow = Teachers_New_Notify
+			show action for each record = true
+			column header = "Actions"
+			success message = "Notify"
+		)
 	)
 }

@@ -1,0 +1,17 @@
+Teachers_New_Notify as "Teachers New Notify"
+{
+	type = functions
+	form = Teachers
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info input.Age;
+			)
+		}
+	}
+}
