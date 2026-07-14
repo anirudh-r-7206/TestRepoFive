@@ -1,0 +1,18 @@
+Approve as "Approve"
+{
+
+				type =  functions
+				form = Add_Order
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						info "Approve";
+					)
+					}
+				}
+			
+}

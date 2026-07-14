@@ -1,0 +1,18 @@
+default list Add_Order_Report
+{
+
+			displayName = "Add Order Report"
+			show all rows from Add_Order    
+			(
+				Name
+				Age
+				Dept
+				custom action "Approve"
+				(
+	  			workflow = Approve
+				show action in edit record menu = true
+				column header = "Approve"
+				)
+			)
+		
+}
