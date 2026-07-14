@@ -45,6 +45,13 @@ default list Form_One_Report
 					column header = "Info"
 					success message = "Status info logged"
 				)
+				custom action "ID"
+				(
+					workflow = Info_ID_Form_One
+					show action for each record = true
+					column header = "Info"
+					success message = "ID info logged"
+				)
 			)
 		
 }

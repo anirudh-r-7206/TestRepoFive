@@ -1,0 +1,17 @@
+Info_ID_Form_One as "ID"
+{
+	type = functions
+	form = Form_One
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info input.ID;
+			)
+		}
+	}
+}
