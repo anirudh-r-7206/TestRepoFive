@@ -1,0 +1,17 @@
+Teachers_New_Approve as "Teachers New Approve"
+{
+	type = functions
+	form = Teachers
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				info "Approve";
+			)
+		}
+	}
+}

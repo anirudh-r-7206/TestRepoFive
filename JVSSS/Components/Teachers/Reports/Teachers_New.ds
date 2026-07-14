@@ -13,5 +13,12 @@ list Teachers_New
 			column header = "Actions"
 			success message = "Notify"
 		)
+		custom action "Approve"
+		(
+			workflow = Teachers_New_Approve
+			show action for each record = true
+			column header = "Actions"
+			success message = "Approve"
+		)
 	)
 }
