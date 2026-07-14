@@ -7,6 +7,23 @@ default list Form_One_Report
 				Age
 				Name
 				Status
+
+				custom action "Approve"
+				(
+					workflow = Approve_Form_One
+					show action for each record = true
+					column header = "Actions"
+					success message = "Status changed to Approved"
+					condition = (Status != "Approved")
+				)
+				custom action "Reject"
+				(
+					workflow = Reject_Form_One
+					show action for each record = true
+					column header = "Actions"
+					success message = "Status changed to Rejected"
+					condition = (Status != "Rejected")
+				)
 			)
 		
 }

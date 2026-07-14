@@ -1,0 +1,17 @@
+Reject_Form_One as "Reject Form One"
+{
+	type = functions
+	form = Form_One
+	execution type = for each record
+
+	on start
+	{
+		actions
+		{
+			on click
+			(
+				input.Status = "Rejected";
+			)
+		}
+	}
+}
