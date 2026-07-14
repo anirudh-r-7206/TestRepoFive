@@ -1,0 +1,10 @@
+list Teachers_New
+{
+	displayName = "Teachers New"
+	show all rows from Teachers
+	(
+		Name
+		Age
+		Birthday
+	)
+}
