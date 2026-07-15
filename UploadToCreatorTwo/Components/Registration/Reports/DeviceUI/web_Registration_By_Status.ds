@@ -1,0 +1,71 @@
+report Registration_By_Status
+{
+    quickview
+    (
+        layout
+        (
+            type = -1
+            datablock1
+            (
+                layout type = -1
+                fields
+                (
+                    Name
+                    Subject
+                    Status
+                )
+            )
+        )
+        menu
+        (
+            header
+            (
+                Edit
+                Delete
+            )
+            record
+            (
+                Edit
+                Delete
+            )
+        )
+        action
+        (
+            on click
+            (
+                View Record
+            )
+            on right click
+            (
+                Edit
+                Delete
+                View Record
+            )
+        )
+    )
+    detailview
+    (
+        layout
+        (
+            type = 1
+            datablock1
+            (
+                layout type = -2
+                fields
+                (
+                    Name
+                    Subject
+                    Status
+                )
+            )
+        )
+        menu
+        (
+            header
+            (
+                Edit
+                Delete
+            )
+        )
+    )
+}

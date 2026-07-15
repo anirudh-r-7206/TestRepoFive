@@ -1,0 +1,53 @@
+default list All_Registrations
+{
+    displayName = "All Registrations"
+    show all rows from Registration
+    (
+        Name
+        Subject
+        Status
+
+        custom action "Approve"
+        (
+            workflow = Approve_Registration
+            show action for each record = true
+            column header = "Approve"
+            success message = "Registration approved successfully"
+            condition = (Status != "Approved")
+            confirmation before execution
+            (
+                message for individual record = "Approve this registration?"
+                confirm button text = "Approve"
+                cancel button text = "Cancel"
+            )
+        )
+
+        custom action "Reject"
+        (
+            workflow = Reject_Registration
+            show action for each record = true
+            column header = "Reject"
+            success message = "Registration rejected successfully"
+            condition = (Status != "Rejected")
+            confirmation before execution
+            (
+                message for individual record = "Reject this registration?"
+                confirm button text = "Reject"
+                cancel button text = "Cancel"
+            )
+        )
+    )
+    filters
+    (
+        Subject
+        Status
+    )
+    group by
+    (
+        Status ascending
+    )
+    sort by
+    (
+        Name ascending
+    )
+}

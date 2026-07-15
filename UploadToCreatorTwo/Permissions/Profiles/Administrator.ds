@@ -1,0 +1,31 @@
+"Administrator"
+{
+    name        = "Administrator"
+    type        = Users_Permissions
+    permissions = { Chat:false, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+    description = "Administrator profile with full registration access and user management permissions."
+
+    ModulePermissions
+    {
+        Registration
+        {
+            enabled          = Create, Edit, Delete, View, Tab
+            allFieldsVisible = true
+            ReportPermissions
+            {
+                All_Registrations={"View","Edit","Delete"}
+                Registration_By_Status={"View","Edit","Delete"}
+            }
+        }
+
+        Add_Users
+        {
+            enabled          = Create, Edit, Delete, View, Tab
+            allFieldsVisible = true
+            ReportPermissions
+            {
+                All_Users={"View","Edit","Delete"}
+            }
+        }
+    }
+}

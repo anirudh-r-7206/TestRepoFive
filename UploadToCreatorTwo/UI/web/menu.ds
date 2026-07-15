@@ -1,0 +1,58 @@
+menu
+{
+    space Main_Space
+    {
+        displayname = "Main"
+        icon = "education-school"
+
+        section Registrations_Section
+        {
+            displayname = "Registrations"
+            icon = "education-book-open"
+
+            form Registration
+            {
+                icon = "education-paper"
+            }
+            report All_Registrations
+            {
+                icon = "files-single-content-03"
+            }
+            report Registration_By_Status
+            {
+                icon = "education-chalkboard"
+            }
+        }
+
+        section Users_Section
+        {
+            displayname = "Users"
+            icon = "users-multiple-19"
+
+            form Add_Users
+            {
+                icon = "users-add-29"
+            }
+            report All_Users
+            {
+                icon = "users-contacts"
+            }
+        }
+
+        section SharedAnalytics_Section
+        {
+            type = shared_user_report_section
+            displayname = "Reports"
+            icon = "business-chart-bar-33"
+        }
+    }
+
+    preference
+    {
+        icon
+        {
+            style = outline
+            show = {space,section,component}
+        }
+    }
+}

@@ -1,0 +1,772 @@
+application "UploadToCreatorTwo"
+{
+	date format = "dd-MMM-yyyy"
+	time zone = "Asia/Kolkata"
+	time format = "24-hr"
+
+
+
+	forms
+	{
+		form Add_Users
+		{
+		    displayname = "Add Users"
+		    success message = "User Added Successfully"
+		    Section
+		    (
+		        type = section
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    must have unique User_Email
+		    (
+		        type = email
+		        displayname = "User Email"
+		        maxchar = 80
+		        row = 1
+		        column = 1
+		        width = medium
+		        personal data = true
+		    )
+		    must have Profile
+		    (
+		        type = picklist
+		        maxchar = 100
+		        values = {"Choice 1"}
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		
+		    actions
+		    {
+		        on add
+		        {
+		            submit
+		            (
+		                type = submit
+		                displayname = "Add"
+		            )
+		        }
+		        on edit
+		        {
+		            update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		}
+
+		form Registration
+		{
+		    displayname = "Registration"
+		    success message = "Registration submitted successfully"
+		    Section
+		    (
+		        type = section
+		        displayname = "Registration Details"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    must have Name
+		    (
+		        type = text
+		        displayname = "Name"
+		        maxchar = 255
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Subject
+		    (
+		        type = picklist
+		        displayname = "Subject"
+		        values = {"maths", "english", "science"}
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Status
+		    (
+		        type = picklist
+		        displayname = "Status"
+		        values = {"Submitted", "Approved", "Rejected"}
+		        initial value = "Submitted"
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		}
+	}
+
+	reports
+	{
+		default list All_Users
+		{
+		    displayName = "All Users"
+		    show all rows from Add_Users
+		    (
+		        User_Email as "User Email"
+		        Profile
+		    )
+		}
+
+		default list All_Registrations
+		{
+		    displayName = "All Registrations"
+		    show all rows from Registration
+		    (
+		        Name
+		        Subject
+		        Status
+		
+		        custom action "Approve"
+		        (
+		            workflow = Approve_Registration
+		            show action for each record = true
+		            column header = "Approve"
+		            success message = "Registration approved successfully"
+		            condition = (Status != "Approved")
+		            confirmation before execution
+		            (
+		                message for individual record = "Approve this registration?"
+		                confirm button text = "Approve"
+		                cancel button text = "Cancel"
+		            )
+		        )
+		
+		        custom action "Reject"
+		        (
+		            workflow = Reject_Registration
+		            show action for each record = true
+		            column header = "Reject"
+		            success message = "Registration rejected successfully"
+		            condition = (Status != "Rejected")
+		            confirmation before execution
+		            (
+		                message for individual record = "Reject this registration?"
+		                confirm button text = "Reject"
+		                cancel button text = "Cancel"
+		            )
+		        )
+		    )
+		    filters
+		    (
+		        Subject
+		        Status
+		    )
+		    group by
+		    (
+		        Status ascending
+		    )
+		    sort by
+		    (
+		        Name ascending
+		    )
+		}
+
+		kanban Registration_By_Status
+		{
+		    displayName = "Registration By Status"
+		    show all rows from Registration
+		    (
+		        Name
+		        Subject
+		        Status
+		    )
+		    filters
+		    (
+		        Subject
+		        Status
+		    )
+		    sort by
+		    (
+		        Name ascending
+		    )
+		    options
+		    (
+		        display field = Status
+		        sort order = custom
+		        record count = enable
+		    )
+		}
+	}
+
+	workflow
+	{
+		form
+		{
+			Add_Update_User1 as "Add / Update User"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                info thisapp.permissions.assignUserInProfile(input.User_Email,input.Profile);
+			                info input.User_Email;
+			                info input.Profile;
+			            )
+			        }
+			    }
+			
+			}
+
+			Delete_Users as "Delete Users"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on delete
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                thisapp.permissions.deleteUser(input.User_Email);
+			                info "deleted:" + input.User_Email;
+			            )
+			        }
+			    }
+			
+			}
+
+			Disable_email as "Disable email"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on edit
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                disable User_Email;
+			                existingProfile = input.Profile;
+			                clear Profile;
+			                userProfiles = thisapp.permissions.PROFILES().toList();
+			                index = 0;
+			                for each  elemnt in userProfiles
+			                {
+			                    if(elemnt == "Administrator")
+			                    {
+			                        userProfiles.remove(index);
+			                    }
+			                    index = index + 1;
+			                }
+			                input.Profile:ui.append(userProfiles);
+			                input.Profile = existingProfile;
+			            )
+			        }
+			    }
+			
+			}
+
+			Populate_profiles_on_load as "Populate profiles on load"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on add
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                clear Profile;
+			                userProfiles = thisapp.permissions.PROFILES().toList();
+			                index = 0;
+			                for each  elemnt in userProfiles
+			                {
+			                    if(elemnt == "Administrator")
+			                    {
+			                        userProfiles.remove(index);
+			                    }
+			                    index = index + 1;
+			                }
+			                input.Profile:ui.append(userProfiles);
+			            )
+			        }
+			    }
+			
+			}
+		}
+
+		functions
+		{
+			Approve_Registration as "Approve Registration"
+			{
+			    type = functions
+			    form = Registration
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                input.Status = "Approved";
+			            )
+			        }
+			    }
+			}
+
+			Reject_Registration as "Reject Registration"
+			{
+			    type = functions
+			    form = Registration
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                input.Status = "Rejected";
+			            )
+			        }
+			    }
+			}
+		}
+	}
+
+	share_settings
+	{
+	"Read"
+	{
+	    name        = "Read"
+	    type        = Users_Permissions
+	    permissions = { Chat:false, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+	    description = "Read-only user profile for viewing registrations."
+	
+	    ModulePermissions
+	    {
+	        Registration
+	        {
+	            enabled          = View, Tab
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                All_Registrations={"View"}
+	                Registration_By_Status={"View"}
+	            }
+	        }
+	    }
+	}
+	"Write"
+	{
+	    name        = "Write"
+	    type        = Users_Permissions
+	    permissions = { Chat:false, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+	    description = "General user profile for submitting, viewing, and editing registrations."
+	
+	    ModulePermissions
+	    {
+	        Registration
+	        {
+	            enabled          = Create, Edit, View, Tab
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                All_Registrations={"View","Edit"}
+	                Registration_By_Status={"View","Edit"}
+	            }
+	        }
+	    }
+	}
+	"Administrator"
+	{
+	    name        = "Administrator"
+	    type        = Users_Permissions
+	    permissions = { Chat:false, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+	    description = "Administrator profile with full registration access and user management permissions."
+	
+	    ModulePermissions
+	    {
+	        Registration
+	        {
+	            enabled          = Create, Edit, Delete, View, Tab
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                All_Registrations={"View","Edit","Delete"}
+	                Registration_By_Status={"View","Edit","Delete"}
+	            }
+	        }
+	
+	        Add_Users
+	        {
+	            enabled          = Create, Edit, Delete, View, Tab
+	            allFieldsVisible = true
+	            ReportPermissions
+	            {
+	                All_Users={"View","Edit","Delete"}
+	            }
+	        }
+	    }
+	}
+	}
+
+	web
+	{
+	forms
+	{
+	    form Registration
+	    {
+	        label placement = left
+	    }
+	
+	    form Add_Users
+	    {
+	        label placement = left
+	    }
+	}
+	reports
+	{
+		report All_Users
+		{
+		    quickview
+		    (
+		        layout
+		        (
+		            type = -1
+		            datablock1
+		            (
+		                layout type = -1
+		                fields
+		                (
+		                    User_Email as "User Email"
+		                    Profile
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		            record
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		        action
+		        (
+		            on click
+		            (
+		                View Record
+		            )
+		            on right click
+		            (
+		                Edit
+		                Delete
+		                View Record
+		            )
+		        )
+		    )
+		
+		    detailview
+		    (
+		        layout
+		        (
+		            type = 1
+		            datablock1
+		            (
+		                layout type = -2
+		                fields
+		                (
+		                    User_Email as "User Email"
+		                    Profile
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		    )
+		}
+	
+		report All_Registrations
+		{
+		    quickview
+		    (
+		        layout
+		        (
+		            type = -1
+		            datablock1
+		            (
+		                layout type = -1
+		                fields
+		                (
+		                    Name
+		                    Subject
+		                    Status
+		                    "Approve"
+		                    "Reject"
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		            record
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		        action
+		        (
+		            on click
+		            (
+		                View Record
+		            )
+		            on right click
+		            (
+		                Edit
+		                Delete
+		                View Record
+		            )
+		        )
+		    )
+		    detailview
+		    (
+		        layout
+		        (
+		            type = 1
+		            datablock1
+		            (
+		                layout type = -2
+		                fields
+		                (
+		                    Name
+		                    Subject
+		                    Status
+		                    "Approve"
+		                    "Reject"
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		    )
+		}
+	
+		report Registration_By_Status
+		{
+		    quickview
+		    (
+		        layout
+		        (
+		            type = -1
+		            datablock1
+		            (
+		                layout type = -1
+		                fields
+		                (
+		                    Name
+		                    Subject
+		                    Status
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		            record
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		        action
+		        (
+		            on click
+		            (
+		                View Record
+		            )
+		            on right click
+		            (
+		                Edit
+		                Delete
+		                View Record
+		            )
+		        )
+		    )
+		    detailview
+		    (
+		        layout
+		        (
+		            type = 1
+		            datablock1
+		            (
+		                layout type = -2
+		                fields
+		                (
+		                    Name
+		                    Subject
+		                    Status
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		    )
+		}
+	}
+	menu
+	{
+	    space Main_Space
+	    {
+	        displayname = "Main"
+	        icon = "education-school"
+	
+	        section Registrations_Section
+	        {
+	            displayname = "Registrations"
+	            icon = "education-book-open"
+	
+	            form Registration
+	            {
+	                icon = "education-paper"
+	            }
+	            report All_Registrations
+	            {
+	                icon = "files-single-content-03"
+	            }
+	            report Registration_By_Status
+	            {
+	                icon = "education-chalkboard"
+	            }
+	        }
+	
+	        section Users_Section
+	        {
+	            displayname = "Users"
+	            icon = "users-multiple-19"
+	
+	            form Add_Users
+	            {
+	                icon = "users-add-29"
+	            }
+	            report All_Users
+	            {
+	                icon = "users-contacts"
+	            }
+	        }
+	
+	        section SharedAnalytics_Section
+	        {
+	            type = shared_user_report_section
+	            displayname = "Reports"
+	            icon = "business-chart-bar-33"
+	        }
+	    }
+	
+	    preference
+	    {
+	        icon
+	        {
+	            style = outline
+	            show = {space,section,component}
+	        }
+	    }
+	}
+	customize
+	{
+	    font = "lato"
+	
+	    color options
+	    {
+	        color = "11"
+	    }
+	
+	    logo
+	    {
+	        preference = "app_icon"
+	        placement = "left"
+	    }
+	}
+	}
+}

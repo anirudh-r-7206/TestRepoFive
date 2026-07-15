@@ -1,0 +1,17 @@
+Reject_Registration as "Reject Registration"
+{
+    type = functions
+    form = Registration
+    execution type = for each record
+
+    on start
+    {
+        actions
+        {
+            on click
+            (
+                input.Status = "Rejected";
+            )
+        }
+    }
+}

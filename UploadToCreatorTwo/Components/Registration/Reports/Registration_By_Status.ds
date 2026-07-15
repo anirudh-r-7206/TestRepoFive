@@ -1,0 +1,25 @@
+kanban Registration_By_Status
+{
+    displayName = "Registration By Status"
+    show all rows from Registration
+    (
+        Name
+        Subject
+        Status
+    )
+    filters
+    (
+        Subject
+        Status
+    )
+    sort by
+    (
+        Name ascending
+    )
+    options
+    (
+        display field = Status
+        sort order = custom
+        record count = enable
+    )
+}

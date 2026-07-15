@@ -1,0 +1,21 @@
+"Read"
+{
+    name        = "Read"
+    type        = Users_Permissions
+    permissions = { Chat:false, Predefined:false, ApiAccess:false, PIIAccess:false, ePHIAccess:false }
+    description = "Read-only user profile for viewing registrations."
+
+    ModulePermissions
+    {
+        Registration
+        {
+            enabled          = View, Tab
+            allFieldsVisible = true
+            ReportPermissions
+            {
+                All_Registrations={"View"}
+                Registration_By_Status={"View"}
+            }
+        }
+    }
+}
