@@ -1,0 +1,17 @@
+Single_Record_Registration as "Single Record Registration"
+{
+    type = functions
+    form = Registration
+    execution type = for each record
+
+    on start
+    {
+        actions
+        {
+            on click
+            (
+                info "for single record in report";
+            )
+        }
+    }
+}

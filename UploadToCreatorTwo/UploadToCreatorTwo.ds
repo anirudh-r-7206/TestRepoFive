@@ -187,6 +187,21 @@ application "UploadToCreatorTwo"
 		                cancel button text = "Cancel"
 		            )
 		        )
+		
+		        custom action "Right Click"
+		        (
+		            workflow = Right_Click_Registration
+		            show action in edit record menu = true
+		            success message = "Right click action completed"
+		        )
+		
+		        custom action "Single Record"
+		        (
+		            workflow = Single_Record_Registration
+		            show action for each record = true
+		            column header = "Single Record"
+		            success message = "Single record action completed"
+		        )
 		    )
 		    filters
 		    (
@@ -380,6 +395,42 @@ application "UploadToCreatorTwo"
 			        }
 			    }
 			}
+
+			Right_Click_Registration as "Right Click Registration"
+			{
+			    type = functions
+			    form = Registration
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                info "right clicked";
+			            )
+			        }
+			    }
+			}
+
+			Single_Record_Registration as "Single Record Registration"
+			{
+			    type = functions
+			    form = Registration
+			    execution type = for each record
+			
+			    on start
+			    {
+			        actions
+			        {
+			            on click
+			            (
+			                info "for single record in report";
+			            )
+			        }
+			    }
+			}
 		}
 	}
 
@@ -564,6 +615,7 @@ application "UploadToCreatorTwo"
 		                    Status
 		                    "Approve"
 		                    "Reject"
+		                    "Single Record"
 		                )
 		            )
 		        )
@@ -590,6 +642,7 @@ application "UploadToCreatorTwo"
 		            (
 		                Edit
 		                Delete
+		                "Right Click"
 		                View Record
 		            )
 		        )

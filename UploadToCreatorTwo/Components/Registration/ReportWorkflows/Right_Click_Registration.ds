@@ -1,0 +1,17 @@
+Right_Click_Registration as "Right Click Registration"
+{
+    type = functions
+    form = Registration
+    execution type = for each record
+
+    on start
+    {
+        actions
+        {
+            on click
+            (
+                info "right clicked";
+            )
+        }
+    }
+}
