@@ -1,0 +1,70 @@
+form Registration
+{
+    displayname = "Registration"
+    Section
+    (
+        type = section
+        row = 1
+        column = 0
+        width = medium
+    )
+    must have Name
+    (
+        type = text
+        displayname = "Name"
+        maxchar = 255
+        row = 1
+        column = 1
+        width = medium
+    )
+    must have Subject
+    (
+        type = radiobuttons
+        displayname = "Subject"
+        values = {"maths", "english", "science"}
+        layout = 1
+        row = 1
+        column = 1
+        width = medium
+    )
+    must have Status
+    (
+        type = picklist
+        displayname = "Status"
+        values = {"Submitted", "Approved", "Rejected"}
+        initial value = "Submitted"
+        row = 1
+        column = 1
+        width = medium
+    )
+
+    actions
+    {
+        on add
+        {
+            Submit
+            (
+                type = submit
+                displayname = "Submit"
+            )
+            Reset
+            (
+                type = reset
+                displayname = "Reset"
+            )
+        }
+        on edit
+        {
+            Update
+            (
+                type = submit
+                displayname = "Update"
+            )
+            Cancel
+            (
+                type = cancel
+                displayname = "Cancel"
+            )
+        }
+    }
+}

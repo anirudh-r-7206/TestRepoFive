@@ -1,0 +1,17 @@
+WF_Approve_Registration as "Approve Registration"
+{
+    type = functions
+    form = Registration
+    execution type = for each record
+
+    on start
+    {
+        actions
+        {
+            on click
+            (
+                input.Status = "Approved";
+            )
+        }
+    }
+}

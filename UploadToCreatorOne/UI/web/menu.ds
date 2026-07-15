@@ -1,0 +1,53 @@
+menu
+{
+    space Registrations_Space
+    {
+        displayname = "Registrations"
+        icon = "education-notepad"
+
+        section Registration_Section
+        {
+            displayname = "Registration"
+            icon = "education-paper"
+
+            form Registration
+            {
+                icon = "education-pencil-47"
+            }
+            report All_Registrations
+            {
+                icon = "tech-desktop"
+            }
+        }
+
+        section Users
+        {
+            displayname = "Users"
+            icon = "users-multiple-11"
+            form Add_Users
+            {
+                icon = "users-add-27"
+            }
+            report All_Users
+            {
+                icon = "tech-desktop"
+            }
+        }
+
+        section SharedAnalytics_Section
+        {
+            type = shared_user_report_section
+            displayname = "Reports"
+            icon = "business-chart-bar-33"
+        }
+    }
+
+    preference
+    {
+        icon
+        {
+            style = outline
+            show = {space,section,component}
+        }
+    }
+}
