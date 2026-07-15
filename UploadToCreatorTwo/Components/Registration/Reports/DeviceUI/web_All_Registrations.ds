@@ -58,8 +58,6 @@ report All_Registrations
                     Name
                     Subject
                     Status
-                    "Approve"
-                    "Reject"
                 )
             )
         )

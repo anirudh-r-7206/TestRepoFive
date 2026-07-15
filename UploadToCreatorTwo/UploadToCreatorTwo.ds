@@ -607,8 +607,6 @@ application "UploadToCreatorTwo"
 		                    Name
 		                    Subject
 		                    Status
-		                    "Approve"
-		                    "Reject"
 		                )
 		            )
 		        )
