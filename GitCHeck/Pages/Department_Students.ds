@@ -1,0 +1,12 @@
+<page linkname = "Department_Students" displayname = "Department Students"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <file name:Students_By_Department_Chart.ds/>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>
