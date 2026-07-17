@@ -1,0 +1,23 @@
+default list All_Hotel_Reviews
+{
+    displayName = "All Hotel Reviews"
+    show all rows from Hotel_Reviews
+    (
+        Hotel_Name as "Hotel Name"
+        Email_ID as "Submitted Email ID"
+        Review
+        (
+            foldcontent = enable
+        )
+        Review_Sentiment as "Review Sentiment"
+    )
+    filters
+    (
+        Hotel_Name
+        Email_ID
+    )
+    sort by
+    (
+        Hotel_Name ascending
+    )
+}

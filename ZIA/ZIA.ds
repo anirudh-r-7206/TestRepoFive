@@ -1,0 +1,556 @@
+application "ZIA"
+{
+	date format = "dd-MMM-yyyy"
+	time zone = "Asia/Kolkata"
+	time format = "24-hr"
+
+
+
+	forms
+	{
+		form Add_Users
+		{
+		    displayname = "Add Users"
+		    success message = "User Added Successfully"
+		    Section
+		    (
+		        type = section
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    must have unique User_Email
+		    (
+		        type = email
+		        displayname = "User Email"
+		        maxchar = 80
+		        row = 1
+		        column = 1
+		        width = medium
+		        personal data = true
+		    )
+		    must have Profile
+		    (
+		        type = picklist
+		        maxchar = 100
+		        values = {"Choice 1"}
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		
+		    actions
+		    {
+		        on add
+		        {
+		            submit
+		            (
+		                type = submit
+		                displayname = "Add"
+		            )
+		        }
+		        on edit
+		        {
+		            update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		}
+
+		form Hotel_Reviews
+		{
+		    displayname = "Hotel Reviews"
+		    success message = "Thank you for submitting your hotel review."
+		    Review_Details
+		    (
+		        type = section
+		        displayname = "Review Details"
+		        row = 1
+		        column = 0
+		        width = medium
+		    )
+		    must have Hotel_Name
+		    (
+		        type = text
+		        displayname = "Hotel Name"
+		        maxchar = 255
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Email_ID
+		    (
+		        type = email
+		        displayname = "Submitted Email ID"
+		        maxchar = 80
+		        personal data = true
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    must have Review
+		    (
+		        type = textarea
+		        displayname = "Review"
+		        height = 150px
+		        row = 1
+		        column = 1
+		        width = medium
+		    )
+		    Review_Sentiment
+		    (
+		        type = picklist
+		        displayname = "Review Sentiment"
+		        values = {"Positive", "Neutral", "Negative"}
+		        row = 1
+		        column = 1
+		        width = medium
+		        AI_Properties
+		        (
+		            fieldtype = SentimentAnalysis
+		            basefield = Review
+		        )
+		    )
+		    actions
+		    {
+		        on add
+		        {
+		            Submit
+		            (
+		                type = submit
+		                displayname = "Submit"
+		            )
+		            Reset
+		            (
+		                type = reset
+		                displayname = "Reset"
+		            )
+		        }
+		        on edit
+		        {
+		            Update
+		            (
+		                type = submit
+		                displayname = "Update"
+		            )
+		            Cancel
+		            (
+		                type = cancel
+		                displayname = "Cancel"
+		            )
+		        }
+		    }
+		}
+	}
+
+	reports
+	{
+		default list All_Users
+		{
+		    displayName = "All Users"
+		    show all rows from Add_Users
+		    (
+		        User_Email as "User Email"
+		        Profile
+		    )
+		}
+
+		default list All_Hotel_Reviews
+		{
+		    displayName = "All Hotel Reviews"
+		    show all rows from Hotel_Reviews
+		    (
+		        Hotel_Name as "Hotel Name"
+		        Email_ID as "Submitted Email ID"
+		        Review
+		        (
+		            foldcontent = enable
+		        )
+		        Review_Sentiment as "Review Sentiment"
+		    )
+		    filters
+		    (
+		        Hotel_Name
+		        Email_ID
+		    )
+		    sort by
+		    (
+		        Hotel_Name ascending
+		    )
+		}
+	}
+
+	pages
+	{
+		page Review_Dashboard
+		{
+					displayname = "Review Dashboard"
+					Content="<zml>\n\t<layout>\n\t\t<row>\n\t\t\t<column width='100%'>\n\t\t\t\t<dsp id='Review_Dashboard_Summary' elementName='Review_Dashboard_Summary'>\n\t\t\t\t\t<![CDATA[htmlpage Review_Dashboard_Summary()\n\t\t\t\t\t\t content\n\t\t\t\t\t\t &lt;%{%&gt;\n\t\t\t\t\t\t\t\t &lt;%\nallReviews = Hotel_Reviews[ID != 0];\ntotalReviewCount = allReviews.count();\nuniqueHotels = List();\nsentimentCoverageCount = 0;\nfor each reviewStats in allReviews\n{\n\t\thotelName = ifnull(reviewStats.Hotel_Name,&quot;&quot;).trim();\n\t\tif(hotelName != &quot;&quot; &amp;&amp; !uniqueHotels.contains(hotelName))\n\t\t{\n\t\t\t\tuniqueHotels.add(hotelName);\n\t\t}\n\t\tsentimentValue = ifnull(reviewStats.Review_Sentiment,&quot;&quot;).trim();\n\t\tif(sentimentValue != &quot;&quot;)\n\t\t{\n\t\t\t\tsentimentCoverageCount = sentimentCoverageCount + 1;\n\t\t}\n}\nuniqueHotelCount = uniqueHotels.size();\n%&gt;\n&lt;style&gt;\n/* ===== zcs-global.css: utility classes used by this dashboard ===== */\n:root {\n\t\t--zcs-theme-brand-color: var(--zcs_brand_color);\n\t\t--zcs-light-bg-color: var(--zcs_brand_light_color);\n\t\t--zcs-page-bg-color: #F3F3F4;\n\t\t--zcs-primary-text-color: var(--zcs_primary_text_color);\n\t\t--zcs-secondary-text-color: var(--zcs_secondary_text_color);\n\t\t--zcs-teritiary-text-color: var(--zcs_tertiary_text_color);\n\t\t--zcs-border-color: var(--zcs_tertiary_border_color);\n\t\t--zcs-white-color: #FFFFFF;\n\t\t--zcs-black-color: #000000;\n\t\tfont-size: 16px;\n\t\tline-height: 1.5;\n\t\t--column-gap: 0px;\n}\n.zcs-row { display: flex; flex-wrap: wrap; }\n.zcs-flex { display: flex; }\n.zcs-inline-flex { display: inline-flex; }\n.zcs-direction-column { flex-direction: column; }\n.zcs-align-items-center { align-items: center; }\n.zcs-align-items-start { align-items: flex-start; }\n.zcs-justify-center { justify-content: center; }\n.zcs-justify-space-between { justify-content: space-between; }\n.zcs-gap-4 { gap: .25rem; --column-gap: .25rem; }\n.zcs-gap-8 { gap: .5rem; --column-gap: .5rem; }\n.zcs-gap-10 { gap: .625rem; --column-gap: .625rem; }\n.zcs-gap-12 { gap: .75rem; --column-gap: .75rem; }\n.zcs-gap-16 { gap: 1rem; --column-gap: 1rem; }\n.zcs-p-0 { padding: 0; }\n.zcs-p-16 { padding: 1rem; }\n.zcs-p-20 { padding: 1.25rem; }\n.zcs-px-10 { padding-left: .625rem; padding-right: .625rem; }\n.zcs-px-16 { padding-left: 1rem; padding-right: 1rem; }\n.zcs-py-2 { padding-top: .125rem; padding-bottom: .125rem; }\n.zcs-py-4 { padding-top: .25rem; padding-bottom: .25rem; }\n.zcs-py-8 { padding-top: .5rem; padding-bottom: .5rem; }\n.zcs-m-0 { margin: 0; }\n.zcs-mt-10 { margin-top: .625rem; }\n.zcs-mx-0 { margin-left: 0; margin-right: 0; }\n.zcs-mb-0 { margin-bottom: 0; }\n.zcs-w-full { width: 100%; }\n.zcs-wh-full { width: 100%; height: 100%; }\n.zcs-font-11 { font-size: .6875rem; }\n.zcs-font-12 { font-size: .75rem; }\n.zcs-font-13 { font-size: .8125rem; }\n.zcs-font-14 { font-size: .875rem; }\n.zcs-font-16 { font-size: 1rem; }\n.zcs-font-18 { font-size: 1.125rem; }\n.zcs-font-24 { font-size: 1.5rem; }\n.zcs-font-normal { font-weight: 400; }\n.zcs-font-medium { font-weight: 500; }\n.zcs-font-semibold { font-weight: 600; }\n.zcs-font-bold { font-weight: 700; }\n.zcs-uppercase { text-transform: uppercase; }\n.zcs-lh-body { line-height: 1.5; }\n.zcs-lh-heading { line-height: 1.25; }\n.zcs-text-left { text-align: left; }\n.zcs-text-center { text-align: center; }\n.zcs-box-border { box-sizing: border-box; }\n.zcs-rounded-sm { border-radius: .25rem; }\n.zcs-rounded-md { border-radius: .375rem; }\n.zcs-rounded-lg { border-radius: .5rem; }\n.zcs-color-theme { color: var(--zcs-theme-brand-color); }\n.zcs-color-primary { color: var(--zcs-primary-text-color); }\n.zcs-color-secondary { color: var(--zcs-secondary-text-color); }\n.zcs-color-tertiary { color: var(--zcs-teritiary-text-color); }\n.zcs-color-white { color: var(--zcs-white-color); }\n.zcs-overflow-auto { overflow: auto; }\n.zcs-card { background-color: var(--zcs-white-color); border: 1px solid #e7e7ee; border-radius: 12px; }\na { text-decoration: none; }\n\n/* ===== card-template-default.css (adapted only by rd-* overrides below) ===== */\n.zcs-template-card { width: 260px; height: 250px; overflow: hidden; }\n.zcs-card-header { border-bottom: 1px solid var(--zcs_tertiary_border_color); }\n.zcs-template-card-badge { top: 0px; right: 0px; background-color: var(--theme_brand_color); border-bottom-left-radius: 32px; }\n.zcs-template-card .zcs-card-footer { background-color: #4C4C4C; display: none; bottom: 0px; }\n\n/* ===== table-simple-table.css ===== */\n:root {\n\t\t--zcs-thead-color: #F9FAFE;\n\t\t--zcs-tr-h-color: #F9FAFE;\n}\n.zcs-table-wrapper { border: 1px solid var(--zcs_tertiary_border_color); background-color: var(--zcs-white-color); overflow: auto; }\n.zcs-table-wrapper table { line-height: normal; border-collapse: collapse; }\n.zcs-table-wrapper table thead { top: 0px; }\n.zcs-table-wrapper table thead tr th { background-color: var(--zcs-thead-color); box-shadow: 0px -1px 0px 0px var(--zcs_tertiary_border_color) inset; white-space: nowrap; }\n.zcs-table-wrapper table thead tr.zcs-tspace th { background-color: var(--zcs-white-color); box-shadow: none; }\n.zcs-table-wrapper table tbody tr td { border-top: 1px solid var(--zcs_tertiary_border_color); }\n.zcs-table-wrapper table tbody tr:first-child td { border-color: transparent; }\n.zcs-table-wrapper table tbody tr:hover td { background-color: var(--zcs-tr-h-color); }\n.zcs-table-wrapper table tbody tr:first-child:hover td { border-color: var(--zcs_tertiary_border_color); }\n\n/* ===== badge-filled-badge.css ===== */\n.zcs-badge { width: auto; }\n.zcs-badge-filled { border: 1px solid transparent; }\n.zcs-badge-filled.zcs-badge-theme { background-color: var(--zcs_brand_color); border-color: var(--zcs_brand_color); color: var(--zcs-white-color); }\n.zcs-badge-filled.zcs-badge-blue { background-color: #2A6FFC; border-color: #2A6FFC; color: var(--zcs-white-color); }\n.zcs-badge-filled.zcs-badge-grey { background-color: #242424; border-color: #242424; color: var(--zcs-white-color); }\n\n/* ===== no-data-no-data-text-only.css: relies on zcs-global utilities ===== */\n\n/* Dashboard-specific composition */\n.rd-dashboard { background: var(--zcs-page-bg-color); min-height: 100%; padding: 18px; box-sizing: border-box; color: var(--zcs-primary-text-color); font-family: inherit; }\n.rd-shell { max-width: 1180px; margin: 0 auto; }\n.rd-header { margin-bottom: 14px; }\n.rd-title-block { min-width: 0; }\n.rd-title-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--zcs_brand_light_color); color: var(--zcs_brand_color); flex: 0 0 auto; }\n.rd-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }\n.rd-kpi-card.zcs-template-card { width: 100%; height: auto; min-height: 116px; }\n.rd-kpi-card .zcs-card-header { padding: 12px 14px; }\n.rd-kpi-card .zcs-card-content { padding: 14px; }\n.rd-kpi-card .rd-kpi-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--zcs_brand_light_color); color: var(--zcs_brand_color); flex: 0 0 auto; }\n.rd-kpi-value { font-size: 1.75rem; line-height: 1.1; font-weight: 700; color: var(--zcs-primary-text-color); }\n.rd-panel { background: var(--zcs-white-color); border: 1px solid var(--zcs_tertiary_border_color); border-radius: 12px; overflow: hidden; }\n.rd-panel-header { padding: 14px 16px; border-bottom: 1px solid var(--zcs_tertiary_border_color); }\n.rd-table-wrapper { border: 0; border-radius: 0; }\n.rd-table-wrapper th, .rd-table-wrapper td { vertical-align: top; }\n.rd-hotel-cell { min-width: 150px; }\n.rd-email-cell { min-width: 190px; }\n.rd-review-cell { min-width: 300px; }\n.rd-keyword-cell { min-width: 220px; }\n.rd-excerpt { --zcs-line-clamp-count: 2; display: -webkit-box; -webkit-line-clamp: var(--zcs-line-clamp-count); -webkit-box-orient: vertical; overflow: hidden; color: var(--zcs-secondary-text-color); }\n.rd-keyword-list { display: flex; flex-wrap: wrap; gap: 6px; }\n.rd-muted { color: var(--zcs-secondary-text-color); }\n.rd-empty { min-height: 160px; }\n@media (max-width: 900px) { .rd-kpi-grid { grid-template-columns: 1fr; } .rd-dashboard { padding: 12px; } }\n&lt;/style&gt;\n\n&lt;div class=&quot;rd-dashboard&quot;&gt;\n\t\t&lt;div class=&quot;rd-shell&quot;&gt;\n\t\t\t\t&lt;div class=&quot;rd-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-12&quot;&gt;\n\t\t\t\t\t\t&lt;div class=&quot;rd-title-block zcs-flex zcs-align-items-center zcs-gap-10&quot;&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-title-icon zcs-flex zcs-align-items-center zcs-justify-center&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;i class=&quot;zc-li-outline design-todo zcs-font-18&quot;&gt;&lt;/i&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;div&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;h2 class=&quot;zcs-font-24 zcs-font-bold zcs-lh-heading zcs-color-primary zcs-m-0&quot;&gt;Review Dashboard&lt;/h2&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;p class=&quot;zcs-font-13 zcs-font-normal zcs-lh-body zcs-color-secondary zcs-m-0&quot;&gt;At-a-glance summary of captured reviews and latest submissions.&lt;/p&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t&lt;/div&gt;\n\n\t\t\t\t&lt;div class=&quot;rd-kpi-grid&quot;&gt;\n\t\t\t\t\t\t&lt;div class=&quot;zcs-template-card rd-kpi-card zcs-card zcs-flex zcs-direction-column&quot;&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-card-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-8 zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;h6 class=&quot;zcs-font-13 zcs-font-medium zcs-lh-heading zcs-color-secondary zcs-m-0 zcs-uppercase&quot;&gt;Total Reviews&lt;/h6&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-kpi-icon zcs-flex zcs-align-items-center zcs-justify-center&quot;&gt;&lt;i class=&quot;zc-li-outline design-todo zcs-font-16&quot;&gt;&lt;/i&gt;&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-card-content zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-kpi-value&quot;&gt;&lt;%=totalReviewCount%&gt;&lt;/div&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-font-12 zcs-color-tertiary&quot;&gt;Captured review records&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t&lt;/div&gt;\n\n\t\t\t\t\t\t&lt;div class=&quot;zcs-template-card rd-kpi-card zcs-card zcs-flex zcs-direction-column&quot;&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-card-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-8 zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;h6 class=&quot;zcs-font-13 zcs-font-medium zcs-lh-heading zcs-color-secondary zcs-m-0 zcs-uppercase&quot;&gt;Unique Hotels&lt;/h6&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-kpi-icon zcs-flex zcs-align-items-center zcs-justify-center&quot;&gt;&lt;i class=&quot;zc-li-outline business-globe zcs-font-16&quot;&gt;&lt;/i&gt;&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-card-content zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-kpi-value&quot;&gt;&lt;%=uniqueHotelCount%&gt;&lt;/div&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-font-12 zcs-color-tertiary&quot;&gt;Distinct hotel names&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t&lt;/div&gt;\n\n\t\t\t\t\t\t&lt;div class=&quot;zcs-template-card rd-kpi-card zcs-card zcs-flex zcs-direction-column&quot;&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-card-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-8 zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;h6 class=&quot;zcs-font-13 zcs-font-medium zcs-lh-heading zcs-color-secondary zcs-m-0 zcs-uppercase&quot;&gt;Sentiment Coverage&lt;/h6&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-kpi-icon zcs-flex zcs-align-items-center zcs-justify-center&quot;&gt;&lt;i class=&quot;zc-li-outline ui-1-check-circle-08 zcs-font-16&quot;&gt;&lt;/i&gt;&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-card-content zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-kpi-value&quot;&gt;&lt;%=sentimentCoverageCount%&gt;&lt;/div&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-font-12 zcs-color-tertiary&quot;&gt;Reviews with sentiment analysis&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t&lt;/div&gt;\n\n\t\t\t\t&lt;div class=&quot;rd-panel&quot;&gt;\n\t\t\t\t\t\t&lt;div class=&quot;rd-panel-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-12&quot;&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-flex zcs-align-items-center zcs-gap-8&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;i class=&quot;zc-li-outline ui-2-time zcs-color-theme zcs-font-16&quot;&gt;&lt;/i&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;h3 class=&quot;zcs-font-16 zcs-font-semibold zcs-lh-heading zcs-color-primary zcs-m-0&quot;&gt;Recent Reviews&lt;/h3&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;span class=&quot;zcs-font-12 zcs-color-tertiary&quot;&gt;Latest 5 records&lt;/span&gt;\n\t\t\t\t\t\t&lt;/div&gt;\n\n\t\t\t\t\t\t&lt;% if(totalReviewCount == 0) { %&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;rd-empty zcs-nodata-wrapper zcs-wh-full zcs-flex zcs-align-items-center zcs-justify-center zcs-text-center&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-nodata-content zcs-p-20 zcs-box-border&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t&lt;h5 class=&quot;zcs-nodata-header zcs-font-18 zcs-font-medium zcs-lh-heading zcs-color-primary zcs-mt-10 zcs-mx-0 zcs-mb-0&quot;&gt;No reviews captured yet&lt;/h5&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t&lt;% } else { %&gt;\n\t\t\t\t\t\t\t\t&lt;div class=&quot;zcs-table-wrapper rd-table-wrapper zcs-box-border zcs-relative&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;table class=&quot;zcs-w-full&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t&lt;thead class=&quot;zcs-sticky&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;tr&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;th class=&quot;zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary&quot;&gt;Hotel Name&lt;/th&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;th class=&quot;zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary&quot;&gt;Submitted Email ID&lt;/th&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;th class=&quot;zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary&quot;&gt;Review Excerpt&lt;/th&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;th class=&quot;zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary&quot;&gt;Review Sentiment&lt;/th&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;/tr&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;tr class=&quot;zcs-tspace&quot;&gt;&lt;th class=&quot;zcs-py-4 zcs-box-border&quot; colspan=&quot;4&quot;&gt;&lt;/th&gt;&lt;/tr&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t&lt;/thead&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t&lt;tbody&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;%\n\t\t\t\t\t\t\t\t\t\t\t\t\t\trowCount = 0;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\tfor each reviewRec in Hotel_Reviews[ID != 0] sort by Added_Time desc\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tif(rowCount &lt; 5)\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\trowCount = rowCount + 1;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\treviewText = ifnull(reviewRec.Review,&quot;-&quot;);\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tsentimentText = ifnull(reviewRec.Review_Sentiment,&quot;&quot;).trim();\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t%&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;tr&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;td class=&quot;rd-hotel-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary&quot;&gt;&lt;%=ifnull(reviewRec.Hotel_Name,&quot;-&quot;)%&gt;&lt;/td&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;td class=&quot;rd-email-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-normal zcs-lh-body zcs-color-primary&quot;&gt;&lt;%=ifnull(reviewRec.Email_ID,&quot;-&quot;)%&gt;&lt;/td&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;td class=&quot;rd-review-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-normal zcs-lh-body&quot;&gt;&lt;div class=&quot;rd-excerpt&quot;&gt;&lt;%=reviewText%&gt;&lt;/div&gt;&lt;/td&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;td class=&quot;rd-keyword-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-normal zcs-lh-body zcs-color-primary&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;% if(sentimentText == &quot;&quot;) { %&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;span class=&quot;rd-muted&quot;&gt;Not analyzed&lt;/span&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;% } else { %&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;span class=&quot;zcs-badge zcs-badge-filled zcs-inline-flex zcs-align-items-center zcs-justify-center zcs-gap-8 zcs-rounded-sm zcs-px-10 zcs-py-2 zcs-box-border zcs-badge-theme&quot;&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;span class=&quot;zcs-badge-text zcs-font-12 zcs-font-normal zcs-lh-body&quot;&gt;&lt;%=sentimentText%&gt;&lt;/span&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;/span&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;% } %&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;/td&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;/tr&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t&lt;%\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t%&gt;\n\t\t\t\t\t\t\t\t\t\t\t\t&lt;/tbody&gt;\n\t\t\t\t\t\t\t\t\t\t&lt;/table&gt;\n\t\t\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\t&lt;% } %&gt;\n\t\t\t\t&lt;/div&gt;\n\t\t&lt;/div&gt;\n&lt;/div&gt;\n\t\t\t\t\t\t &lt;%}%&gt;\n\t\t\t\t ]]>\n\t\t\t\t</dsp>\n\t\t\t</column>\n\t\t</row>\n\t</layout>\n</zml>"
+		}
+	}
+
+	workflow
+	{
+		form
+		{
+			Add_Update_User1 as "Add / Update User"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on add or edit
+			
+			    on validate
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                info thisapp.permissions.assignUserInProfile(input.User_Email,input.Profile);
+			                info input.User_Email;
+			                info input.Profile;
+			            )
+			        }
+			    }
+			
+			}
+
+			Delete_Users as "Delete Users"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on delete
+			
+			    on success
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                thisapp.permissions.deleteUser(input.User_Email);
+			                info "deleted:" + input.User_Email;
+			            )
+			        }
+			    }
+			
+			}
+
+			Disable_email as "Disable email"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on edit
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                disable User_Email;
+			                existingProfile = input.Profile;
+			                clear Profile;
+			                userProfiles = thisapp.permissions.PROFILES().toList();
+			                index = 0;
+			                for each  elemnt in userProfiles
+			                {
+			                    if(elemnt == "Administrator")
+			                    {
+			                        userProfiles.remove(index);
+			                    }
+			                    index = index + 1;
+			                }
+			                input.Profile:ui.append(userProfiles);
+			                input.Profile = existingProfile;
+			            )
+			        }
+			    }
+			
+			}
+
+			Populate_profiles_on_load as "Populate profiles on load"
+			{
+			    type =  form
+			    form = Add_Users
+			
+			    record event = on add
+			
+			    on load
+			    {
+			        actions
+			        {
+			            custom deluge script
+			            (
+			                clear Profile;
+			                userProfiles = thisapp.permissions.PROFILES().toList();
+			                index = 0;
+			                for each  elemnt in userProfiles
+			                {
+			                    if(elemnt == "Administrator")
+			                    {
+			                        userProfiles.remove(index);
+			                    }
+			                    index = index + 1;
+			                }
+			                input.Profile:ui.append(userProfiles);
+			            )
+			        }
+			    }
+			
+			}
+		}
+	}
+
+	web
+	{
+	forms
+	{
+	    form Hotel_Reviews
+	    {
+	        label placement = left
+	    }
+	    form Add_Users
+	    {
+	        label placement = left
+	    }
+	}
+	reports
+	{
+		report All_Users
+		{
+		    quickview
+		    (
+		        layout
+		        (
+		            type = -1
+		            datablock1
+		            (
+		                layout type = -1
+		                fields
+		                (
+		                    User_Email as "User Email"
+		                    Profile
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		            record
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		        action
+		        (
+		            on click
+		            (
+		                View Record
+		            )
+		            on right click
+		            (
+		                Edit
+		                Delete
+		                View Record
+		            )
+		        )
+		    )
+		
+		    detailview
+		    (
+		        layout
+		        (
+		            type = 1
+		            datablock1
+		            (
+		                layout type = -2
+		                fields
+		                (
+		                    User_Email as "User Email"
+		                    Profile
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Delete
+		            )
+		        )
+		    )
+		}
+	
+		report All_Hotel_Reviews
+		{
+		    quickview
+		    (
+		        layout
+		        (
+		            type = -1
+		            datablock1
+		            (
+		                layout type = -1
+		                fields
+		                (
+		                    Hotel_Name as "Hotel Name"
+		                    Email_ID as "Submitted Email ID"
+		                    Review
+		                    Review_Sentiment as "Review Sentiment"
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Duplicate
+		                Delete
+		            )
+		            record
+		            (
+		                Edit
+		                Duplicate
+		                Delete
+		            )
+		        )
+		        action
+		        (
+		            on click
+		            (
+		                View Record
+		            )
+		            on right click
+		            (
+		                View Record
+		            )
+		        )
+		    )
+		    detailview
+		    (
+		        layout
+		        (
+		            type = 1
+		            datablock1
+		            (
+		                layout type = -2
+		                fields
+		                (
+		                    Hotel_Name as "Hotel Name"
+		                    Email_ID as "Submitted Email ID"
+		                    Review
+		                    Review_Sentiment as "Review Sentiment"
+		                )
+		            )
+		        )
+		        menu
+		        (
+		            header
+		            (
+		                Edit
+		                Duplicate
+		                Delete
+		            )
+		        )
+		    )
+		}
+	}
+	menu
+	{
+	    space Review_Management
+	    {
+	        displayname = "Review Management"
+	        icon = "business-chart-bar-33"
+	
+	        section Dashboard_Section
+	        {
+	            displayname = "Dashboard"
+	            icon = "business-chart-bar-33"
+	
+	            page Review_Dashboard
+	            {
+	                icon = "business-chart-pie-36"
+	            }
+	        }
+	
+	        section Reviews_Section
+	        {
+	            displayname = "Hotel Reviews"
+	            icon = "food-plate"
+	
+	            form Hotel_Reviews
+	            {
+	                icon = "food-store"
+	            }
+	            report All_Hotel_Reviews
+	            {
+	                icon = "business-notes"
+	            }
+	        }
+	
+	        section Users
+	        {
+	            displayname = "Users"
+	            icon = "users-multiple-11"
+	
+	            form Add_Users
+	            {
+	                icon = "users-add-27"
+	            }
+	            report All_Users
+	            {
+	                icon = "tech-desktop"
+	            }
+	        }
+	
+	        section SharedAnalytics_Section
+	        {
+	            type = shared_user_report_section
+	            displayname = "Reports"
+	            icon = "business-chart-bar-33"
+	        }
+	    }
+	
+	    preference
+	    {
+	        icon
+	        {
+	            style = outline
+	            show = {space,section,component}
+	        }
+	    }
+	}
+	customize
+	{
+	    font = "lato"
+	
+	    color options
+	    {
+	        color = "11"
+	    }
+	
+	    logo
+	    {
+	        preference = "app_icon"
+	        placement = "left"
+	    }
+	}
+	}
+}

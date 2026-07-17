@@ -1,0 +1,261 @@
+<%
+allReviews = Hotel_Reviews[ID != 0];
+totalReviewCount = allReviews.count();
+uniqueHotels = List();
+sentimentCoverageCount = 0;
+for each reviewStats in allReviews
+{
+    hotelName = ifnull(reviewStats.Hotel_Name,"").trim();
+    if(hotelName != "" && !uniqueHotels.contains(hotelName))
+    {
+        uniqueHotels.add(hotelName);
+    }
+    sentimentValue = ifnull(reviewStats.Review_Sentiment,"").trim();
+    if(sentimentValue != "")
+    {
+        sentimentCoverageCount = sentimentCoverageCount + 1;
+    }
+}
+uniqueHotelCount = uniqueHotels.size();
+%>
+<style>
+/* ===== zcs-global.css: utility classes used by this dashboard ===== */
+:root {
+    --zcs-theme-brand-color: var(--zcs_brand_color);
+    --zcs-light-bg-color: var(--zcs_brand_light_color);
+    --zcs-page-bg-color: #F3F3F4;
+    --zcs-primary-text-color: var(--zcs_primary_text_color);
+    --zcs-secondary-text-color: var(--zcs_secondary_text_color);
+    --zcs-teritiary-text-color: var(--zcs_tertiary_text_color);
+    --zcs-border-color: var(--zcs_tertiary_border_color);
+    --zcs-white-color: #FFFFFF;
+    --zcs-black-color: #000000;
+    font-size: 16px;
+    line-height: 1.5;
+    --column-gap: 0px;
+}
+.zcs-row { display: flex; flex-wrap: wrap; }
+.zcs-flex { display: flex; }
+.zcs-inline-flex { display: inline-flex; }
+.zcs-direction-column { flex-direction: column; }
+.zcs-align-items-center { align-items: center; }
+.zcs-align-items-start { align-items: flex-start; }
+.zcs-justify-center { justify-content: center; }
+.zcs-justify-space-between { justify-content: space-between; }
+.zcs-gap-4 { gap: .25rem; --column-gap: .25rem; }
+.zcs-gap-8 { gap: .5rem; --column-gap: .5rem; }
+.zcs-gap-10 { gap: .625rem; --column-gap: .625rem; }
+.zcs-gap-12 { gap: .75rem; --column-gap: .75rem; }
+.zcs-gap-16 { gap: 1rem; --column-gap: 1rem; }
+.zcs-p-0 { padding: 0; }
+.zcs-p-16 { padding: 1rem; }
+.zcs-p-20 { padding: 1.25rem; }
+.zcs-px-10 { padding-left: .625rem; padding-right: .625rem; }
+.zcs-px-16 { padding-left: 1rem; padding-right: 1rem; }
+.zcs-py-2 { padding-top: .125rem; padding-bottom: .125rem; }
+.zcs-py-4 { padding-top: .25rem; padding-bottom: .25rem; }
+.zcs-py-8 { padding-top: .5rem; padding-bottom: .5rem; }
+.zcs-m-0 { margin: 0; }
+.zcs-mt-10 { margin-top: .625rem; }
+.zcs-mx-0 { margin-left: 0; margin-right: 0; }
+.zcs-mb-0 { margin-bottom: 0; }
+.zcs-w-full { width: 100%; }
+.zcs-wh-full { width: 100%; height: 100%; }
+.zcs-font-11 { font-size: .6875rem; }
+.zcs-font-12 { font-size: .75rem; }
+.zcs-font-13 { font-size: .8125rem; }
+.zcs-font-14 { font-size: .875rem; }
+.zcs-font-16 { font-size: 1rem; }
+.zcs-font-18 { font-size: 1.125rem; }
+.zcs-font-24 { font-size: 1.5rem; }
+.zcs-font-normal { font-weight: 400; }
+.zcs-font-medium { font-weight: 500; }
+.zcs-font-semibold { font-weight: 600; }
+.zcs-font-bold { font-weight: 700; }
+.zcs-uppercase { text-transform: uppercase; }
+.zcs-lh-body { line-height: 1.5; }
+.zcs-lh-heading { line-height: 1.25; }
+.zcs-text-left { text-align: left; }
+.zcs-text-center { text-align: center; }
+.zcs-box-border { box-sizing: border-box; }
+.zcs-rounded-sm { border-radius: .25rem; }
+.zcs-rounded-md { border-radius: .375rem; }
+.zcs-rounded-lg { border-radius: .5rem; }
+.zcs-color-theme { color: var(--zcs-theme-brand-color); }
+.zcs-color-primary { color: var(--zcs-primary-text-color); }
+.zcs-color-secondary { color: var(--zcs-secondary-text-color); }
+.zcs-color-tertiary { color: var(--zcs-teritiary-text-color); }
+.zcs-color-white { color: var(--zcs-white-color); }
+.zcs-overflow-auto { overflow: auto; }
+.zcs-card { background-color: var(--zcs-white-color); border: 1px solid #e7e7ee; border-radius: 12px; }
+a { text-decoration: none; }
+
+/* ===== card-template-default.css (adapted only by rd-* overrides below) ===== */
+.zcs-template-card { width: 260px; height: 250px; overflow: hidden; }
+.zcs-card-header { border-bottom: 1px solid var(--zcs_tertiary_border_color); }
+.zcs-template-card-badge { top: 0px; right: 0px; background-color: var(--theme_brand_color); border-bottom-left-radius: 32px; }
+.zcs-template-card .zcs-card-footer { background-color: #4C4C4C; display: none; bottom: 0px; }
+
+/* ===== table-simple-table.css ===== */
+:root {
+    --zcs-thead-color: #F9FAFE;
+    --zcs-tr-h-color: #F9FAFE;
+}
+.zcs-table-wrapper { border: 1px solid var(--zcs_tertiary_border_color); background-color: var(--zcs-white-color); overflow: auto; }
+.zcs-table-wrapper table { line-height: normal; border-collapse: collapse; }
+.zcs-table-wrapper table thead { top: 0px; }
+.zcs-table-wrapper table thead tr th { background-color: var(--zcs-thead-color); box-shadow: 0px -1px 0px 0px var(--zcs_tertiary_border_color) inset; white-space: nowrap; }
+.zcs-table-wrapper table thead tr.zcs-tspace th { background-color: var(--zcs-white-color); box-shadow: none; }
+.zcs-table-wrapper table tbody tr td { border-top: 1px solid var(--zcs_tertiary_border_color); }
+.zcs-table-wrapper table tbody tr:first-child td { border-color: transparent; }
+.zcs-table-wrapper table tbody tr:hover td { background-color: var(--zcs-tr-h-color); }
+.zcs-table-wrapper table tbody tr:first-child:hover td { border-color: var(--zcs_tertiary_border_color); }
+
+/* ===== badge-filled-badge.css ===== */
+.zcs-badge { width: auto; }
+.zcs-badge-filled { border: 1px solid transparent; }
+.zcs-badge-filled.zcs-badge-theme { background-color: var(--zcs_brand_color); border-color: var(--zcs_brand_color); color: var(--zcs-white-color); }
+.zcs-badge-filled.zcs-badge-blue { background-color: #2A6FFC; border-color: #2A6FFC; color: var(--zcs-white-color); }
+.zcs-badge-filled.zcs-badge-grey { background-color: #242424; border-color: #242424; color: var(--zcs-white-color); }
+
+/* ===== no-data-no-data-text-only.css: relies on zcs-global utilities ===== */
+
+/* Dashboard-specific composition */
+.rd-dashboard { background: var(--zcs-page-bg-color); min-height: 100%; padding: 18px; box-sizing: border-box; color: var(--zcs-primary-text-color); font-family: inherit; }
+.rd-shell { max-width: 1180px; margin: 0 auto; }
+.rd-header { margin-bottom: 14px; }
+.rd-title-block { min-width: 0; }
+.rd-title-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--zcs_brand_light_color); color: var(--zcs_brand_color); flex: 0 0 auto; }
+.rd-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.rd-kpi-card.zcs-template-card { width: 100%; height: auto; min-height: 116px; }
+.rd-kpi-card .zcs-card-header { padding: 12px 14px; }
+.rd-kpi-card .zcs-card-content { padding: 14px; }
+.rd-kpi-card .rd-kpi-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--zcs_brand_light_color); color: var(--zcs_brand_color); flex: 0 0 auto; }
+.rd-kpi-value { font-size: 1.75rem; line-height: 1.1; font-weight: 700; color: var(--zcs-primary-text-color); }
+.rd-panel { background: var(--zcs-white-color); border: 1px solid var(--zcs_tertiary_border_color); border-radius: 12px; overflow: hidden; }
+.rd-panel-header { padding: 14px 16px; border-bottom: 1px solid var(--zcs_tertiary_border_color); }
+.rd-table-wrapper { border: 0; border-radius: 0; }
+.rd-table-wrapper th, .rd-table-wrapper td { vertical-align: top; }
+.rd-hotel-cell { min-width: 150px; }
+.rd-email-cell { min-width: 190px; }
+.rd-review-cell { min-width: 300px; }
+.rd-keyword-cell { min-width: 220px; }
+.rd-excerpt { --zcs-line-clamp-count: 2; display: -webkit-box; -webkit-line-clamp: var(--zcs-line-clamp-count); -webkit-box-orient: vertical; overflow: hidden; color: var(--zcs-secondary-text-color); }
+.rd-keyword-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.rd-muted { color: var(--zcs-secondary-text-color); }
+.rd-empty { min-height: 160px; }
+@media (max-width: 900px) { .rd-kpi-grid { grid-template-columns: 1fr; } .rd-dashboard { padding: 12px; } }
+</style>
+
+<div class="rd-dashboard">
+    <div class="rd-shell">
+        <div class="rd-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-12">
+            <div class="rd-title-block zcs-flex zcs-align-items-center zcs-gap-10">
+                <div class="rd-title-icon zcs-flex zcs-align-items-center zcs-justify-center">
+                    <i class="zc-li-outline design-todo zcs-font-18"></i>
+                </div>
+                <div>
+                    <h2 class="zcs-font-24 zcs-font-bold zcs-lh-heading zcs-color-primary zcs-m-0">Review Dashboard</h2>
+                    <p class="zcs-font-13 zcs-font-normal zcs-lh-body zcs-color-secondary zcs-m-0">At-a-glance summary of captured reviews and latest submissions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rd-kpi-grid">
+            <div class="zcs-template-card rd-kpi-card zcs-card zcs-flex zcs-direction-column">
+                <div class="zcs-card-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-8 zcs-box-border">
+                    <h6 class="zcs-font-13 zcs-font-medium zcs-lh-heading zcs-color-secondary zcs-m-0 zcs-uppercase">Total Reviews</h6>
+                    <div class="rd-kpi-icon zcs-flex zcs-align-items-center zcs-justify-center"><i class="zc-li-outline design-todo zcs-font-16"></i></div>
+                </div>
+                <div class="zcs-card-content zcs-box-border">
+                    <div class="rd-kpi-value"><%=totalReviewCount%></div>
+                    <div class="zcs-font-12 zcs-color-tertiary">Captured review records</div>
+                </div>
+            </div>
+
+            <div class="zcs-template-card rd-kpi-card zcs-card zcs-flex zcs-direction-column">
+                <div class="zcs-card-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-8 zcs-box-border">
+                    <h6 class="zcs-font-13 zcs-font-medium zcs-lh-heading zcs-color-secondary zcs-m-0 zcs-uppercase">Unique Hotels</h6>
+                    <div class="rd-kpi-icon zcs-flex zcs-align-items-center zcs-justify-center"><i class="zc-li-outline business-globe zcs-font-16"></i></div>
+                </div>
+                <div class="zcs-card-content zcs-box-border">
+                    <div class="rd-kpi-value"><%=uniqueHotelCount%></div>
+                    <div class="zcs-font-12 zcs-color-tertiary">Distinct hotel names</div>
+                </div>
+            </div>
+
+            <div class="zcs-template-card rd-kpi-card zcs-card zcs-flex zcs-direction-column">
+                <div class="zcs-card-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-8 zcs-box-border">
+                    <h6 class="zcs-font-13 zcs-font-medium zcs-lh-heading zcs-color-secondary zcs-m-0 zcs-uppercase">Sentiment Coverage</h6>
+                    <div class="rd-kpi-icon zcs-flex zcs-align-items-center zcs-justify-center"><i class="zc-li-outline ui-1-check-circle-08 zcs-font-16"></i></div>
+                </div>
+                <div class="zcs-card-content zcs-box-border">
+                    <div class="rd-kpi-value"><%=sentimentCoverageCount%></div>
+                    <div class="zcs-font-12 zcs-color-tertiary">Reviews with sentiment analysis</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rd-panel">
+            <div class="rd-panel-header zcs-flex zcs-align-items-center zcs-justify-space-between zcs-gap-12">
+                <div class="zcs-flex zcs-align-items-center zcs-gap-8">
+                    <i class="zc-li-outline ui-2-time zcs-color-theme zcs-font-16"></i>
+                    <h3 class="zcs-font-16 zcs-font-semibold zcs-lh-heading zcs-color-primary zcs-m-0">Recent Reviews</h3>
+                </div>
+                <span class="zcs-font-12 zcs-color-tertiary">Latest 5 records</span>
+            </div>
+
+            <% if(totalReviewCount == 0) { %>
+                <div class="rd-empty zcs-nodata-wrapper zcs-wh-full zcs-flex zcs-align-items-center zcs-justify-center zcs-text-center">
+                    <div class="zcs-nodata-content zcs-p-20 zcs-box-border">
+                        <h5 class="zcs-nodata-header zcs-font-18 zcs-font-medium zcs-lh-heading zcs-color-primary zcs-mt-10 zcs-mx-0 zcs-mb-0">No reviews captured yet</h5>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="zcs-table-wrapper rd-table-wrapper zcs-box-border zcs-relative">
+                    <table class="zcs-w-full">
+                        <thead class="zcs-sticky">
+                            <tr>
+                                <th class="zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary">Hotel Name</th>
+                                <th class="zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary">Submitted Email ID</th>
+                                <th class="zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary">Review Excerpt</th>
+                                <th class="zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary">Review Sentiment</th>
+                            </tr>
+                            <tr class="zcs-tspace"><th class="zcs-py-4 zcs-box-border" colspan="4"></th></tr>
+                        </thead>
+                        <tbody>
+                            <%
+                            rowCount = 0;
+                            for each reviewRec in Hotel_Reviews[ID != 0] sort by Added_Time desc
+                            {
+                                if(rowCount < 5)
+                                {
+                                    rowCount = rowCount + 1;
+                                    reviewText = ifnull(reviewRec.Review,"-");
+                                    sentimentText = ifnull(reviewRec.Review_Sentiment,"").trim();
+                                    %>
+                                    <tr>
+                                        <td class="rd-hotel-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-medium zcs-lh-body zcs-color-primary"><%=ifnull(reviewRec.Hotel_Name,"-")%></td>
+                                        <td class="rd-email-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-normal zcs-lh-body zcs-color-primary"><%=ifnull(reviewRec.Email_ID,"-")%></td>
+                                        <td class="rd-review-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-normal zcs-lh-body"><div class="rd-excerpt"><%=reviewText%></div></td>
+                                        <td class="rd-keyword-cell zcs-px-16 zcs-py-8 zcs-box-border zcs-text-left zcs-font-14 zcs-font-normal zcs-lh-body zcs-color-primary">
+                                            <% if(sentimentText == "") { %>
+                                                <span class="rd-muted">Not analyzed</span>
+                                            <% } else { %>
+                                                <span class="zcs-badge zcs-badge-filled zcs-inline-flex zcs-align-items-center zcs-justify-center zcs-gap-8 zcs-rounded-sm zcs-px-10 zcs-py-2 zcs-box-border zcs-badge-theme">
+                                                    <span class="zcs-badge-text zcs-font-12 zcs-font-normal zcs-lh-body"><%=sentimentText%></span>
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                    <%
+                                }
+                            }
+                            %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

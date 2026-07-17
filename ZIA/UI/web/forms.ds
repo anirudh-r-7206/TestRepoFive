@@ -1,0 +1,11 @@
+forms
+{
+    form Hotel_Reviews
+    {
+        label placement = left
+    }
+    form Add_Users
+    {
+        label placement = left
+    }
+}

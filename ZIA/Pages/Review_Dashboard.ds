@@ -1,0 +1,19 @@
+<page linkname = "Review_Dashboard" displayname = "Review Dashboard"/>
+<content>
+<zml>
+  <layout>
+    <row>
+      <column width='100%'>
+        <dsp id='Review_Dashboard_Summary' elementName='Review_Dashboard_Summary'>
+          <![CDATA[htmlpage Review_Dashboard_Summary()
+             content
+             <%{%>
+                 <file name:Review_Dashboard_Summary.dshtml/>
+             <%}%>
+         ]]>
+        </dsp>
+      </column>
+    </row>
+  </layout>
+</zml>
+</content>

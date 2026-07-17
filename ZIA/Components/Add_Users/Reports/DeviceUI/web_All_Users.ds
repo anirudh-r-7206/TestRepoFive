@@ -1,0 +1,70 @@
+report All_Users
+{
+    quickview
+    (
+        layout
+        (
+            type = -1
+            datablock1
+            (
+                layout type = -1
+                fields
+                (
+                    User_Email as "User Email"
+                    Profile
+                )
+            )
+        )
+        menu
+        (
+            header
+            (
+                Edit
+                Delete
+            )
+            record
+            (
+                Edit
+                Delete
+            )
+        )
+        action
+        (
+            on click
+            (
+                View Record
+            )
+            on right click
+            (
+                Edit
+                Delete
+                View Record
+            )
+        )
+    )
+
+    detailview
+    (
+        layout
+        (
+            type = 1
+            datablock1
+            (
+                layout type = -2
+                fields
+                (
+                    User_Email as "User Email"
+                    Profile
+                )
+            )
+        )
+        menu
+        (
+            header
+            (
+                Edit
+                Delete
+            )
+        )
+    )
+}

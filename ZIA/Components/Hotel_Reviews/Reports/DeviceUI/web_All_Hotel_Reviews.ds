@@ -1,0 +1,74 @@
+report All_Hotel_Reviews
+{
+    quickview
+    (
+        layout
+        (
+            type = -1
+            datablock1
+            (
+                layout type = -1
+                fields
+                (
+                    Hotel_Name as "Hotel Name"
+                    Email_ID as "Submitted Email ID"
+                    Review
+                    Review_Sentiment as "Review Sentiment"
+                )
+            )
+        )
+        menu
+        (
+            header
+            (
+                Edit
+                Duplicate
+                Delete
+            )
+            record
+            (
+                Edit
+                Duplicate
+                Delete
+            )
+        )
+        action
+        (
+            on click
+            (
+                View Record
+            )
+            on right click
+            (
+                View Record
+            )
+        )
+    )
+    detailview
+    (
+        layout
+        (
+            type = 1
+            datablock1
+            (
+                layout type = -2
+                fields
+                (
+                    Hotel_Name as "Hotel Name"
+                    Email_ID as "Submitted Email ID"
+                    Review
+                    Review_Sentiment as "Review Sentiment"
+                )
+            )
+        )
+        menu
+        (
+            header
+            (
+                Edit
+                Duplicate
+                Delete
+            )
+        )
+    )
+}

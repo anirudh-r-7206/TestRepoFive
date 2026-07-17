@@ -1,0 +1,65 @@
+menu
+{
+    space Review_Management
+    {
+        displayname = "Review Management"
+        icon = "business-chart-bar-33"
+
+        section Dashboard_Section
+        {
+            displayname = "Dashboard"
+            icon = "business-chart-bar-33"
+
+            page Review_Dashboard
+            {
+                icon = "business-chart-pie-36"
+            }
+        }
+
+        section Reviews_Section
+        {
+            displayname = "Hotel Reviews"
+            icon = "food-plate"
+
+            form Hotel_Reviews
+            {
+                icon = "food-store"
+            }
+            report All_Hotel_Reviews
+            {
+                icon = "business-notes"
+            }
+        }
+
+        section Users
+        {
+            displayname = "Users"
+            icon = "users-multiple-11"
+
+            form Add_Users
+            {
+                icon = "users-add-27"
+            }
+            report All_Users
+            {
+                icon = "tech-desktop"
+            }
+        }
+
+        section SharedAnalytics_Section
+        {
+            type = shared_user_report_section
+            displayname = "Reports"
+            icon = "business-chart-bar-33"
+        }
+    }
+
+    preference
+    {
+        icon
+        {
+            style = outline
+            show = {space,section,component}
+        }
+    }
+}

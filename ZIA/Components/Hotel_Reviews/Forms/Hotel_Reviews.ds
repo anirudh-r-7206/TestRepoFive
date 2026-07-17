@@ -1,0 +1,84 @@
+form Hotel_Reviews
+{
+    displayname = "Hotel Reviews"
+    success message = "Thank you for submitting your hotel review."
+    Review_Details
+    (
+        type = section
+        displayname = "Review Details"
+        row = 1
+        column = 0
+        width = medium
+    )
+    must have Hotel_Name
+    (
+        type = text
+        displayname = "Hotel Name"
+        maxchar = 255
+        row = 1
+        column = 1
+        width = medium
+    )
+    must have Email_ID
+    (
+        type = email
+        displayname = "Submitted Email ID"
+        maxchar = 80
+        personal data = true
+        row = 1
+        column = 1
+        width = medium
+    )
+    must have Review
+    (
+        type = textarea
+        displayname = "Review"
+        height = 150px
+        row = 1
+        column = 1
+        width = medium
+    )
+    Review_Sentiment
+    (
+        type = picklist
+        displayname = "Review Sentiment"
+        values = {"Positive", "Neutral", "Negative"}
+        row = 1
+        column = 1
+        width = medium
+        AI_Properties
+        (
+            fieldtype = SentimentAnalysis
+            basefield = Review
+        )
+    )
+    actions
+    {
+        on add
+        {
+            Submit
+            (
+                type = submit
+                displayname = "Submit"
+            )
+            Reset
+            (
+                type = reset
+                displayname = "Reset"
+            )
+        }
+        on edit
+        {
+            Update
+            (
+                type = submit
+                displayname = "Update"
+            )
+            Cancel
+            (
+                type = cancel
+                displayname = "Cancel"
+            )
+        }
+    }
+}
